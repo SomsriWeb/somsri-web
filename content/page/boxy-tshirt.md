@@ -6,7 +6,7 @@ contentSpacing: false
 navbar: true
 footer: true
 lineFloatingButton: true
-lineLink: https://contact.somsritshirt.com/3d975
+lineLink: https://contact.somsritshirt.com/bf74c
 noindex: false
 เพิ่ม script ใน head:
   - type: application/ld+json
