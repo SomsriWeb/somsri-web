@@ -1,7 +1,7 @@
 /**
  * แปลง URL ภาษาไทย (เช่น /tshirt) เป็น URL ของภาษาปัจจุบัน
  * โหมดอังกฤษ: เติม /en เฉพาะหน้าที่มีไฟล์ใน content/page-en/ ถ้าไม่มีจะคืน URL ภาษาไทยตามเดิม
- * รองรับ /polo#fabric, /price?type=x และ /polo/ (ตัด / ท้ายออก)
+ * รองรับ /custom-polo-shirt#fabric, /price?type=x และ /custom-polo-shirt/ (ตัด / ท้ายออก)
  */
 export async function useLocalizedPath() {
     // global scope: component ที่มีบล็อก <i18n> เรียก useI18n({ useScope: 'local' }) อยู่แล้ว

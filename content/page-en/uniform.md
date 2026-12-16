@@ -42,7 +42,7 @@ High-quality uniforms for factories :br and for students
   90-day product warranty
   A wide range of shirt colors — ask us today
 
-    ::::link-button{to="/polo"}
+    ::::link-button{to="/custom-polo-shirt"}
     Polo Shirts
     ::::
   :::

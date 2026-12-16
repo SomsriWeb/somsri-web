@@ -96,7 +96,7 @@ image: /image/122025-260330-2.jpg
 
 - มีเนื้อผ้าให้เลือกหลากหลาย เหมาะกับการใช้งานจริงในหน้าฝน
 - ให้คำแนะนำเรื่องชนิดผ้า (Fabric Type) ที่แห้งไว ดูแลง่าย และไม่อับง่าย
-- รับผลิตเสื้อทุกประเภท ทั้ง[เสื้อยืด](/checklist-before-ordering-your-first-t-shirt) [เสื้อยูนิฟอร์ม](/all-types-of-uniforms-with-a-full-service-factory) [เสื้อองค์กร](/polo-shirt)
+- รับผลิตเสื้อทุกประเภท ทั้ง[เสื้อยืด](/checklist-before-ordering-your-first-t-shirt) [เสื้อยูนิฟอร์ม](/all-types-of-uniforms-with-a-full-service-factory) [เสื้อองค์กร](/custom-polo-shirt)
 - มี[งานสกรีน (Screen Printing)](/what-is-dft-dtg) หลายรูปแบบ ตามความเหมาะสมของจำนวนงาน
 - รับ[งานปัก](/what-is-transfer-printing) (Embroidery) ที่ทนทาน ไม่เสียทรงแม้ซักบ่อย
 
