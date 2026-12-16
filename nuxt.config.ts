@@ -166,6 +166,11 @@ export default defineNuxtConfig({
         fallbackBreakpoint: 'lg',
     },
     routeRules: {
+        // Nitro serves static HTML before middleware and matches both trailing slash variants.
+        '/polo': { prerender: false },
+        '/custom-polo-shirt': { prerender: false },
+        '/en/polo': { prerender: false },
+        '/en/custom-polo-shirt': { prerender: false },
         '/shop': { ssr: false, prerender: false },
         '/tshirt': { prerender: false },
         '/sitemap_index.xml': {

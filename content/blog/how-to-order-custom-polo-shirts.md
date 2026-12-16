@@ -103,7 +103,7 @@ image: /blog/img-how-to-order-custom-polo-shirts.jpg
 
 อยากได้เสื้อโปโลสวย งานเนี๊ยบ คุณภาพดี และส่งตรงเวลา ทักสมศรีมีเสื้อได้เลยวันนี้ ให้เราช่วยเปลี่ยนแบบที่คิดไว้ให้กลายเป็นเสื้อจริงที่พร้อมใช้งาน
 
-::link-button{.text-center to="/polo"}
+::link-button{.text-center to="/custom-polo-shirt"}
 สั่งผลิตเสื้อโปโล
 ::
 

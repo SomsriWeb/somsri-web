@@ -42,7 +42,7 @@ image: /uniform/cover-1600w.png
   รับประกันสินค้า 90 วัน
   มีสีเสื้อให้เลือกมากมาย สอบถามเราตอนนี้
 
-    ::::link-button{to="/polo"}
+    ::::link-button{to="/custom-polo-shirt"}
     เสื้อโปโล
     ::::
   :::

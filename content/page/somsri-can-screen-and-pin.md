@@ -53,7 +53,7 @@ image: /somsri-can-screen-and-pin/banner.png
   \*\*ทางเรามีบริการ QC & Pack อย่างดี \*\*
   :::
 
-  :::link-button{.text-center to="/polo"}
+  :::link-button{.text-center to="/custom-polo-shirt"}
   สั่งทำเสื้อโปโล
   :::
 

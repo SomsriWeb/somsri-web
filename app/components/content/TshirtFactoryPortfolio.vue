@@ -31,7 +31,7 @@
 			link: {
 				label: "รับผลิตเสื้อโปโล",
 				"label-en": "Custom Polo Shirts",
-				to: "/polo",
+				to: "/custom-polo-shirt",
 			},
 		},
 		{

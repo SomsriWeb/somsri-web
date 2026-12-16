@@ -31,6 +31,8 @@ export default defineContentConfig({
             type: 'page',
             source: {
                 include: 'page/*.md',
+                // เก็บต้นฉบับไว้ แต่ไม่สร้างหน้าไทยและ sitemap สำหรับ URL ที่ redirect แล้ว
+                exclude: ['page/polo.md'],
                 prefix: '/',
             },
             schema: commonContentSchema,
@@ -41,6 +43,7 @@ export default defineContentConfig({
             type: 'page',
             source: {
                 include: 'page-en/*.md',
+                exclude: ['page-en/polo.md'],
                 prefix: '/',
             },
             schema: commonContentSchema,

@@ -99,7 +99,7 @@ seo:
 
 ### **เลือกสีให้เหมาะกับแบรนด์**
 
-สีที่นิยมนำมาใช้ในการทำ[เสื้อพนักงาน](/employee-polo-shirt-design-ideas) เช่น น้ำเงินกรมท่า ดำ ขาว เทา แดง เหลือง [โรงงานผลิตเสื้อโปโล](/polo) ที่ดีสามารถเลือกสีที่แบรนด์ต้องการผลิตเป็นเสื้อพนักงานจาก [Pantone](https://www.thecodecolor.com/which-pantone-color-system-is-right-for-your-design/) ได้ โดยเฉพาะหากต้องการใช้สี[แบรนด์ CI](https://zortout.com/blog/what-is-brand-ci)
+สีที่นิยมนำมาใช้ในการทำ[เสื้อพนักงาน](/employee-polo-shirt-design-ideas) เช่น น้ำเงินกรมท่า ดำ ขาว เทา แดง เหลือง [โรงงานผลิตเสื้อโปโล](/custom-polo-shirt) ที่ดีสามารถเลือกสีที่แบรนด์ต้องการผลิตเป็นเสื้อพนักงานจาก [Pantone](https://www.thecodecolor.com/which-pantone-color-system-is-right-for-your-design/) ได้ โดยเฉพาะหากต้องการใช้สี[แบรนด์ CI](https://zortout.com/blog/what-is-brand-ci)
 
 ### **เลือกแบบปกและทรงเสื้อ**
 

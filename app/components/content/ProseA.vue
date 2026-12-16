@@ -6,7 +6,7 @@
 	}
 	const props = defineProps<Props>()
 
-	// หน้าอังกฤษ: ลิงก์ภายใน เช่น /polo → /en/polo (ถ้ามีฉบับอังกฤษ)
+	// หน้าอังกฤษ: ลิงก์ภายใน เช่น /custom-polo-shirt → /en/custom-polo-shirt (ถ้ามีฉบับอังกฤษ)
 	const localizePath = await useLocalizedPath()
 </script>
 <template>
