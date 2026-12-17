@@ -23,8 +23,9 @@ const props = withDefaults(defineProps<Props>(), {
     class: '',
 });
 
-// Skip the unsupported IPX blur modifier for the layout logos on the Thai headband page.
+// Skip the unsupported IPX blur modifier on both headband pages.
 const route = useRoute();
+const usePlaceholder = computed(() => !['/headband', '/en/headband'].includes(route.path));
 const refinedSrc = computed(() => {
     if (props.src?.startsWith('/') && !props.src.startsWith('//')) {
         const _base = withLeadingSlash(withTrailingSlash(useRuntimeConfig().app.baseURL));
@@ -47,7 +48,7 @@ const refinedSrc = computed(() => {
         :height="props.height"
         format="webp"
         :sizes="props.sizes"
-        :placeholder="route.path !== '/headband'"
+        :placeholder="usePlaceholder"
         :loading="props.lazy ? 'lazy' : 'eager'"
     />
 </template>

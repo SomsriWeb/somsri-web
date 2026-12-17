@@ -759,7 +759,9 @@
         font-size: 19.52px;
     }
     .headband-lp .hero .acts .btn {
-        width: 100%;
+        /* Leave room for the layout's floating LINE button. */
+        width: calc(100% - 60px);
+        padding-inline: 10px;
     }
     .headband-lp .hero .pic {
         aspect-ratio: 5/4;

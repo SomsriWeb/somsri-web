@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import HeadbandDesigner from '~/components/HeadbandDesigner.vue';
 import HeadbandPricing from '~/components/HeadbandPricing.vue';
-import { headbandLowPrice, headbandHighPrice, headbandStartingPrices, headbandFabricWeights } from '~/lib/headbandPricing';
+import { headbandLowPrice, headbandHighPrice, headbandStartingPrices, headbandFabricWeights, headbandPriceNote } from '~/lib/headbandPricing';
 import { LINE_LINK } from '~/lib/lineLink';
 
 const lineLink = inject<string>(LINE_LINK);
@@ -64,7 +64,7 @@ useHead({
                             priceCurrency: 'THB',
                             lowPrice: String(headbandLowPrice),
                             highPrice: String(headbandHighPrice),
-                            description: 'ราคาต่อชิ้นตามขนาด เนื้อผ้า และจำนวน ยังไม่รวมค่าจัดส่ง',
+                            description: `ราคาต่อชิ้นตามขนาด เนื้อผ้า และจำนวน ${headbandPriceNote}`,
                         },
                     },
                     {
@@ -146,6 +146,7 @@ const fabrics = [
     {
         src: '/headband/images/fabric-poly.webp',
         alt: 'ตัวอย่างลายพิมพ์ซ้ำบนผ้าเนื้อด้านสีกรมท่า',
+        caption: 'ภาพตัวอย่างลายพิมพ์',
         width: 800,
         height: 600,
         name: 'ผ้าโพลีเอสเตอร์ (Polyester)',
@@ -299,7 +300,8 @@ const fabrics = [
                     <article v-for="(item, index) in fabrics" :key="item.src">
                         <img :src="item.src" :alt="item.alt" :width="item.width" :height="item.height" loading="lazy" >
                         <h3>{{ item.name }}</h3>
-                        <span class="g">{{ headbandFabricWeights[index] }}</span>
+                        <span class="g">{{ headbandFabricWeights[index] }} แกรม</span>
+                        <span v-if="item.caption" class="note"> · {{ item.caption }}</span>
                         <p>{{ item.description }}</p>
                         <dl>
                             <dt>เหมาะกับ</dt>

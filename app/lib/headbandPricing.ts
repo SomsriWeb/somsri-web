@@ -1,7 +1,9 @@
 export const headbandSizes = ['30x30', '38x76', '75x150'] as const;
 export const headbandFabrics = ['ไหมอิตาลี', 'ซาติน', 'โพลีเอสเตอร์'] as const;
-export const headbandFabricWeights = ['105–110 แกรม', '100 แกรม', '250 แกรม'] as const;
+export const headbandFabricWeights = ['105–110', '100', '250'] as const;
 export const headbandTiers = [100, 200, 500, 1000] as const;
+export const headbandProductionDays = 20;
+export const headbandPriceNote = 'ราคารวมพิมพ์ลายเต็มผืนแล้ว ยังไม่รวม VAT 7% และค่าจัดส่ง';
 
 export type HeadbandSize = (typeof headbandSizes)[number];
 type FabricRates = readonly [number, number, number, number];
@@ -28,7 +30,9 @@ export const headbandPrices = {
 const allPrices = Object.values(headbandPrices).flat(2);
 export const headbandLowPrice = Math.min(...allPrices);
 export const headbandHighPrice = Math.max(...allPrices);
-export const headbandStartingPrices = headbandPrices['30x30'].map((rates) => rates[3]);
+export const headbandStartingPrices = headbandFabrics.map((_, index) =>
+    Math.min(...headbandSizes.flatMap((size) => headbandPrices[size][index]!)),
+);
 
 export function headbandSizeLabel(size: HeadbandSize) {
     return size.replace('x', ' × ');

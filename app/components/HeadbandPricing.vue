@@ -2,7 +2,9 @@
 import {
     headbandFabrics,
     headbandFabricWeights,
+    headbandPriceNote,
     headbandPrices,
+    headbandProductionDays,
     headbandSizeLabel,
     headbandSizes,
     headbandTiers,
@@ -41,6 +43,8 @@ const specification = computed(() =>
         `เนื้อผ้า: ${headbandFabrics[fabricIndex.value]}`,
         `จำนวน: ${format(quantity.value)} ชิ้น`,
         `ราคาเบื้องต้นบนเว็บ: ${format(quote.value.unit)} บาท/ชิ้น`,
+        headbandPriceNote,
+        `ระยะเวลาผลิต ${headbandProductionDays} วัน`,
     ].join('\n'),
 );
 
@@ -88,6 +92,7 @@ async function copySpecification() {
             <div class="head">
                 <h2 id="p">เรทราคารับทำผ้าโพกหัว</h2>
                 <p>เลือกสเปกแล้วเห็นราคาเบื้องต้นทันที คัดลอกไปวางในไลน์เพื่อขอใบเสนอราคาได้เลย</p>
+                <p>ขั้นต่ำ {{ minimum }} ชิ้นทุกขนาดและทุกเนื้อผ้า ระยะเวลาผลิต {{ headbandProductionDays }} วัน</p>
             </div>
             <div class="calc">
                 <div class="ctl">
@@ -139,6 +144,7 @@ async function copySpecification() {
                         ><span id="unit">{{ format(quote.unit) }}</span> <small>บาท</small></span
                     >
                     <span id="tot" class="t">รวม {{ format(quantity) }} ชิ้น = {{ format(quote.total) }} บาท</span>
+                    <span>{{ headbandPriceNote }}</span>
                     <span id="sv" class="sv">{{ quote.hint }}</span>
                     <button id="copy" type="button" class="btn btn-w" @click="copySpecification">{{ copyLabel }}</button>
                     <a class="btn btn-line" :href="lineLink" target="_blank" rel="noopener">
@@ -166,7 +172,7 @@ async function copySpecification() {
                                     {{ headbandSizeLabel(option) }} ซม.
                                 </th>
                                 <th scope="row">
-                                    {{ fabric }}<small>{{ headbandFabricWeights[index] }}</small>
+                                    {{ fabric }}<small>{{ headbandFabricWeights[index] }} แกรม</small>
                                 </th>
                                 <td v-for="(price, column) in headbandPrices[option][index]" :key="column">{{ price }}</td>
                             </tr>
@@ -175,8 +181,8 @@ async function copySpecification() {
                 </table>
             </div>
             <ul class="notes">
-                <li>เป็นราคาเบื้องต้น ยังไม่รวมค่าจัดส่ง ยืนยันราคาจริงในใบเสนอราคา</li>
-                <li>ค่าสกรีน สีแรก 10 บาท สีถัดไปสีละ 5 บาท/ชิ้น ไม่ถึง 50 โหล มีค่าบล็อกบล็อกละ 300 บาท</li>
+                <li>{{ headbandPriceNote }}</li>
+                <li>เป็นราคาเบื้องต้น ยืนยันราคาจริงในใบเสนอราคา</li>
             </ul>
         </div>
     </section>
