@@ -85,7 +85,7 @@ image: /blog/img-polo-shirt-fabric-types-guide.jpg
 
 สั่งทำเสื้อโปโลคุณภาพดี เลือกผ้าที่ใช่ ต้องที่ "สมศรีมีเสื้อ"
 
-::link-button{.text-center to="/polo"}
+::link-button{.text-center to="/custom-polo-shirt"}
 สั่งทำเสื้อโปโล
 ::
 

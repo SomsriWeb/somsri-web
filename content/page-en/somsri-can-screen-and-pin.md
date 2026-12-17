@@ -53,7 +53,7 @@ Polo shirts from a minimum order of 100 pieces
   \*\*Careful QC & packing service included \*\*
   :::
 
-  :::link-button{.text-center to="/polo"}
+  :::link-button{.text-center to="/custom-polo-shirt"}
   Order Custom Polo Shirts
   :::
 
