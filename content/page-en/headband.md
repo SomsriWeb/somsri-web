@@ -91,7 +91,7 @@ alt: New Year design
 ::
 
 ::container
-  :::title-with-description{:spacing=2 .px-4 listFix=true singleLineList=true titleLg=true titleGap=0.5 descriptionMuted=true}
+  :::title-with-description{:spacing=2 .px-4 listFix=true titleLg=true titleGap=0.5 descriptionMuted=true}
   #title
   :::prose-h2
   Popular Printing Technique
@@ -109,50 +109,7 @@ alt: New Year design
   Headband Price List (per piece)
   ::
 
-  ::price-table
-  ---
-  title: Headband Price List (per piece)
-  columns:
-    - Italy Silk
-    - Satin
-  columnSubtitles:
-    - (105-110 grm)
-    - (100 grm)
-  groups:
-    - size: 30 x 30 cm.
-      rows:
-        - qty: "100 +"
-          prices: ["45", "50"]
-        - qty: "200 +"
-          prices: ["45", "50"]
-        - qty: "500 +"
-          prices: ["40", "45"]
-        - qty: "1000 +"
-          prices: ["35", "40"]
-    - size: 38 x 78 cm.
-      rows:
-        - qty: "100 +"
-          prices: ["75", "80"]
-        - qty: "200 +"
-          prices: ["75", "80"]
-        - qty: "500 +"
-          prices: ["70", "75"]
-        - qty: "1000 +"
-          prices: ["65", "70"]
-    - size: 75 x 150 cm.
-      rows:
-        - qty: "100 +"
-          prices: ["235", "250"]
-        - qty: "200 +"
-          prices: ["235", "250"]
-        - qty: "500 +"
-          prices: ["225", "240"]
-        - qty: "1000 +"
-          prices: ["215", "230"]
-  rightNotes:
-  - "*  Screen printing: 10 THB for the first color, 5 THB per additional color per piece. Orders under 50 dozen incur a 300 THB screen fee per screen."
-  - "* Prices exclude shipping."
-  ---
+  ::headband-english-prices
   ::
 
   ::section-title{align="center" my="lg"}

@@ -19,7 +19,7 @@
 	// COMPOSABLES
 	useSeoMeta({
 		// ogSiteName: seo.title,
-		ogTitle: pageSEO.value.title,
+		ogTitle: typeof page.seo?.ogTitle === "string" ? page.seo.ogTitle : pageSEO.value.title,
 		ogDescription: pageSEO.value.description,
 		// ogType: isWriting ? "article" : "website",
 		// ogUrl: seo.url,
@@ -45,12 +45,24 @@
 			}) || [],
 	})
 
+	const shareImage = typeof page.seo?.ogImage === "string" ? page.seo.ogImage : "https://somsritshirt.com/og.jpg"
 	defineOgImage({
-		url: "https://somsritshirt.com/og.jpg",
+		url: shareImage,
 		width: 1200,
 		height: 630,
 		alt: t("brand"),
 	})
+
+	// defineOgImage only renders on the server. Update the image on in-app navigation too.
+	if (import.meta.client) {
+		useHead({
+			meta: [
+				{ property: "og:image", content: shareImage },
+				{ name: "twitter:image", content: shareImage },
+				{ name: "twitter:image:src", content: shareImage },
+			],
+		})
+	}
 </script>
 <template>
 	<div v-if="$slots.default">
