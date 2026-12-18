@@ -14,6 +14,7 @@ navbar: false
 ::landing-page-header-style-two
 ---
 image: /somsri-can-screen-and-pin/banner.png
+alt: Model wearing a navy polo shirt with a button-down collar
 ---
 #title
 Quality Polo Shirt Factory
@@ -64,25 +65,25 @@ Polo shirts from a minimum order of 100 pieces
   items: 7
   ---
   #item-1
-  :prose-img{src="/produce-tshirt/screen-size-1.png"}
+  :prose-img{src="/produce-tshirt/screen-size-1.png" alt="Recommended front print sizes and placements for regular-fit T-shirts"}
 
   #item-2
-  :prose-img{src="/produce-tshirt/screen-size-2.png"}
+  :prose-img{src="/produce-tshirt/screen-size-2.png" alt="Recommended back print sizes and placements for regular-fit T-shirts"}
 
   #item-3
-  :prose-img{src="/produce-tshirt/screen-size-3.png"}
+  :prose-img{src="/produce-tshirt/screen-size-3.png" alt="Recommended front print sizes and placements for oversized T-shirts"}
 
   #item-4
-  :prose-img{src="/produce-tshirt/screen-size-4.png"}
+  :prose-img{src="/produce-tshirt/screen-size-4.png" alt="Recommended back print sizes and placements for oversized T-shirts"}
 
   #item-5
-  :prose-img{src="/produce-tshirt/screen-size-5.png"}
+  :prose-img{src="/produce-tshirt/screen-size-5.png" alt="Recommended front print sizes and placements for polo shirts"}
 
   #item-6
-  :prose-img{src="/produce-tshirt/screen-size-6.png"}
+  :prose-img{src="/produce-tshirt/screen-size-6.png" alt="Recommended back print sizes and placements for polo shirts"}
 
   #item-7
-  :prose-img{src="/produce-tshirt/screen-size-7.png"}
+  :prose-img{src="/produce-tshirt/screen-size-7.png" alt="Standard print and embroidery positions measured from the neckline or shoulder"}
   :::
 
 ## Embroidery Prices

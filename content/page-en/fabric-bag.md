@@ -97,7 +97,7 @@ Each fabric has different properties suited to different uses. If you have any q
 
 ## Tote Bag Production Prices
 
-![](/fabric-bag/price-chart.png)
+![Printed tote bag prices by shape, material, order quantity and optional extras](/fabric-bag/price-chart.png)
 ::
 
 ::totebag-style

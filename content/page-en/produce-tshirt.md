@@ -10,6 +10,7 @@ lineLink: https://contact.somsritshirt.com/13139
 ::landing-page-header-style-two
 ---
 image: /produce-tshirt/Banner.png
+alt: Models wearing plain black and gray T-shirts
 ---
 #title
 Custom Apparel Manufacturing
@@ -59,11 +60,11 @@ Why Choose Somsri?
   slides-per-view: 2
   ---
   #item-1
-    ::::prose-img{src="/produce-tshirt/price-chart-cotton-100.png"}
+    ::::prose-img{src="/produce-tshirt/price-chart-cotton-100.png" alt="Blank 100% cotton T-shirt prices by size and order quantity"}
     ::::
   
   #item-2
-    ::::prose-img{src="/produce-tshirt/price-chart-cotton-comb-32.png"}
+    ::::prose-img{src="/produce-tshirt/price-chart-cotton-comb-32.png" alt="Blank Cotton Comb 32 T-shirt prices by size and order quantity"}
     ::::
   :::
 
@@ -78,31 +79,31 @@ Why Choose Somsri?
   items: 7
   ---
   #item-1
-    ::::prose-img{src="/produce-tshirt/screen-size-1.png"}
+    ::::prose-img{src="/produce-tshirt/screen-size-1.png" alt="Recommended front print sizes and placements for regular-fit T-shirts"}
     ::::
   
   #item-2
-    ::::prose-img{src="/produce-tshirt/screen-size-2.png"}
+    ::::prose-img{src="/produce-tshirt/screen-size-2.png" alt="Recommended back print sizes and placements for regular-fit T-shirts"}
     ::::
   
   #item-3
-    ::::prose-img{src="/produce-tshirt/screen-size-3.png"}
+    ::::prose-img{src="/produce-tshirt/screen-size-3.png" alt="Recommended front print sizes and placements for oversized T-shirts"}
     ::::
   
   #item-4
-    ::::prose-img{src="/produce-tshirt/screen-size-4.png"}
+    ::::prose-img{src="/produce-tshirt/screen-size-4.png" alt="Recommended back print sizes and placements for oversized T-shirts"}
     ::::
   
   #item-5
-    ::::prose-img{src="/produce-tshirt/screen-size-5.png"}
+    ::::prose-img{src="/produce-tshirt/screen-size-5.png" alt="Recommended front print sizes and placements for polo shirts"}
     ::::
   
   #item-6
-    ::::prose-img{src="/produce-tshirt/screen-size-6.png"}
+    ::::prose-img{src="/produce-tshirt/screen-size-6.png" alt="Recommended back print sizes and placements for polo shirts"}
     ::::
   
   #item-7
-    ::::prose-img{src="/produce-tshirt/screen-size-7.png"}
+    ::::prose-img{src="/produce-tshirt/screen-size-7.png" alt="Standard print and embroidery positions measured from the neckline or shoulder"}
     ::::
   :::
 
@@ -170,11 +171,11 @@ Why Choose Somsri?
   items: 2
   ---
   #item-1
-    ::::prose-img{src="/produce-tshirt/sublimation-port-1.png"}
+    ::::prose-img{src="/produce-tshirt/sublimation-port-1.png" alt="Sublimated team jersey with a camouflage pattern and custom emblems"}
     ::::
   
   #item-2
-    ::::prose-img{src="/produce-tshirt/sublimation-port-2.png"}
+    ::::prose-img{src="/produce-tshirt/sublimation-port-2.png" alt="Pink running shirt with a full-color sublimation print"}
     ::::
   :::
 

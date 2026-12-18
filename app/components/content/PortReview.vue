@@ -5,10 +5,12 @@ import ProseH2 from './ProseH2.vue';
 interface Props {
     /** ใส่ schema รีวิวลง head หรือไม่ */
     schema?: boolean;
+    placeholder?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
     schema: true,
+    placeholder: true,
 });
 
 // SLOTS
@@ -128,6 +130,7 @@ useHead(() => ({
             <article class="relative rounded-xl overflow-hidden w-full" role="article">
                 <ProseImg
                     :src="item.image"
+                    :placeholder="props.placeholder"
                     :alt="altOf(item) || t('customerReview')"
                     :title="altOf(item) || t('customerReview')"
                     class="w-full h-auto object-cover rounded-xl"

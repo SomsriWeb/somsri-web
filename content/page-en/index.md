@@ -1,10 +1,10 @@
 ---
-title: Garment factory offering T-shirt and polo shirt production, custom-made apparel, and bulk orders.
-description: We are a garment factory specializing in custom T-shirt production with screen printing — delivering high quality at wholesale prices. We produce and supply shirts with custom logo printing, helping you build your own brand.
+title: Custom T-Shirts, Polo Shirts & Screen Printing | SomsriTshirt
+description: Order custom T-shirts, polos and uniforms with screen printing or embroidery. Get free design support, a choice of premium fabrics and a 90-day warranty.
 lineLink: https://contact.somsritshirt.com/3d975
 เพิ่ม script ใน head:
     - content: '{   "@context": "https://schema.org",   "@type":
-          "Organization",   "name": "SomsriTshirt",   "alternateName": "สมศรีมีเสื้อ",   "url":
+          "Organization",   "name": "SomsriTshirt",   "alternateName": "Somsri T-Shirt",   "url":
           "https://somsritshirt.com/",   "logo":
           "https://somsritshirt.com/logo-red.png" }'
       type: application/ld+json
@@ -12,22 +12,63 @@ lineLink: https://contact.somsritshirt.com/3d975
 
 ::home-header
 #title
-Garment factory providing T-shirt printing, embroidery, and complete apparel design.
+Custom Shirt Manufacturing, Screen Printing and Embroidery
 
 #description
-SomsriTshirt is dedicated to every detail of production, using only the finest fabrics to create beautiful, durable, and high quality garments. Every piece is quality guaranteed and delivered with heartfelt service.
+Our team designs, makes and prints your shirts at the SomsriTshirt factory. We select durable fabrics and check every piece before delivery.
 
 #button
 Request Information
 ::
 
 ::container
+  :::split-content
+  ---
+  direction: left-to-right
+  ---
+  #Headertitle
+  Custom Shirts for Your Business, Team or Event
+
+  #description
+  From crew neck T-shirts and staff uniforms to merchandise for your own brand, our team can help you choose a fabric and refine your design. We use industrial equipment for screen printing, pattern printing and logo embroidery, so your artwork stays sharp and the colours hold up to wear. Whether you're planning a small run or a large order, we check every garment for quality and deliver on schedule. Our work comes with a warranty of up to 90 days.
+
+  #image
+  :prose-img{.rounded-lg.object-cover.aspect-square alt="Black crew neck T-shirt with a small white chest print" src="/home/tshirt2.png" :placeholder="false"}
+  :::
+
   :::somsri-produce-for
   #title
   ## Our Clients
+  :::
 
-  #description
-  We provide full service garment manufacturing, offering custom apparel in a wide variety of styles along with complete screen and printing solutions. Many leading brands trust SomsriTshirt to produce high quality products from T-shirts and polos to sportswear and more.
+  :::stats-banner
+  ---
+  count1: "500"
+  count2: "10"
+  count3: "100000"
+  count4: "50000"
+  suffix1: +
+  suffix3: +
+  ---
+  #item-1
+    ::::div{.text-xl}
+    Brands that trust us
+    ::::
+
+  #item-2
+    ::::div{.text-xl}
+    Years in the industry
+    ::::
+
+  #item-3
+    ::::div{.text-xl}
+    Orders completed
+    ::::
+
+  #item-4
+    ::::div{.text-xl}
+    Monthly production capacity
+    ::::
   :::
 
   :::home-all-product
@@ -49,7 +90,7 @@ Request Information
   ## Portfolio by SomsriTshirt
 
   #description
-  We produce all types of apparel from uniforms and corporate shirts to teamwear, sportswear, and event shirts. Every piece is backed by our screen and printing and embroidery guarantee, ensuring the highest quality in every order. When you think of quality apparel, think SomsriTshirt.
+  Explore uniforms, team shirts, sportswear and event apparel we've made for our customers. Our designers work with you to adapt your graphics, logo or lettering until you're happy with the result. We guarantee the printing and embroidery on every garment.
   :::
 
   :::home-screen-portfolio
@@ -57,7 +98,7 @@ Request Information
   ## Screen Printing Portfolio
 
   #description
-  We offer a wide range of screen printing techniques, tailored to meet every customer's unique production needs.
+  See how different printing techniques look on band merchandise, fan shirts, company logos, team uniforms and fashion designs. Our team helps you choose a technique that captures the details of your artwork.
   :::
 
   :::home-pin-portfolio
@@ -65,7 +106,17 @@ Request Information
   ## Embroidery Portfolio
 
   #description
-  Our diverse embroidery techniques ensure every design is crafted to your exact requirements.
+  Compare embroidered company logos, lettering and intricate custom designs from past orders. Our team helps you choose a stitch technique for a clean finish that lasts.
+  :::
+
+  :::video-carousel
+  ---
+  loop: true
+  show-navigation: true
+  slides-per-view: 3
+  space-between: 16
+  category: home
+  ---
   :::
 
   :::why-you-should-choose-somsri
@@ -80,10 +131,10 @@ Request Information
   ::::
 
   #description
-  At SomsriTshirt, we take care of every step from design, production, screen printing, to embroidery. With our professional and experienced team along with our own factory, we can handle every type of apparel order. This is why our clients trust us every garment is beautifully made, accurate to design, with prints that are sharp, durable, and long lasting. Our process is fast, convenient, and guided with support at every stage, ensuring both speed and quality in every order.
+  Our in-house team handles design, garment production, screen printing and embroidery. We guide you through each stage and check the finished shirts against your design.
 
       ::::prose-p{.mt-3}
-      We simplify the complicated world of apparel and screen printing, making it easier than ever — right at your fingertips
+      You can discuss your artwork, fabric and printing options directly with our team.
       ::::
   :::
 

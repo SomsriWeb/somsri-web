@@ -11,6 +11,8 @@ interface Slots {
 }
 defineSlots<Slots>();
 
+const { locale } = useI18n();
+
 // เรียงตาม row แล้วตาม order ให้ลำดับเหมือนแถบโลโก้ของ SomsriProduceFor
 const { data: brands } = await useAsyncData('polo-shirt-clients', () => queryCollection('collaborators').order('order', 'ASC').all());
 const sortedBrands = computed(() => [...(brands.value ?? [])].sort((a, b) => (a.row ?? 0) - (b.row ?? 0) || a.order - b.order));
@@ -29,7 +31,7 @@ const sortedBrands = computed(() => [...(brands.value ?? [])].sort((a, b) => (a.
                         v-for="brand in sortedBrands"
                         :key="brand.src"
                         :src="brand.src"
-                        :alt="brand.alt"
+                        :alt="locale === 'en' ? (brand['alt-en'] ?? brand.alt) : brand.alt"
                         loading="lazy"
                         class="mx-5 h-8 w-auto object-contain md:h-10"
                     />

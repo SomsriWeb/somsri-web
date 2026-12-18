@@ -1,5 +1,6 @@
 ---
 title: Privacy Policy - Somsri T-Shirt
+description: Learn how SomsriTshirt collects, uses and protects Facebook account data for Page notifications and message tracking, and how to request deletion.
 lineLink: https://contact.somsritshirt.com/2fea6
 
 activeNavbar: true

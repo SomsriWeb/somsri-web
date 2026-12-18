@@ -1,11 +1,12 @@
 ---
-title: Youtube - SomsriTshirt
+title: Custom T-Shirts and Company Uniforms | SomsriTshirt
+description: Explore fabrics and compare prices for custom T-shirts and screen-printed company uniforms. Get help choosing materials and planning your order.
 navbar: false
 footer: false
 lineFloatingButton: true
 lineLink: https://contact.somsritshirt.com/a1505
 ---
-::landing-page-header-style-two{image="/tshirt/banner.png"}
+::landing-page-header-style-two{image="/tshirt/banner.png" alt="Custom company T-shirts and uniforms"}
 #title
 Premium T-Shirts<br>Uniforms That Do More
 

@@ -14,6 +14,7 @@ navbar: true
 ::landing-page-header-style-two
 ---
 image: /tshirt/banner.png
+alt: Model wearing a gray crew neck T-shirt
 ---
 #title
 Premium T-Shirts :br Uniforms That Do More
@@ -59,6 +60,8 @@ Somsri produces custom T-shirts and corporate shirts with any screen printing st
   :prose-img{.max-w alt="T-shirt price list" src="/tshirt/price.png"}
   :::
 
+:tshirt-product-options{:placeholder="false"}
+
 :somsri-produce-for
 ::
 
@@ -68,6 +71,13 @@ class: mb-6
 ---
 #title
 Why Produce Your T-Shirts with Somsri?
+::
+
+::container
+  :::port-review{:schema="false" :placeholder="false"}
+  #othertitle
+  Customer Reviews
+  :::
 ::
 
 ::center

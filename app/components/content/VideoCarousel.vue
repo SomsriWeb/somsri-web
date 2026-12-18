@@ -33,27 +33,23 @@ const props = withDefaults(defineProps<Props>(), {
 
 const { locale } = useI18n();
 
-const asyncDataKey = () => (props.category ? `video-carousel-${props.category}-${locale.value}` : 'video-carousel-idle');
-
 const { data: contentItems } = useAsyncData(
-    asyncDataKey,
+    () => (props.category ? `video-carousel-${props.category}` : 'video-carousel-idle'),
     async () => {
         if (!props.category) return [];
-        const videos = await queryCollection('mediaVideos').where('category', '=', props.category).order('order', 'ASC').all();
-        return videos.map((v) => ({
-            videoId: v.videoId,
-            title: locale.value === 'en' ? (v['title-en'] ?? v.title) : v.title,
-            platform: (v.platform as Platform) || 'facebook',
-            muted: v.muted ?? true,
-            aspectRatio: (v.aspectRatio ?? '9/16') as '16/9' | '9/16',
-        }));
+        return queryCollection('mediaVideos').where('category', '=', props.category).order('order', 'ASC').all();
     },
-    { watch: [() => props.category] },
 );
 
 const resolvedItems = computed<VideoItem[]>(() => {
     if (props.items?.length) return props.items;
-    return (contentItems.value as VideoItem[] | null) ?? [];
+    return (contentItems.value ?? []).map((v) => ({
+        videoId: v.videoId,
+        title: locale.value === 'en' ? (v['title-en'] ?? v.title) : v.title,
+        platform: (v.platform as Platform) || 'facebook',
+        muted: v.muted ?? true,
+        aspectRatio: (v.aspectRatio ?? '9/16') as '16/9' | '9/16',
+    }));
 });
 
 function proseVideoBindings(it: VideoItem, active: boolean) {

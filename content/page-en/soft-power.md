@@ -1,14 +1,15 @@
 ---
-title: Soft Power - SomsriTshirt
+title: Custom Merchandise for Creators | SomsriTshirt Soft Power
+description: Explore the SomsriTshirt Soft Power program for creators, including custom merchandise, sample production, delivery and order fulfillment services.
 ---
-![](/soft-power/banner.png)
+![10% discount for creators with more than 50,000 Instagram followers](/soft-power/banner.png)
 ::container
     ::center
     # “We want to be the bridge that makes every feeling tangible.”
     ::
 
-![](/soft-power/service.png)
-![](/soft-power/all-in-one-at-somsri.png)
+![Free sample shirts and nationwide shipping](/soft-power/service.png)
+![Preorders, product photography, artwork, packing and after-sales support](/soft-power/all-in-one-at-somsri.png)
 
     ::home-portfolio
     #title
@@ -16,7 +17,7 @@ title: Soft Power - SomsriTshirt
     ::
 
     ::center
-    <ProseImg class="max-w-[30rem]" src="/soft-power/discount.png" />
+    <ProseImg class="max-w-[30rem]" src="/soft-power/discount.png" alt="Additional 5% discount" />
     ::
 
 

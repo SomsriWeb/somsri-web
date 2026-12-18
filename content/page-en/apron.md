@@ -62,6 +62,7 @@ Choose the fabric that best suits how your aprons will be used.
 ::landing-page-image-text-split
 ---
 image: /apron/aps1.png
+alt: Peach cotton fabric for custom aprons
 overlayPosition: right
 overlayColor: bg-black/70
 textColor: text-white
@@ -83,6 +84,7 @@ Cotton Peach
 ::landing-page-image-text-split
 ---
 image: /apron/aps2.png
+alt: Solon fabric for custom aprons
 overlayPosition: left
 overlayColor: bg-black/70
 textColor: text-white
@@ -104,6 +106,7 @@ Solon
 ::landing-page-image-text-split
 ---
 image: /apron/aps3.png
+alt: Polyester TK fabric for custom aprons
 overlayPosition: right
 overlayColor: bg-black/70
 textColor: text-white
@@ -125,6 +128,7 @@ Polyester / TK
 ::landing-page-image-text-split
 ---
 image: /apron/aps4.png
+alt: Raw canvas and plain-weave calico fabric for custom aprons
 overlayPosition: left
 overlayColor: bg-black/70
 textColor: text-white
@@ -151,16 +155,16 @@ More Product Examples
   :::carousel{:items="4" :slidesPerView="2" :slidesPerViewMobile="2" :spaceBetween="32" :loop="true" :dot="true" :autoplay="false" :centered="false" breakpoints-preset="simple" slide-aspect-ratio="3/3" full-width}
 
   #item-1
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example 1" src="/apron/slide1.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Custom work aprons" src="/apron/slide1.png"}
 
   #item-2
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example 2" src="/apron/slide2.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example of a branded apron" src="/apron/slide2.png"}
 
   #item-3
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example 3" src="/apron/slide1.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Custom work aprons" src="/apron/slide1.png"}
 
   #item-4
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example 4" src="/apron/slide2.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example of a branded apron" src="/apron/slide2.png"}
   :::
 
 :::section-title
@@ -206,6 +210,7 @@ Apron Price Rates
     ---
     leftPanel:
       image: /apron/apron-waist-icon.png
+      alt: Waist apron
     contactText: Contact Us
     quantities:
       - "100 +"

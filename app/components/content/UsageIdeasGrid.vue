@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<Props>(), {
     layout: 'headband',
 });
 
-const { t } = useI18n({ useScope: 'local' });
+const { t, locale } = useI18n({ useScope: 'local' });
 const title = computed(() => props.title ?? t('title'));
 
 // จัดการชุดข้อมูลรูปภาพตาม Layout ที่เลือกอัตโนมัติ
@@ -38,7 +38,12 @@ const imageSrc = (key?: string) => {
 <i18n lang="json">
 {
     "th": { "title": "ไอเดียการใช้งาน" },
-    "en": { "title": "Usage Ideas" }
+    "en": {
+        "title": "Usage Ideas",
+        "g1": "Cylindrical travel tumbler",
+        "g2": "Classic mug with a handle",
+        "g3": "Yeti-style insulated tumbler"
+    }
 }
 </i18n>
 
@@ -94,15 +99,15 @@ const imageSrc = (key?: string) => {
                 <div style="display:grid; grid-template-columns:3fr 2fr; gap:1rem;">
                     
                     <div style="border-radius:1rem; overflow:hidden;">
-                        <img :src="imageSrc(items[0])" :alt="items[0]" style="width:100%; height:100%; object-fit:cover; object-position:center;" />
+                        <img :src="imageSrc(items[0])" :alt="locale === 'en' ? t(items[0]) : items[0]" style="width:100%; height:100%; object-fit:cover; object-position:center;" />
                     </div>
 
                     <div style="display:flex; flex-direction:column; gap:1rem;">
                         <div style="border-radius:1rem; overflow:hidden; aspect-ratio:1/1;">
-                            <img :src="imageSrc(items[1])" :alt="items[1]" style="width:100%; height:100%; object-fit:cover; object-position:center;" />
+                            <img :src="imageSrc(items[1])" :alt="locale === 'en' ? t(items[1]) : items[1]" style="width:100%; height:100%; object-fit:cover; object-position:center;" />
                         </div>
                         <div style="border-radius:1rem; overflow:hidden; aspect-ratio:1/1;">
-                            <img :src="imageSrc(items[2])" :alt="items[2]" style="width:100%; height:100%; object-fit:cover; object-position:center;" />
+                            <img :src="imageSrc(items[2])" :alt="locale === 'en' ? t(items[2]) : items[2]" style="width:100%; height:100%; object-fit:cover; object-position:center;" />
                         </div>
                     </div>
                     
@@ -111,14 +116,14 @@ const imageSrc = (key?: string) => {
 
             <div class="mobile-grid max-w-lg mx-auto" style="display:flex; flex-direction:column; gap:1rem;">
                 <div style="border-radius:1rem; overflow:hidden;">
-                    <img :src="imageSrc(items[0])" :alt="items[0]" style="width:100%; object-fit:contain;" />
+                    <img :src="imageSrc(items[0])" :alt="locale === 'en' ? t(items[0]) : items[0]" style="width:100%; object-fit:contain;" />
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
                     <div style="border-radius:1rem; overflow:hidden; aspect-ratio:1/1;">
-                        <img :src="imageSrc(items[1])" :alt="items[1]" style="width:100%; height:100%; object-fit:cover;" />
+                        <img :src="imageSrc(items[1])" :alt="locale === 'en' ? t(items[1]) : items[1]" style="width:100%; height:100%; object-fit:cover;" />
                     </div>
                     <div style="border-radius:1rem; overflow:hidden; aspect-ratio:1/1;">
-                        <img :src="imageSrc(items[2])" :alt="items[2]" style="width:100%; height:100%; object-fit:cover;" />
+                        <img :src="imageSrc(items[2])" :alt="locale === 'en' ? t(items[2]) : items[2]" style="width:100%; height:100%; object-fit:cover;" />
                     </div>
                 </div>
             </div>

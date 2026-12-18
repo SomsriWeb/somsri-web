@@ -110,10 +110,10 @@ We are specialists in producing high-quality "company shirts, polo shirts and co
   slides-per-view: 2
   ---
   #item-1
-  :prose-img{src="/produce-tshirt/price-chart-cotton-100.png"}
+  :prose-img{src="/produce-tshirt/price-chart-cotton-100.png" alt="Blank 100% cotton T-shirt prices by size and order quantity"}
 
   #item-2
-  :prose-img{src="/produce-tshirt/price-chart-cotton-comb-32.png"}
+  :prose-img{src="/produce-tshirt/price-chart-cotton-comb-32.png" alt="Blank Cotton Comb 32 T-shirt prices by size and order quantity"}
   :::
 
   :::prose-h3{.text-center as="p"}
@@ -149,6 +149,6 @@ Why Produce Company Shirts with Somsri?
   "[SomsriTshirt](/)" is a full-service garment factory for screen-printed shirts, company shirts, polo shirts, corporate apparel, embroidery and every kind of shirt design. We take care of everything from production and design to screen printing and embroidery, so customers who order with us can be confident their products will turn out beautiful and true to the design. Best of all, our factory's ordering process is convenient and fast. "Great quality at great value, with the best service — produced directly by a factory of true experts."
 
   #Col2
-  ![](/company-shirt/review.png)
+  ![Team wearing matching red and black company polo shirts](/company-shirt/review.png)
   :::
 ::

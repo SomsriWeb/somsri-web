@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	const { t } = useI18n({ useScope: 'local' })
+	const { t, locale } = useI18n({ useScope: 'local' })
 
 	// VARIALBE
 	const items = computed(() => [
@@ -73,7 +73,7 @@
 <template>
 	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 		<Card v-for="item in items" :key="item.key" class="shadow">
-			<ProseImg :src="item.image" class="rounded-lg aspect-square object-cover" />
+			<ProseImg :src="item.image" :alt="locale === 'en' ? item.title : ''" class="rounded-lg aspect-square object-cover" />
 			<ProseH4>{{ item.title }}</ProseH4>
 			<div>
 				<ProseP class="!text-primary leading-none">{{ t("pros", { text: item.advantage }) }}</ProseP>

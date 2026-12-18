@@ -1,5 +1,6 @@
 ---
-title: (Somsri) Search_Private Label Apparel [A] - SomsriTshirt
+title: Private Label Apparel Manufacturing for Clothing Brands | SomsriTshirt
+description: Plan your clothing line with SomsriTshirt. Explore fabric selection, pattern making, samples, sewing, embroidery and quality checks for private label apparel.
 activeNavbar: true
 contentSpacing: true
 footer: false

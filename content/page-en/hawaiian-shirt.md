@@ -12,6 +12,7 @@ navbar: true
 ::landing-page-header-style-two
 ---
 image: /hawaiian-shirt/banner.png
+alt: Hawaiian shirts with custom patterns
 ---
 #title
 Custom Hawaiian Shirts in Any Print, Premium Style
@@ -62,7 +63,6 @@ An Italian silk Hawaiian shirt is more than an ordinary shirt. It is a blend of 
 View More Fabrics
 ::
 
-\::
 
 ::container
 :how-to-order
@@ -88,6 +88,7 @@ View More Fabrics
 ---
 screen-height: false
 image: /hawaiian-shirt/ad-banner.png
+alt: Examples of patterned Hawaiian shirts
 image-anchor: "[25%_50%]"
 ---
 #title

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	const { t } = useI18n({ useScope: "local" })
+	const { t, locale } = useI18n({ useScope: "local" })
 
 	// VARIALBE
 	const images = [
@@ -58,6 +58,7 @@
 		<Card v-for="item in items" :key="item.title" class="shadow" horizontal>
 			<ProseImg
 				:src="item.image"
+				:alt="locale === 'en' ? item.title : ''"
 				class="rounded-lg max-w-[10rem] aspect-square object-cover"
 			/>
 			<div>

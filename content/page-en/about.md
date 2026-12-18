@@ -45,7 +45,7 @@ lineLink: https://contact.somsritshirt.com/aa7d8
   :::
   :::about-card-price
   #startpriceImage
-  :::prose-img{src="/about/tshirt.png"}
+  :::prose-img{src="/about/tshirt.png" alt="Custom T-shirts produced by SomsriTshirt"}
   :::
   #startpriceHeader
   Orders start at 
@@ -70,22 +70,22 @@ lineLink: https://contact.somsritshirt.com/aa7d8
   #header
   Quality Control System
   #strategyimage1
-    :::prose-img{.rounded-lg src="/about/card1.jpg"}
+    :::prose-img{.rounded-lg src="/about/card1.jpg" alt="Fabric and print inspection before sewing"}
     :::
   #strategyList1
   Every lot of fabric and printing is inspected before sewing
   #strategyimage2
-    :::prose-img{.rounded-lg src="/about/card2.jpg"}
+    :::prose-img{.rounded-lg src="/about/card2.jpg" alt="Checking shirt measurements and seams"}
     :::
   #strategyList2
   Sizes and seams are checked before packing
   #strategyimage3
-    :::prose-img{.rounded-lg src="/about/card3.jpg"}
+    :::prose-img{.rounded-lg src="/about/card3.jpg" alt="Inspecting samples from a production batch"}
     :::
   #strategyList3
   5–10% of every order is randomly inspected
   #strategyimage4
-    :::prose-img{.rounded-lg src="/about/card4.jpg"}
+    :::prose-img{.rounded-lg src="/about/card4.jpg" alt="Correcting a garment defect"}
     :::
   #strategyList4
   Any defect found is fixed immediately

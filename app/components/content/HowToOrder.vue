@@ -15,6 +15,7 @@ const { data: rawData } = await useAsyncData('how-to-order', () =>
 const data = computed(() =>
     (rawData.value || []).map((item) => ({
         ...item,
+        label: locale.value === 'en' ? item['title-en'] : '',
         description: locale.value === 'en' ? (item['description-en'] ?? item.description) : item.description,
     })),
 );
@@ -150,7 +151,7 @@ useScrollTriggerRef(rootRef, ({ gsap, el }) => {
         <div ref="rootRef" class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12 mt-8">
             <div
                 v-for="(item, i) in data"
-                :key="item.label"
+                :key="item.order"
                 class="how-step flex flex-col items-center text-center"
             >
                 <div class="relative inline-block">

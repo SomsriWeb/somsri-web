@@ -14,7 +14,7 @@ const nameOf = (item: { name: string; 'name-en'?: string }) => (locale.value ===
 
 <template>
     <section class="pb-16">
-        <h2 class="text-primary text-1xl md:text-4xl font-bold text-center mb-5">{{ t('title') }}</h2>
+        <component :is="locale === 'en' ? 'h1' : 'h2'" class="text-primary text-1xl md:text-4xl font-bold text-center mb-5">{{ t('title') }}</component>
         <div class="grid grid-rows-1 gap-3">
             <div v-for="(item, index) in step" :key="index" class="flex flex-col items-center">
                 <ProseImg :src="item.image" :alt="nameOf(item)" class="max-w-md object-contain" />

@@ -76,10 +76,10 @@ Fan merch and artist shirts are T-shirts that work as everyday fashion — wheth
 
     ::slider{:items="2" :slidesPerView="2"}
     #item-1
-    <ProseImg src="/produce-tshirt/price-chart-cotton-100.png" />
+    <ProseImg src="/produce-tshirt/price-chart-cotton-100.png" alt="Blank 100% cotton T-shirt prices by size and order quantity" />
 
     #item-2
-    <ProseImg src="/produce-tshirt/price-chart-cotton-comb-32.png" />
+    <ProseImg src="/produce-tshirt/price-chart-cotton-comb-32.png" alt="Blank Cotton Comb 32 T-shirt prices by size and order quantity" />
     ::
 
     ::center
@@ -90,7 +90,7 @@ Fan merch and artist shirts are T-shirts that work as everyday fashion — wheth
 
     ::center{class="gap-5 flex-col sm:flex-row items-start"}
         ::card{}
-        ![](/somsri-with-tie-dye/tie-dye-caution-1.png)
+        ![Separating tie-dye garments from other laundry](/somsri-with-tie-dye/tie-dye-caution-1.png)
 
             ::center
             <ProseH3 as="h4" class="text-center">Wash Separately from Other Fabrics</ProseH3>
@@ -99,7 +99,7 @@ Fan merch and artist shirts are T-shirts that work as everyday fashion — wheth
         ::
 
         ::card{}
-        ![](/somsri-with-tie-dye/tie-dye-caution-2.png)
+        ![Strong detergent to avoid when washing tie-dye shirts](/somsri-with-tie-dye/tie-dye-caution-2.png)
         
             ::center
             <ProseH3 as="h4" class="text-center">Avoid Strong Detergents</ProseH3>

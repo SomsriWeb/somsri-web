@@ -20,7 +20,7 @@ interface Slots {
 }
 defineSlots<Slots>();
 
-const { t } = useI18n({ useScope: 'local' });
+const { t, locale } = useI18n({ useScope: 'local' });
 </script>
 
 <i18n lang="json">
@@ -36,6 +36,9 @@ const { t } = useI18n({ useScope: 'local' });
     },
     "en": {
         "title": "Tote Bag Shapes",
+        "gtwm": "Gusseted tote bag with long handles",
+        "korea": "Korean-style tote bag with integrated handles",
+        "square": "Square canvas tote bag",
         "description": "Our TOTE BAG (canvas) can be customized to the size and shape you need. Choose from 3 factory patterns:",
         "sizes": [
             "13in x 21in (22-inch strap)",
@@ -56,19 +59,19 @@ const { t } = useI18n({ useScope: 'local' });
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
             <div>
-                <ProseImg :src="'/landing-page-tote-bag/GTWM.png'" class="mb-5" />
+                <ProseImg :src="'/landing-page-tote-bag/GTWM.png'" :alt="locale === 'en' ? t('gtwm') : ''" class="mb-5" />
                 <ProseH3 class="!text-white text-center">GTWM</ProseH3>
                 <ProseP class="!text-white text-center">{{ t('sizes.0') }}</ProseP>
             </div>
 
             <div>
-                <ProseImg :src="'/landing-page-tote-bag/KOREA.png'" class="mb-5" />
+                <ProseImg :src="'/landing-page-tote-bag/KOREA.png'" :alt="locale === 'en' ? t('korea') : ''" class="mb-5" />
                 <ProseH3 class="!text-white text-center">Korea</ProseH3>
                 <ProseP class="!text-white text-center">{{ t('sizes.1') }}</ProseP>
             </div>
 
             <div>
-                <ProseImg :src="'/landing-page-tote-bag/SQUARE.png'" class="mb-5" />
+                <ProseImg :src="'/landing-page-tote-bag/SQUARE.png'" :alt="locale === 'en' ? t('square') : ''" class="mb-5" />
                 <ProseH3 class="!text-white text-center">Square</ProseH3>
                 <ProseP class="!text-white text-center">{{ t('sizes.2') }}</ProseP>
             </div>

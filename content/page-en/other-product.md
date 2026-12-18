@@ -40,6 +40,7 @@ We also manufacture almost anything made from fabric — cloth face masks, socks
 ::landing-page-image-text-split
 ---
 image: /other-product/example-other-product.png
+alt: Examples of custom accessories and promotional products
 imagePosition: 90% center
 overlayWidth: 50%
 ---
@@ -107,16 +108,16 @@ Somsri is ready to take care of you
   :::carousel{:items="4" :slidesPerView="2" :slidesPerViewMobile="2" :spaceBetween="32" :loop="true" :dot="true" :autoplay="false" :centered="false" breakpoints-preset="simple" slide-aspect-ratio="3/3" full-width}
 
   #item-1
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Sample 1" src="/other-product/yetizoo-slide.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Custom printed tumbler" src="/other-product/yetizoo-slide.png"}
 
   #item-2
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Sample 2" src="/other-product/apron-slide.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Custom apron" src="/other-product/apron-slide.png"}
 
   #item-3
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Sample 3" src="/other-product/yetizoo-slide.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Custom printed tumbler" src="/other-product/yetizoo-slide.png"}
 
   #item-4
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Sample 4" src="/other-product/apron-slide.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Custom apron" src="/other-product/apron-slide.png"}
   :::
 ::
 

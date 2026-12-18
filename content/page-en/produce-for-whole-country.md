@@ -1,12 +1,13 @@
 ---
-title: (Somsri) Search_T-shirt Production Nationwide [A] - SomsriTshirt
+title: Custom Apparel Manufacturing Across Thailand | SomsriTshirt
+description: Order custom T-shirts, polo shirts and sportswear for delivery across Thailand. Compare fabrics, printing methods, embroidery options and prices.
 navbar: false
 footer: false
 lineFloatingButton: false
 lineLink: https://contact.somsritshirt.com/f586a
 ---
 
-::landing-page-header-style-two{image="/produce-tshirt/banner.png"}
+::landing-page-header-style-two{image="/produce-tshirt/Banner.png" alt="Models wearing plain black and gray T-shirts"}
 #title
 Custom Apparel Manufacturing
 
@@ -50,10 +51,10 @@ Why Choose Somsri?
 
     ::slider{:items="2" :slidesPerView="2"}
     #item-1
-    <ProseImg src="/produce-tshirt/price-chart-cotton-100.png" />
+    <ProseImg src="/produce-tshirt/price-chart-cotton-100.png" alt="Blank 100% cotton T-shirt prices by size and order quantity" />
 
     #item-2
-    <ProseImg src="/produce-tshirt/price-chart-cotton-comb-32.png" />
+    <ProseImg src="/produce-tshirt/price-chart-cotton-comb-32.png" alt="Blank Cotton Comb 32 T-shirt prices by size and order quantity" />
     ::
 
 <ProseP class="!text-primary text-center text-xl">**We provide thorough QC & Packing services**</ProseP>
@@ -62,25 +63,25 @@ Why Choose Somsri?
 
     ::slider{:items="7"}
     #item-1
-    <ProseImg src="/produce-tshirt/screen-size-1.png" />
+    <ProseImg src="/produce-tshirt/screen-size-1.png" alt="Recommended front print sizes and placements for regular-fit T-shirts" />
 
     #item-2
-    <ProseImg src="/produce-tshirt/screen-size-2.png" />
+    <ProseImg src="/produce-tshirt/screen-size-2.png" alt="Recommended back print sizes and placements for regular-fit T-shirts" />
 
     #item-3
-    <ProseImg src="/produce-tshirt/screen-size-3.png" />
+    <ProseImg src="/produce-tshirt/screen-size-3.png" alt="Recommended front print sizes and placements for oversized T-shirts" />
 
     #item-4
-    <ProseImg src="/produce-tshirt/screen-size-4.png" />
+    <ProseImg src="/produce-tshirt/screen-size-4.png" alt="Recommended back print sizes and placements for oversized T-shirts" />
     
     #item-5
-    <ProseImg src="/produce-tshirt/screen-size-5.png" />
+    <ProseImg src="/produce-tshirt/screen-size-5.png" alt="Recommended front print sizes and placements for polo shirts" />
 
     #item-6
-    <ProseImg src="/produce-tshirt/screen-size-6.png" />
+    <ProseImg src="/produce-tshirt/screen-size-6.png" alt="Recommended back print sizes and placements for polo shirts" />
 
     #item-7
-    <ProseImg src="/produce-tshirt/screen-size-7.png" />
+    <ProseImg src="/produce-tshirt/screen-size-7.png" alt="Standard print and embroidery positions measured from the neckline or shoulder" />
     ::
 
 ## Screen Printing Prices
@@ -142,10 +143,10 @@ Why Choose Somsri?
 
     ::slider{:items="2"}
     #item-1
-    <ProseImg src="/produce-tshirt/sublimation-port-1.png" />
+    <ProseImg src="/produce-tshirt/sublimation-port-1.png" alt="Sublimated team jersey with a camouflage pattern and custom emblems" />
 
     #item-2
-    <ProseImg src="/produce-tshirt/sublimation-port-2.png" />
+    <ProseImg src="/produce-tshirt/sublimation-port-2.png" alt="Pink running shirt with a full-color sublimation print" />
     ::
 
     ::center

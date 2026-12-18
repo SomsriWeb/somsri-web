@@ -1,7 +1,7 @@
 ---
 title: Custom Caps & Premium Hats with Logo Printing & Embroidery | SomsriTshirt
 activeNavbar: true
-description: Custom hat manufacturer with sharp logo printing and embroidery: team caps, baseball caps, bucket and outdoor hats. Fast delivery, 90-day warranty.
+description: Order custom baseball caps, bucket hats and outdoor hats with printed or embroidered logos. Explore hat styles and pricing from SomsriTshirt.
 footer: false
 lineFloatingButton: true
 lineLink: https://contact.somsritshirt.com/2b64f
@@ -12,6 +12,8 @@ navbar: true
 ::landing-page-header-style-one
 ---
 image: /landing-page-real-hat/banner.png
+titleAsTag: h1
+alt: Custom caps and hats with printed and embroidered logos
 ---
   :::description-pills
   ---
@@ -48,7 +50,6 @@ Premium, export-quality craftsmanship and brand-level finishing at an affordable
   :::
 ::
 
-\::
 
 :why-choose-somsri
 
