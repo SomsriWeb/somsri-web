@@ -1,15 +1,14 @@
 <script setup lang="ts">
-import { useAttrs } from 'vue'
-
 interface Props {
     image: string;
     alt?: string;
+    to?: string;
+    href?: string;
 }
-defineProps<Props>();
+const props = defineProps<Props>();
 
-const attrs = useAttrs();
-
-const link = attrs.to || attrs.href || '';
+const localizePath = await useLocalizedPath();
+const link = computed(() => localizePath(props.to || props.href || ''));
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	const { t } = useI18n({ useScope: 'local' })
+	const { t, locale } = useI18n({ useScope: 'local' })
 
 	// VARIALBE
 	const items = computed(() => [
@@ -8,7 +8,7 @@
 			title: t("sublimation.title"),
 			description: t("sublimation.description"),
 			image: "/produce-tshirt/sublimation.png",
-			alt: t("sublimation.alt"),
+			alt: locale.value === 'en' ? t("sublimation.title") : t("sublimation.alt"),
 		},
 	])
 </script>
@@ -26,7 +26,7 @@
 		"sublimation": {
 			"title": "Sublimation Printing",
 			"description": "A hugely popular printing method that uses heat to make the ink penetrate into the fabric. Widely used for sportswear and jerseys.",
-			"alt": "Sublimation printing prices"
+			"alt": "Sublimation printing rates by quantity and print area"
 		}
 	}
 }
@@ -53,7 +53,7 @@
 		<div class="flex justify-center">
 			<ProseImg
 				src="/produce-tshirt/sublimation-price-table.jpg"
-				alt="sport price"
+				:alt="locale === 'en' ? t('sublimation.alt') : 'sport price'"
 				class="max-w-[25rem]"
 			/>
 		</div>

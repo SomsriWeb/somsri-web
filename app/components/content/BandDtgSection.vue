@@ -20,8 +20,9 @@ interface Slots {
 }
 defineSlots<Slots>();
 
-const { t } = useI18n({ useScope: 'local' });
+const { t, locale } = useI18n({ useScope: 'local' });
 const localizePath = await useLocalizedPath();
+const screenLink = computed(() => localizePath(locale.value === 'en' ? '/screen-t-shirt-service' : '/screen'));
 </script>
 
 <i18n lang="json">
@@ -76,7 +77,7 @@ const localizePath = await useLocalizedPath();
                     </div>
                     <div class="flex-1 text-base sm:text-lg lg:text-xl text-stone-800 leading-relaxed font-normal text-left pt-1">
                         <slot name="headerDescription">
-                            {{ t('headerDesc1') }} <NuxtLink :to="localizePath('/screen')" class="text-primary font-medium underline">{{ t('headerDescLink') }}</NuxtLink> {{ t('headerDesc2') }}
+                            {{ t('headerDesc1') }} <NuxtLink :to="screenLink" class="text-primary font-medium underline">{{ t('headerDescLink') }}</NuxtLink> {{ t('headerDesc2') }}
                         </slot>
                     </div>
                 </div>
@@ -137,7 +138,7 @@ const localizePath = await useLocalizedPath();
                     </p>
                     <p class="text-base text-stone-800 leading-relaxed font-normal px-2 pt-1 text-center">
                         <slot name="headerDescription">
-                            {{ t('headerDesc1') }} <NuxtLink :to="localizePath('/screen')" class="text-primary font-medium underline">{{ t('headerDescLink') }}</NuxtLink> {{ t('headerDesc2') }}
+                            {{ t('headerDesc1') }} <NuxtLink :to="screenLink" class="text-primary font-medium underline">{{ t('headerDescLink') }}</NuxtLink> {{ t('headerDesc2') }}
                         </slot>
                     </p>
                 </div>

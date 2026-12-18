@@ -91,10 +91,10 @@ Fandom and artist shirts are T-shirts that work as everyday fashion — whether 
   slides-per-view: 2
   ---
   #item-1
-  :prose-img{src="/produce-tshirt/price-chart-cotton-100.png"}
+  :prose-img{src="/produce-tshirt/price-chart-cotton-100.png" alt="Blank 100% cotton T-shirt prices by size and order quantity"}
 
   #item-2
-  :prose-img{src="/produce-tshirt/price-chart-cotton-comb-32.png"}
+  :prose-img{src="/produce-tshirt/price-chart-cotton-comb-32.png" alt="Blank Cotton Comb 32 T-shirt prices by size and order quantity"}
   :::
 
   :::prose-h3{.text-center as="p"}

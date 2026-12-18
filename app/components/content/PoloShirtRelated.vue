@@ -9,6 +9,7 @@ interface Props {
     items: RelatedLink[];
 }
 const { items } = defineProps<Props>();
+const localizePath = await useLocalizedPath();
 
 interface Slots {
     eyebrow?: () => unknown;
@@ -29,7 +30,7 @@ defineSlots<Slots>();
                 <NuxtLink
                     v-for="(item, i) in items"
                     :key="i"
-                    :to="item.to"
+                    :to="localizePath(item.to)"
                     class="group block rounded-xl border border-stone-200 bg-white p-5 transition-colors hover:border-primary"
                 >
                     <small v-if="item.category" class="text-xs font-bold text-primary">{{ item.category }}</small>

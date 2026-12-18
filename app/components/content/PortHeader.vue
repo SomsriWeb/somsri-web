@@ -28,6 +28,7 @@ interface Slots {
 }
 
 defineSlots<Slots>();
+const { locale } = useI18n();
 </script>
 
 <template>
@@ -42,7 +43,7 @@ defineSlots<Slots>();
     </div>
 
     <div>
-        <ProseH1 class="text-center text-5xl font-bold text-primary mb-3">
+        <ProseH1 v-if="locale !== 'en' || $slots.title" class="text-center text-5xl font-bold text-primary mb-3">
             <slot mdc-unwrap="p" name="title" />
         </ProseH1>
     </div>

@@ -1,6 +1,6 @@
 ---
-title: Garment factory offering T-shirt and polo shirt production, custom-made apparel, and bulk orders.
-description: We are a garment factory specializing in custom T-shirt production with screen printing — delivering high quality at wholesale prices. We produce and supply shirts with custom logo printing, helping you build your own brand.
+title: Custom Apparel and Printed Products | SomsriTshirt
+description: Browse custom T-shirts, polo shirts, sportswear, tote bags, face masks and other products available from SomsriTshirt.
 lineLink: https://contact.somsritshirt.com/3d975
 activeNavbar: true
 ---

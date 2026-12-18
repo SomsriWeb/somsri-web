@@ -388,7 +388,7 @@ Design your own
 Polo shirt components: customize the collar, placket, sleeves and pockets
 
 #description
-No design in mind yet? The SomsriTshirt Artwork team will design it for you free of charge, or start with our [online shirt design tool](/design).
+No design in mind yet? The SomsriTshirt Artwork team will design it for you free of charge, or start with our [online shirt design tool](/shop?type=polo).
 ::
 
 ::polo-shirt-logo-techniques{id="logo"}
@@ -660,7 +660,7 @@ items:
   - to: /blog
     category: Article
     title: 'Embroidered logo vs. screen printing: which is better?'
-  - to: /design
+  - to: /shop?type=polo
     category: Tool
     title: Design your polo shirt online
 ---

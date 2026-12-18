@@ -11,6 +11,7 @@ interface PriceGroup {
 
 interface LeftPanel {
     image?: string
+    alt?: string
     title: string
     lines?: string[]
 }
@@ -58,7 +59,7 @@ const { t } = useI18n({ useScope: 'local' })
                 <img
                     v-if="leftPanel.image"
                     :src="leftPanel.image"
-                    :alt="leftPanel.title"
+                    :alt="leftPanel.alt ?? leftPanel.title"
                     class="w-14 h-14 md:w-16 md:h-16 lg:w-24 lg:h-24 object-contain"
                 />
                 <div class="text-primary font-bold text-base md:text-lg lg:text-2xl leading-tight break-words">

@@ -8,6 +8,7 @@ withDefaults(defineProps<Props>(), {
     duration: 60,
 });
 
+const { locale } = useI18n();
 const { data: artists } = await useAsyncData('band-collaborators', () =>
     queryCollection('collaborators')
         .where('category', '=', 'artist')
@@ -25,7 +26,7 @@ const { data: artists } = await useAsyncData('band-collaborators', () =>
                     :key="brand.src"
                     class="h-6 w-auto object-contain mx-2"
                     :src="brand.src"
-                    :alt="brand.alt"
+                    :alt="locale === 'en' ? (brand['alt-en'] ?? brand.alt) : brand.alt"
                 />
             </Vue3Marquee>
         </ClientOnly>

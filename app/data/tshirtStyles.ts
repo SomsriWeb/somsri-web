@@ -1,10 +1,12 @@
 export const tshirtStyles = [
     {
         label: 'เสื้อยืดคอกลม',
+        labelEn: 'Crew Neck',
         image: '/image/product/tshirt/tshirt_round_neck.png',
     },
     {
         label: 'เสื้อยืดคอวี',
+        labelEn: 'V-Neck',
         image: '/image/product/tshirt/tshirt_V_neck.png',
     },
     {

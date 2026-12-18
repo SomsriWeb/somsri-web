@@ -18,6 +18,7 @@ seo:
 ---
 class: pt-5
 image: /sport-shirt-min-100/banner.png
+alt: Runner crossing the finish line in a custom pink race shirt
 ---
 #title
 Custom Sportswear
@@ -49,10 +50,10 @@ Minimum order of just 100 pieces
   items: 2
   ---
   #item-1
-  :prose-img{src="/produce-tshirt/sublimation-port-1.png"}
+  :prose-img{src="/produce-tshirt/sublimation-port-1.png" alt="Sublimated team jersey with a camouflage pattern and custom emblems"}
 
   #item-2
-  :prose-img{src="/produce-tshirt/sublimation-port-2.png"}
+  :prose-img{src="/produce-tshirt/sublimation-port-2.png" alt="Pink running shirt with a full-color sublimation print"}
   :::
 
   ::center
@@ -71,10 +72,10 @@ Minimum order of just 100 pieces
   slides-per-view: 2
   ---
   #item-1
-  :prose-img{src="/sport-shirt-min-100/tshirt-price-table.png"}
+  :prose-img{src="/sport-shirt-min-100/tshirt-price-table.png" alt="Microfiber sports T-shirt prices by size and order quantity"}
 
   #item-2
-  :prose-img{src="/sport-shirt-min-100/polo-price-table.png"}
+  :prose-img{src="/sport-shirt-min-100/polo-price-table.png" alt="Microfiber sports polo shirt prices by size and order quantity"}
   :::
 
   :::prose-p{.!text-primary.text-center.text-xl}

@@ -17,6 +17,7 @@ seo:
 ::landing-page-header-style-two
 ---
 image: /somsri-with-the-elephant-pants/banner.png
+alt: Custom elephant print pants
 ---
   :::description-pills
   ---
@@ -53,21 +54,21 @@ Any style, with your own custom patterns
 ## Our Work
 
   :::card
-  ![](/somsri-with-the-elephant-pants/elephant-pants-1.png)
+  ![Custom elephant print pants](/somsri-with-the-elephant-pants/elephant-pants-1.png)
   :::
 
   :::card
-  ![](/somsri-with-the-elephant-pants/elephant-pants-2.png)
+  ![Examples of patterned elephant pants](/somsri-with-the-elephant-pants/elephant-pants-2.png)
   :::
 
 ## Popular Fabrics for Elephant Pants
 
   :::card
-  ![](/somsri-with-the-elephant-pants/fabric-1.png)
+  ![Lightweight, breathable microfiber fabric](/somsri-with-the-elephant-pants/fabric-1.png)
   :::
 
   :::card
-  ![](/somsri-with-the-elephant-pants/fabric-2.png)
+  ![Soft, quick-drying Italian silk fabric](/somsri-with-the-elephant-pants/fabric-2.png)
   :::
 
   :::prose-h3{.text-center as="p"}
@@ -77,7 +78,7 @@ Any style, with your own custom patterns
 ## Pants Styles
 
   :::card
-  ![](/somsri-with-the-elephant-pants/pant-style-1.png)
+  ![Jogger pants with elastic cuffs](/somsri-with-the-elephant-pants/pant-style-1.png)
 
     ::::prose-h4{.text-center as="p"}
     Elastic Cuffs (Jogger)
@@ -85,7 +86,7 @@ Any style, with your own custom patterns
   :::
 
   :::card
-  ![](/somsri-with-the-elephant-pants/pant-style-2.png)
+  ![Straight-leg pants](/somsri-with-the-elephant-pants/pant-style-2.png)
 
     ::::prose-h4{.text-center as="p"}
     Straight Leg
@@ -95,7 +96,7 @@ Any style, with your own custom patterns
 ## Why Are Elephant Pants So Popular?
 
   :::card
-  ![](/somsri-with-the-elephant-pants/why-1.png)
+  ![Elephant pants for sale in Thailand](/somsri-with-the-elephant-pants/why-1.png)
 
   ### Easy to Find
 
@@ -103,7 +104,7 @@ Any style, with your own custom patterns
   :::
 
   :::card
-  ![](/somsri-with-the-elephant-pants/why-2.png)
+  ![Long elephant pants for visiting Thai landmarks](/somsri-with-the-elephant-pants/why-2.png)
 
   ### Suitable for Any Occasion
 
@@ -111,7 +112,7 @@ Any style, with your own custom patterns
   :::
 
   :::card
-  ![](/somsri-with-the-elephant-pants/why-3.png)
+  ![Elephant print pants as a souvenir from Thailand](/somsri-with-the-elephant-pants/why-3.png)
 
   ### A Thai Icon
 
@@ -121,11 +122,11 @@ Any style, with your own custom patterns
 ## Elephant Pants Pattern Examples
 
   :::card
-  ![](/somsri-with-the-elephant-pants/pattern-1.png)
+  ![First example of a custom elephant print](/somsri-with-the-elephant-pants/pattern-1.png)
   :::
 
   :::card
-  ![](/somsri-with-the-elephant-pants/pattern-2.png)
+  ![Second example of a custom elephant print](/somsri-with-the-elephant-pants/pattern-2.png)
   :::
 ::
 

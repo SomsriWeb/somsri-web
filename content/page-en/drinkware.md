@@ -55,16 +55,16 @@ From logo-printed cups that build your store's brand
   :::carousel{:items="4" :slidesPerView="2" :slidesPerViewMobile="2" :spaceBetween="32" :loop="true" :dot="true" :autoplay="false" :centered="false" breakpoints-preset="simple" slide-aspect-ratio="3/3" full-width}
 
   #item-1
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example 1" src="/drinkware/slide1.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Custom printed drinkware" src="/drinkware/slide1.png"}
 
   #item-2
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example 2" src="/drinkware/slide2.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example of a branded tumbler" src="/drinkware/slide2.png"}
 
   #item-3
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example 3" src="/drinkware/slide1.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Custom printed drinkware" src="/drinkware/slide1.png"}
 
   #item-4
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example 4" src="/drinkware/slide2.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example of a branded tumbler" src="/drinkware/slide2.png"}
   :::
 ::
 
@@ -77,7 +77,8 @@ From logo-printed cups that build your store's brand
   ---
   showSize: false
   leftPanel:
-    image: '/drinkware/drinkware-nobg.png' 
+    image: '/drinkware/drinkware-nobg.png'
+    alt: Custom printed mugs and tumblers
     title: ''
   columns:
     - 'Classic'

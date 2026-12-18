@@ -33,7 +33,7 @@ const cardUi = {
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <UCard v-for="item in data" :key="item.label" :ui="cardUi">
-                <ProseImg :src="item.image" class="mb-1" />
+                <ProseImg :src="item.image" :alt="locale === 'en' ? item['label-en'] : ''" class="mb-1" />
                 <h3 class="text-center text-primary text-xl">{{ locale === 'en' ? (item['label-en'] ?? item.label) : item.label }}</h3>
 
                 <div class="overflow-x-auto">

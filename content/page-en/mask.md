@@ -60,6 +60,7 @@ Choose the fabric that suits your use
 ::landing-page-image-text-split
 ---
 image: /mask/ms1.png
+alt: Muslin fabric for cloth face masks
 overlayPosition: right
 overlayColor: bg-black/70
 textColor: text-white
@@ -81,6 +82,7 @@ Muslin
 ::landing-page-image-text-split
 ---
 image: /mask/ms2.png
+alt: Dry-Tech fabric for cloth face masks
 overlayPosition: left
 overlayColor: bg-black/70
 textColor: text-white
@@ -101,6 +103,7 @@ Dry-Tech Fabric
 ::landing-page-image-text-split
 ---
 image: /mask/ms3.png
+alt: Polyester TK fabric for cloth face masks
 overlayPosition: right
 overlayColor: bg-black/70
 textColor: text-white
@@ -122,6 +125,7 @@ Polyester / TK Fabric
 ::landing-page-image-text-split
 ---
 image: /mask/ms4.png
+alt: Dry-Tech fabric for cloth face masks
 overlayPosition: left
 overlayColor: bg-black/70
 textColor: text-white
@@ -146,6 +150,7 @@ Recommended Printing Technique
 ::landing-page-image-text-split
 ---
 image: /mask/example-ms.png
+alt: Direct-to-film print on a cloth mask
 textColor: text-black-700
 contentLayout: row
 showDivider: false
@@ -175,16 +180,16 @@ More Product Samples
   :::carousel{:items="4" :slidesPerView="2" :slidesPerViewMobile="2" :spaceBetween="32" :loop="true" :dot="true" :autoplay="false" :centered="false" breakpoints-preset="simple" slide-aspect-ratio="3/3" full-width}
 
   #item-1
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Sample 1" src="/mask/slide1.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Custom cloth face masks" src="/mask/slide1.png"}
 
   #item-2
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Sample 2" src="/mask/slide2.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example of a printed face mask" src="/mask/slide2.png"}
 
   #item-3
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Sample 3" src="/mask/slide1.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Custom cloth face masks" src="/mask/slide1.png"}
 
   #item-4
-  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Sample 4" src="/mask/slide2.png"}
+  :prose-img{.rounded-2xl.object-cover.h-full.w-full alt="Example of a printed face mask" src="/mask/slide2.png"}
   :::
 
   ::section-title{align="center"}

@@ -13,6 +13,7 @@ interface Slots {
 	description(): string;
 }
 defineSlots<Slots>();
+const { locale } = useI18n();
 
 
 </script>
@@ -36,7 +37,7 @@ defineSlots<Slots>();
 				</div>
 
 				<div>
-					<ProseImg class="w-full" src="/screen-tshirt-service/tshirt.png" />
+					<ProseImg class="w-full" src="/screen-tshirt-service/tshirt.png" :alt="locale === 'en' ? 'Screen-printed T-shirt' : ''" />
 				</div>
 			</div>
 		</header>

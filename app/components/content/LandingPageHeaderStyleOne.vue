@@ -3,8 +3,9 @@
 interface Props {
     image: string;
     alt?: string;
+    titleAsTag?: 'h1' | 'h2';
 }
-const { image, alt = '' } = defineProps<Props>();
+const { image, alt = '', titleAsTag = 'h2' } = defineProps<Props>();
 
 const { t } = useI18n({ useScope: 'local' });
 </script>
@@ -20,7 +21,10 @@ const { t } = useI18n({ useScope: 'local' });
         <ProseImg :src="image" :alt="alt" class="col-span-2" />
 
         <div class="col-span-3 flex flex-col justify-center items-center p-5">
-            <ProseH2 size="2xl" class="text-center">
+            <ProseH1 v-if="titleAsTag === 'h1'" class="text-center">
+                <slot name="title" mdc-unwrap="p" />
+            </ProseH1>
+            <ProseH2 v-else size="2xl" class="text-center">
                 <slot name="title" mdc-unwrap="p" />
             </ProseH2>
 

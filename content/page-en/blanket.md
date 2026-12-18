@@ -12,6 +12,7 @@ navbar: true
 ::landing-page-header-style-two
 ---
 image: /blanket/blanket-banner.png
+alt: Custom printed blankets
 ---
 #title
 Custom Premium Blankets: Soft, Warm and High Quality
@@ -143,10 +144,10 @@ Ideal for organizations, hotels, resorts, premium merchandise and gift campaigns
   imageFit: cover
   ---
   #item-1
-  :prose-img{alt="Price list 1" src="/blanket/price-1.jpg"}
+  :prose-img{alt="Blanket prices by size and quantity for single-sided printing" src="/blanket/price-1.jpg"}
 
   #item-2
-  :prose-img{alt="Price list 2" src="/blanket/price-2.jpg"}
+  :prose-img{alt="Blanket prices by size and quantity for double-sided printing" src="/blanket/price-2.jpg"}
   :::
 
   :::title-with-description

@@ -87,13 +87,13 @@ function cardAlt(card: { alt: string; 'alt-en'?: string }) {
         "img7": "ตัวอย่างงานสกรีนเสื้อ"
     },
     "en": {
-        "img1": "Apparel factory with in-house screen printing",
-        "img2": "No ideas yet? No problem — we'll design it for you",
-        "img3": "Team shirts, class shirts, embroidery and screen printing",
-        "img4": "Custom shirt production with a wide range of screen printing techniques",
-        "img5": "Design and order your own custom shirts",
-        "img6": "The popular plastisol (rubber) screen printing technique",
-        "img7": "Screen-printed shirt samples"
+        "img1": "Yellow tote bag carried over a white T-shirt",
+        "img2": "Black T-shirt with a colourful portrait print",
+        "img3": "White graphic T-shirt paired with a navy cap",
+        "img4": "White hoodie with a small chest design",
+        "img5": "Grey tie-dye graphic shirt and navy cap",
+        "img6": "Black overshirt worn over a matching T-shirt",
+        "img7": "White T-shirt with a red graphic under a striped overshirt"
     }
 }
 </i18n>
@@ -120,7 +120,7 @@ function cardAlt(card: { alt: string; 'alt-en'?: string }) {
             <HomePortfolioCard
                 v-for="card in portfolioCards"
                 :key="card.image"
-                :name="cardAlt(card)"
+                :name="locale === 'th' ? card.alt : ''"
                 url="#"
                 :image="card.image"
                 :alt="cardAlt(card)"

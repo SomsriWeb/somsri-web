@@ -2,11 +2,11 @@
 title: T-Shirt Price Rates – Custom T-Shirt Production & Screen Printing
 seo:
   title: T-Shirt Price Rates – Custom T-Shirt Production & Screen Printing
-  description: SomsriTshirt T-shirt price rates: affordable custom brand, sports and company T-shirts with low minimums. The more you order, the less you pay.
+  description: Compare custom T-shirt prices by fabric, quantity and printing options for your clothing brand, sports team or company.
 navigation:
   title: T-Shirt Price Rates – Custom T-Shirt Production & Screen Printing
-  description: SomsriTshirt T-shirt price rates: affordable custom brand, sports and company T-shirts with low minimums. The more you order, the less you pay.
-description: SomsriTshirt T-shirt price rates: affordable custom brand, sports and company T-shirts with low minimums. The more you order, the less you pay.
+  description: Compare custom T-shirt prices by fabric, quantity and printing options for your clothing brand, sports team or company.
+description: Compare custom T-shirt prices by fabric, quantity and printing options for your clothing brand, sports team or company.
 activeNavbar: true
 lineLink: https://contact.somsritshirt.com/b98a0
 ---
