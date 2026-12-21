@@ -24,6 +24,9 @@ FROM oven/bun:1 AS production
 WORKDIR /app
 
 ENV NODE_ENV=production
+# sharp (/_ipx) allocates through glibc malloc, which keeps freed memory in per-thread
+# arenas. Capping the arenas stops RAM from staying high while the server is idle.
+ENV MALLOC_ARENA_MAX=2
 
 # Only `.output` folder is needed from the build stage
 COPY --from=build /app/.output /app
