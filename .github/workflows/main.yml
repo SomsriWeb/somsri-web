@@ -6,6 +6,8 @@ on:
     push:
         branches:
             - 'main'
+    # Started by the "Optimize images" workflow after it pushes resized images
+    workflow_dispatch:
 
 permissions:
   contents: read      # Allows checking out code

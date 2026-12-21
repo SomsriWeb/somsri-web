@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beasties } from 'vite-plugin-beasties';
 import { defineNuxtConfig } from 'nuxt/config';
@@ -5,6 +6,8 @@ import { defineNuxtConfig } from 'nuxt/config';
 const GTAG_ID = 'GTM-5HWK828';
 const META_PIXEL_ID = '796947021881915';
 const CLARITY_ID = process.env.NUXT_PUBLIC_SCRIPTS_CLARITY_ID || '';
+// Rewrites a Cloudflare image URL to /_ipx when Cloudflare cannot transform it (see the file for details)
+const IMAGE_FALLBACK_SCRIPT = readFileSync(new URL('./app/inline/image-fallback.js', import.meta.url), 'utf8');
 
 if (!CLARITY_ID) {
     console.warn('[nuxt.config] Missing Clarity ID: set NUXT_PUBLIC_SCRIPTS_CLARITY_ID in your .env file to enable Microsoft Clarity.');
@@ -93,6 +96,12 @@ export default defineNuxtConfig({
                     href: 'https://somsritshirt.com',
                 },
             ],
+            script: [
+                {
+                    innerHTML: IMAGE_FALLBACK_SCRIPT,
+                    tagPriority: 'critical',
+                },
+            ],
             meta: [
                 {
                     name: 'msapplication-TileColor',
@@ -104,6 +113,16 @@ export default defineNuxtConfig({
                 },
             ],
         },
+    },
+    image: {
+        // Production: Cloudflare transforms images (/cdn-cgi/image/...), so the server does not run sharp.
+        provider: 'cloudflare',
+        // Keep the /_ipx route: it is the fallback when Cloudflare fails (app/inline/image-fallback.js)
+        ipx: {},
+    },
+    $development: {
+        // /cdn-cgi/image/ only exists behind Cloudflare
+        image: { provider: 'ipx' },
     },
     seo: {},
     site: {
@@ -186,6 +205,7 @@ export default defineNuxtConfig({
             cache: { maxAge: 60 * 60 * 24 },
         },
         '/_ipx/**': { prerender: false },
+        '/cdn-cgi/**': { prerender: false },
         // URL ภาษาอังกฤษแบบเดิม → รูปแบบใหม่ /en/...
         '/contact-en': { redirect: { to: '/en/contact', statusCode: 301 } },
         '/product-en': { redirect: { to: '/en/product-type', statusCode: 301 } },
