@@ -1,0 +1,62 @@
+name: Optimize images
+run-name: Optimize images
+
+on:
+    schedule:
+        # every day at 00:00 Asia/Bangkok (17:00 UTC). GitHub may start scheduled runs a few minutes late.
+        - cron: '0 17 * * *'
+    workflow_dispatch:
+        inputs:
+            dry-run:
+                description: Only list the images that would be resized
+                type: boolean
+                default: false
+
+permissions:
+    contents: write # push the resized images to main
+    actions: write # start the DEPLOY workflow
+
+concurrency:
+    group: optimize-images
+    cancel-in-progress: false
+
+jobs:
+    optimize:
+        runs-on: ubuntu-latest
+        steps:
+            - name: 🛒 CHECKOUT
+              uses: actions/checkout@v4
+              with:
+                  ref: main
+
+            - name: Set up Bun
+              uses: oven-sh/setup-bun@v2
+
+            - name: Install dependencies
+              run: bun install --frozen-lockfile --ignore-scripts
+
+            - name: Resize images wider than 2560px
+              run: bun scripts/optimize-images.mjs ${{ inputs.dry-run && '--dry-run' || '' }}
+
+            - name: Commit and push to main
+              id: push
+              if: ${{ !inputs.dry-run }}
+              run: |
+                  git add -A public
+                  if git diff --cached --quiet; then
+                      echo "No images needed resizing"
+                      exit 0
+                  fi
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git commit -m "Resize images wider than 2560px"
+                  git pull --rebase origin main
+                  git push origin HEAD:main
+                  echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+            # A push made with GITHUB_TOKEN does not trigger other workflows, so start DEPLOY explicitly.
+            - name: Deploy
+              if: steps.push.outputs.pushed == 'true'
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: gh workflow run main.yml --ref main
