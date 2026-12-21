@@ -13,6 +13,17 @@ html {
     }
 }
 
+/* Studio's fixed-width sidebar uses rem tokens based on a 16px root. */
+nuxt-studio {
+    font-size: 16px;
+    --spacing: 4px;
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-base: 16px;
+    --text-lg: 18px;
+    --text-xl: 20px;
+}
+
 h1,
 h2,
 h3,
