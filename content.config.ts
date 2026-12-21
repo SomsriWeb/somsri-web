@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { defineContentConfig, defineCollection, property } from '@nuxt/content';
 import { z } from 'zod/v4';
 
@@ -24,6 +25,9 @@ const commonContentSchema = z.object({
         )
         .default([]),
 });
+
+// Page URLs (including the old /polo redirect) take precedence over new English posts.
+const englishPageFiles = readdirSync(new URL('./content/page-en/', import.meta.url)).filter((file) => file.endsWith('.md'));
 
 export default defineContentConfig({
     collections: {
@@ -56,6 +60,24 @@ export default defineContentConfig({
                 prefix: '/',
             },
             schema: commonContentSchema,
+        }),
+
+        // Studio uses the document path for its preview. Store the full English URL here.
+        blogEn: defineCollection({
+            type: 'page',
+            source: {
+                include: 'blog-en/*.md',
+                exclude: englishPageFiles.map((file) => `blog-en/${file}`),
+                prefix: '/en',
+            },
+            schema: commonContentSchema,
+        }),
+
+        // Studio builds its folder tree from documents, even before the first post exists.
+        blogEnFolder: defineCollection({
+            type: 'data',
+            source: 'blog-en/.navigation.yml',
+            schema: z.object({ title: z.string() }),
         }),
 
         navbar: defineCollection({
