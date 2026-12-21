@@ -18,17 +18,20 @@ interface Props {
 
 const props = defineProps<Props>();
 
+const { t } = useI18n({ useScope: 'local' });
+const localizePath = await useLocalizedPath();
+
 const galleryFilter = ref<'all' | GalleryCategory>('all');
 
-const filters: {
+const filters = computed<{
     value: 'all' | GalleryCategory;
     label: string;
-}[] = [
-    { value: 'all', label: 'ทั้งหมด' },
-    { value: 'screen', label: 'สกรีน' },
-    { value: 'emb', label: 'ปัก' },
+}[]>(() => [
+    { value: 'all', label: t('all') },
+    { value: 'screen', label: t('screen') },
+    { value: 'emb', label: t('emb') },
     { value: 'sub', label: 'Sublimation' },
-];
+]);
 
 const filteredItems = computed(() => {
     if (galleryFilter.value === 'all') {
@@ -40,6 +43,27 @@ const filteredItems = computed(() => {
     );
 });
 </script>
+
+<i18n lang="json">
+{
+    "th": {
+        "all": "ทั้งหมด",
+        "screen": "สกรีน",
+        "emb": "ปัก",
+        "filter": "กรองประเภทผลงาน",
+        "results": "แสดง {count} ผลงาน",
+        "portfolio": "ดูผลงานทั้งหมด"
+    },
+    "en": {
+        "all": "All",
+        "screen": "Printing",
+        "emb": "Embroidery",
+        "filter": "Filter by technique",
+        "results": "{count} example shown | {count} examples shown",
+        "portfolio": "View full portfolio"
+    }
+}
+</i18n>
 
 <template>
     <section class="scroll-mt-24 px-5 py-10 lg:px-18 lg:py-14">
@@ -57,7 +81,7 @@ const filteredItems = computed(() => {
 
             <div
                 role="group"
-                aria-label="กรองประเภทผลงาน"
+                :aria-label="t('filter')"
                 class="mb-6 flex flex-wrap gap-2"
             >
                 <button
@@ -82,7 +106,7 @@ const filteredItems = computed(() => {
                 aria-atomic="true"
                 class="sr-only"
             >
-                แสดง {{ filteredItems.length }} ผลงาน
+                {{ t('results', { count: filteredItems.length }) }}
             </div>
 
             <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
@@ -110,11 +134,11 @@ const filteredItems = computed(() => {
 
             <div class="mt-6">
                 <UButton
-                    to="/portfolio"
+                    :to="localizePath('/portfolio')"
                     color="primary"
                     variant="outline"
                 >
-                    ดูผลงานทั้งหมด
+                    {{ t('portfolio') }}
                 </UButton>
             </div>
         </div>

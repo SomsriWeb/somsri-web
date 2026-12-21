@@ -3,8 +3,9 @@ interface Props {
     image: string;
     imageMobile?: string;
     alt?: string;
+    mobileHeadingTag?: 'h1' | 'h2';
 }
-const { image, imageMobile, alt = '' } = defineProps<Props>();
+const { image, imageMobile, alt = '', mobileHeadingTag = 'h1' } = defineProps<Props>();
 
 interface Slots {
     /** ป้ายเล็กสี primary บนสุด เช่น "ความรู้เรื่องการผลิตกระเป๋าผ้า" */
@@ -57,9 +58,9 @@ defineSlots<Slots>();
                 <p v-if="$slots.eyebrow" class="mb-2 text-sm font-bold text-primary">
                     <slot name="eyebrow" mdc-unwrap="p" />
                 </p>
-                <h1 class="text-2xl leading-snug font-bold text-stone-900">
+                <component :is="mobileHeadingTag" class="text-2xl leading-snug font-bold text-stone-900">
                     <slot name="title" mdc-unwrap="p" />
-                </h1>
+                </component>
                 <div v-if="$slots.description" class="mt-3 text-sm text-stone-700">
                     <slot name="description" mdc-unwrap="p" />
                 </div>

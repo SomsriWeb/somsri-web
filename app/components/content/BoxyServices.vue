@@ -10,11 +10,24 @@ interface Props {
 }
 
 defineProps<Props>();
+
+const { t } = useI18n({ useScope: 'local' });
 </script>
+
+<i18n lang="json">
+{
+    "th": {
+        "services": "บริการเพิ่มเติมสำหรับเสื้อ Boxy"
+    },
+    "en": {
+        "services": "Additional services for boxy T-shirts"
+    }
+}
+</i18n>
 
 <template>
     <section
-        aria-label="บริการเพิ่มเติมสำหรับเสื้อ Boxy"
+        :aria-label="t('services')"
         class="px-5 pb-10 lg:px-18 lg:pb-14"
     >
         <div class="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">

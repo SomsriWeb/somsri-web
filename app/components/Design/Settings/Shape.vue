@@ -33,19 +33,59 @@
 		activeObject.value.set("backgroundColor", editableTextData.value.backgroundColor)
 		rerender()
 	}
+
+	function closeSettings() {
+		activeCanvas.value.discardActiveObject()
+		rerender()
+	}
+
+	const { t, locale } = useI18n({ useScope: "local" })
 </script>
 
+<i18n lang="json">
+{
+    "th": {
+        "settings": "ตั้งค่ารูปร่าง",
+        "color": "สีรูปร่าง",
+        "background": "สีพื้นหลัง"
+    },
+    "en": {
+        "close": "Close",
+        "settings": "Shape settings",
+        "color": "Shape color",
+        "background": "Background"
+    }
+}
+</i18n>
+
 <template>
-	<div class="h-screen flex items-center max-w-96">
-		<div class="w-full h-fit max-h-[30rem] bg-stone-100 rounded-lg p-3 shadow-lg space-y-3">
+	<div
+		class="h-screen flex items-center max-w-96"
+		:class="{ '!max-w-[min(420px,100vw-1.5rem)] !z-30 pointer-events-none': locale === 'en' }"
+	>
+		<div
+			class="w-full h-fit max-h-[30rem] bg-stone-100 rounded-lg p-3 shadow-lg space-y-3"
+			:class="{ '!max-h-[72vh] overflow-auto pointer-events-auto': locale === 'en' }"
+		>
 			<div class="flex justify-between items-center gap-3 mb-3">
-				<ProseH2>ตั้งค่ารูปร่าง</ProseH2>
+				<ProseH2>{{ t('settings') }}</ProseH2>
+				<UButton
+					v-if="locale === 'en'"
+					:aria-label="t('close')"
+					size="sm"
+					type="button"
+					icon="i-material-symbols-close-rounded"
+					color="error"
+					variant="ghost"
+					class="!min-w-fit"
+					@click="closeSettings"
+				/>
 			</div>
 
 			<div class="flex gap-1">
 				<div>
 					<label class="block">
-						<p>สีรูปร่าง</p>
+						<p>{{ t('color') }}</p>
 					</label>
 					<ColorPicker
 						v-model:pure-color="editableTextData.fill"
@@ -55,7 +95,7 @@
 				</div>
 				<div>
 					<label class="block">
-						<p>สีพื้นหลัง</p>
+						<p>{{ t('background') }}</p>
 					</label>
 					<ColorPicker
 						v-model:pure-color="editableTextData.backgroundColor"

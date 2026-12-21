@@ -18,11 +18,33 @@ interface Props {
 
 withDefaults(defineProps<Props>(), {
     facts: () => [],
-    lineLabel: 'ทักไลน์ ขอราคาเสื้อ Boxy',
+    lineLabel: undefined,
 });
 
 const lineLink = inject<string>(LINE_LINK);
+
+const { t } = useI18n({ useScope: 'local' });
+const localizePath = await useLocalizedPath();
 </script>
+
+<i18n lang="json">
+{
+    "th": {
+        "home": "หน้าหลัก",
+        "shirts": "เสื้อยืด",
+        "boxy": "เสื้อ Boxy",
+        "quote": "ทักไลน์ ขอราคาเสื้อ Boxy",
+        "price": "ดูราคา"
+    },
+    "en": {
+        "home": "Home",
+        "shirts": "T-Shirts",
+        "boxy": "Boxy T-Shirts",
+        "quote": "Get a quote on LINE",
+        "price": "See prices"
+    }
+}
+</i18n>
 
 <template>
     <section class="bg-white px-5 py-8 lg:px-18 lg:py-12">
@@ -31,19 +53,19 @@ const lineLink = inject<string>(LINE_LINK);
                 aria-label="breadcrumb"
                 class="mb-5 flex flex-wrap items-center gap-2 text-sm text-stone-500"
             >
-                <NuxtLink to="/" class="hover:text-primary">
-                    หน้าหลัก
+                <NuxtLink :to="localizePath('/')" class="hover:text-primary">
+                    {{ t('home') }}
                 </NuxtLink>
 
                 <span aria-hidden="true">›</span>
 
-                <NuxtLink to="/tshirt" class="hover:text-primary">
-                    เสื้อยืด
+                <NuxtLink :to="localizePath('/tshirt')" class="hover:text-primary">
+                    {{ t('shirts') }}
                 </NuxtLink>
 
                 <span aria-hidden="true">›</span>
 
-                <span aria-current="page">เสื้อ Boxy</span>
+                <span aria-current="page">{{ t('boxy') }}</span>
             </nav>
 
             <div class="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
@@ -77,7 +99,7 @@ const lineLink = inject<string>(LINE_LINK);
                             color="primary"
                             size="lg"
                         >
-                            {{ lineLabel }}
+                            {{ lineLabel ?? t('quote') }}
                         </UButton>
 
                         <UButton
@@ -86,7 +108,7 @@ const lineLink = inject<string>(LINE_LINK);
                             variant="outline"
                             size="lg"
                         >
-                            ดูราคา
+                            {{ t('price') }}
                         </UButton>
                     </div>
 

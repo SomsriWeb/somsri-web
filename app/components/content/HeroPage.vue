@@ -4,10 +4,11 @@ interface Props {
     /** รูปสำหรับมือถือ ถ้าไม่ใส่จะ fallback ไปใช้ image ตัวเดียวกับ desktop */
     imageMobile?: string;
     alt?: string;
+    eyebrowTag?: 'p' | 'h1';
     /** คำนำหน้าตัวหนาก่อน slot suitFor เช่น "เหมาะกับ" หรือ "เชื่อใจโดย" */
     suitForLabel?: string;
 }
-const { image, imageMobile, alt = '', suitForLabel = '' } = defineProps<Props>();
+const { image, imageMobile, alt = '', eyebrowTag = 'h1', suitForLabel = '' } = defineProps<Props>();
 
 const { t } = useI18n({ useScope: 'local' });
 
@@ -50,9 +51,9 @@ defineSlots<Slots>();
 
             <div class="relative z-10 flex w-full items-center py-16" style="padding-left: clamp(2.5rem, 6vw, 7rem)">
                 <div class="flex max-w-xl flex-col text-left">
-                    <h1 v-if="$slots.eyebrow" class="mb-2 text-2xl font-bold text-primary">
+                    <component :is="eyebrowTag" v-if="$slots.eyebrow" class="mb-2 text-2xl font-bold text-primary">
                         <slot name="eyebrow" mdc-unwrap="p" />
-                    </h1>
+                    </component>
 
                     <h1 class="text-5xl leading-tight font-bold text-stone-900">
                         <slot name="title" mdc-unwrap="p" />

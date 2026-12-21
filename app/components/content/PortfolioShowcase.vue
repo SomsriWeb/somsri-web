@@ -111,6 +111,10 @@ onBeforeUnmount(() => {
     position: relative;
 }
 
+.showcase-contained .showcase-layout__carousel {
+    min-width: 0;
+}
+
 .showcase-scroller {
     display: flex;
     gap: 1rem;

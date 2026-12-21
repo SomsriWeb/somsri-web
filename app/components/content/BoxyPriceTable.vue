@@ -14,7 +14,26 @@ interface Props {
 }
 
 defineProps<Props>();
+
+const { t, locale } = useI18n({ useScope: 'local' });
 </script>
+
+<i18n lang="json">
+{
+    "th": {
+        "scroll": "เลื่อนตารางซ้าย–ขวาเพื่อดูราคาทั้งหมด",
+        "caption": "ราคาต่อตัวตามเนื้อผ้าและจำนวน หน่วยบาท",
+        "fabric": "เนื้อผ้า",
+        "quantity": "{count} ตัว"
+    },
+    "en": {
+        "scroll": "Scroll sideways to see all prices",
+        "caption": "Price per shirt in Thai baht by fabric and quantity",
+        "fabric": "Fabric",
+        "quantity": "{count} shirts"
+    }
+}
+</i18n>
 
 <template>
     <section class="scroll-mt-24 px-5 py-10 lg:px-18 lg:py-14">
@@ -31,7 +50,7 @@ defineProps<Props>();
             </header>
 
             <p class="mb-2 text-sm text-stone-500 md:hidden">
-                เลื่อนตารางซ้าย–ขวาเพื่อดูราคาทั้งหมด
+                {{ t('scroll') }}
             </p>
 
             <div
@@ -42,7 +61,7 @@ defineProps<Props>();
             >
                 <table class="w-full min-w-[36rem] border-collapse text-sm md:text-base">
                     <caption class="sr-only">
-                        ราคาต่อตัวตามเนื้อผ้าและจำนวน หน่วยบาท
+                        {{ t('caption') }}
                     </caption>
 
                     <thead>
@@ -51,7 +70,7 @@ defineProps<Props>();
                                 scope="col"
                                 class="sticky left-0 z-20 min-w-40 bg-primary px-4 py-3 text-left"
                             >
-                                เนื้อผ้า
+                                {{ t('fabric') }}
                             </th>
 
                             <th
@@ -60,7 +79,7 @@ defineProps<Props>();
                                 scope="col"
                                 class="px-4 py-3 text-center whitespace-nowrap"
                             >
-                                {{ column }} ตัว
+                                {{ t('quantity', { count: column }) }}
                             </th>
                         </tr>
                     </thead>
@@ -92,7 +111,7 @@ defineProps<Props>();
                                 :key="index"
                                 class="bg-white px-4 py-3 text-center font-semibold text-stone-900"
                             >
-                                {{ price.toLocaleString('th-TH') }}
+                                {{ price.toLocaleString(locale === 'en' ? 'en-US' : 'th-TH') }}
                             </td>
                         </tr>
                     </tbody>

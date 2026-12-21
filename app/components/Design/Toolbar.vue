@@ -32,7 +32,28 @@
 	// VARIABLE
 	const activeTab = ref<Tab>()
 	const tabState = ref<boolean>(false)
+
+	const { t } = useI18n({ useScope: "local" })
 </script>
+
+<i18n lang="json">
+{
+    "th": {
+        "product": "ตั้งค่าสินค้า",
+        "color": "ตั้งค่าสีผ้า",
+        "text": "เพิ่มข้อความ",
+        "image": "เพิ่มรูปภาพ",
+        "shape": "เพิ่มรูปร่าง"
+    },
+    "en": {
+        "product": "Product settings",
+        "color": "Fabric color",
+        "text": "Add text",
+        "image": "Add image",
+        "shape": "Add shape"
+    }
+}
+</i18n>
 
 <template>
 	<div class="flex items-center h-[90vh]">
@@ -43,12 +64,13 @@
 		>
 			<div class="rounded-r-xl p-1 bg-white drop-shadow-xl flex flex-col">
 				<UTooltip
-					text="ตั้งค่าสินค้า"
+					:text="t('product')"
 					arrow
 					:content="{ side: 'right' }"
 					@click="activeTab = Tab.PRODUCT"
 				>
 					<UButton
+						:aria-label="t('product')"
 						size="sm"
 						square
 						color="primary"
@@ -59,12 +81,13 @@
 				</UTooltip>
 
 				<UTooltip
-					text="ตั้งค่าสีผ้า"
+					:text="t('color')"
 					arrow
 					:content="{ side: 'right' }"
 					@click="activeTab = Tab.COLOR"
 				>
 					<UButton
+						:aria-label="t('color')"
 						size="sm"
 						square
 						color="primary"
@@ -75,12 +98,13 @@
 				</UTooltip>
 
 				<UTooltip
-					text="เพิ่มข้อความ"
+					:text="t('text')"
 					arrow
 					:content="{ side: 'right' }"
 					@click="activeTab = Tab.TEXT"
 				>
 					<UButton
+						:aria-label="t('text')"
 						size="sm"
 						square
 						color="primary"
@@ -91,12 +115,13 @@
 				</UTooltip>
 
 				<UTooltip
-					text="เพิ่มรูปภาพ"
+					:text="t('image')"
 					arrow
 					:content="{ side: 'right' }"
 					@click="activeTab = Tab.IMAGE"
 				>
 					<UButton
+						:aria-label="t('image')"
 						size="sm"
 						square
 						color="primary"
@@ -107,12 +132,13 @@
 				</UTooltip>
 
 				<UTooltip
-					text="เพิ่มรูปร่าง"
+					:text="t('shape')"
 					arrow
 					:content="{ side: 'right' }"
 					@click="activeTab = Tab.SHAPE"
 				>
 					<UButton
+						:aria-label="t('shape')"
 						size="sm"
 						square
 						color="primary"

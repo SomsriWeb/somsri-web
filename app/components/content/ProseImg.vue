@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { withTrailingSlash, withLeadingSlash, joinURL } from 'ufo';
 import { useRuntimeConfig, computed } from '#imports';
+import { isCampaignPath } from '~/lib/campaignPath';
 import { NuxtImg } from '#components';
 
 // PROPS
@@ -25,9 +26,13 @@ const props = withDefaults(defineProps<Props>(), {
     class: '',
 });
 
-// Skip the unsupported IPX blur modifier on both headband pages.
+// IPX does not support the blur modifier. Keep the original image on these routes.
 const route = useRoute();
-const usePlaceholder = computed(() => props.placeholder && !['/headband', '/en/headband'].includes(route.path));
+const usePlaceholder = computed(() => {
+    const path = route.path.replace(/\/$/, '');
+    if (['/headband', '/en/headband', '/en/blog', '/en/boxy-tshirt', '/en/shop'].includes(path)) return false;
+    return props.placeholder && !(path.startsWith('/en/') && isCampaignPath(path));
+});
 const refinedSrc = computed(() => {
     if (props.src?.startsWith('/') && !props.src.startsWith('//')) {
         const _base = withLeadingSlash(withTrailingSlash(useRuntimeConfig().app.baseURL));

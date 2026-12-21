@@ -116,6 +116,12 @@ onBeforeUnmount(() => {
     gap: 1.25rem;
 }
 
+@media (max-width: 639px) {
+    .rate-group-contained .rate-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 .rate-layout__image {
     aspect-ratio: 3 / 4;
     border-radius: 1rem;

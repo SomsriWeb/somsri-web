@@ -1,6 +1,7 @@
 export interface ShortcutKey {
 	id: string
 	name: string
+	nameEn: string
 	keys: string[]
 }
 
@@ -23,6 +24,7 @@ const shortcuts: ShortcutKey[] = [
 	{
 		id: useId(),
 		name: "จัดกลุ่มวัตถุที่เลือก",
+		nameEn: "Group selected objects",
 		keys: ["meta", "G"],
 	},
 	// {
@@ -33,6 +35,7 @@ const shortcuts: ShortcutKey[] = [
 	{
 		id: useId(),
 		name: "เลือกวัตถุมากกว่า 1 อัน",
+		nameEn: "Select multiple objects",
 		keys: ["Shift", "Click"],
 	},
 	// {

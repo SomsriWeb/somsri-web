@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// VARIABLE
+	const { locale } = useI18n()
 	const { data } = useAsyncData("hat-styles", () =>
 		queryCollection("hatStyles").order("order", "ASC").all()
 	)
@@ -7,13 +7,13 @@
 <template>
 	<div>
 		<slot name="title">
-			<ProseH2>ชนิดหมวกและราคา</ProseH2>
+			<ProseH2>{{ locale === 'en' ? 'Hat Styles and Prices' : 'ชนิดหมวกและราคา' }}</ProseH2>
 		</slot>
 
 		<div class="grid grid-cols-2 md:grid-cols-3 gap-5">
 			<div v-for="item in data" :key="item.label">
-				<ProseImg :src="item.image" class="mb-1" />
-				<p class="text-center text-primary text-xl">{{ item.label }}</p>
+				<ProseImg :src="item.image" :alt="locale === 'en' ? item['label-en'] : ''" class="mb-1" />
+				<p class="text-center text-primary text-xl">{{ locale === 'en' ? item['label-en'] : item.label }}</p>
 			</div>
 		</div>
 	</div>
