@@ -1,7 +1,9 @@
 <script setup lang="ts">
+const { locale } = useI18n();
+const collection = locale.value === 'en' ? 'contentEn' : 'content';
 const { data: productContent } = await useAsyncData(
-    'boxy-shared-product-content',
-    () => queryCollection('content').path('/boxy-tshirt').first(),
+    `boxy-shared-product-${collection}`,
+    () => queryCollection(collection).path('/boxy-tshirt').first(),
 );
 
 if (!productContent.value) {

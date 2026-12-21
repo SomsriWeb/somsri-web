@@ -11,7 +11,20 @@ interface Props {
 defineProps<Props>();
 
 const lineLink = inject<string>(LINE_LINK);
+
+const { t } = useI18n({ useScope: 'local' });
 </script>
+
+<i18n lang="json">
+{
+    "th": {
+        "call": "หรือโทร"
+    },
+    "en": {
+        "call": "Or call"
+    }
+}
+</i18n>
 
 <template>
     <section class="bg-primary px-5 py-10 text-white lg:px-18 lg:py-14">
@@ -29,7 +42,7 @@ const lineLink = inject<string>(LINE_LINK);
             </UButton>
 
             <div class="mt-6">
-                <p class="mb-3 text-base">หรือโทร</p>
+                <p class="mb-3 text-base">{{ t('call') }}</p>
 
                 <ul class="flex flex-wrap justify-center gap-x-5 gap-y-3">
                     <li v-for="person in SALES_PEOPLE" :key="person.phoneNumber">

@@ -97,18 +97,80 @@
 		activeObject.value.set("fontStyle", editableTextData.value.fontStyle)
 		rerender()
 	}
+
+	function closeSettings() {
+		activeCanvas.value.discardActiveObject()
+		rerender()
+	}
+
+	const { t, locale } = useI18n({ useScope: "local" })
 </script>
 
+<i18n lang="json">
+{
+    "th": {
+        "settings": "ตั้งค่าตัวอักษร",
+        "text": "ข้อความ",
+        "font": "ฟอนต์",
+        "size": "ขนาดตัวอักษร",
+        "color": "สีตัวอักษร",
+        "background": "สีพื้นหลัง",
+        "format": "รูปแบบตัวอักษร",
+        "bold": "ตัวหนา",
+        "italic": "ตัวเอียง",
+        "underline": "ขีดเส้นใต้",
+        "alignment": "การจัดตำแหน่ง",
+        "left": "ชิดซ้าย",
+        "center": "ตรงกลาง",
+        "right": "ชิดขวา"
+    },
+    "en": {
+        "close": "Close",
+        "settings": "Text settings",
+        "text": "Text",
+        "font": "Font",
+        "size": "Size",
+        "color": "Text color",
+        "background": "Background",
+        "format": "Formatting",
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline",
+        "alignment": "Alignment",
+        "left": "Align left",
+        "center": "Center",
+        "right": "Align right"
+    }
+}
+</i18n>
+
 <template>
-	<div class="h-screen flex items-center max-w-96">
-		<div class="w-full h-fit max-h-[30rem] bg-stone-100 rounded-lg p-3 shadow-lg space-y-3">
+	<div
+		class="h-screen flex items-center max-w-96"
+		:class="{ '!max-w-[min(420px,100vw-1.5rem)] !z-30 pointer-events-none': locale === 'en' }"
+	>
+		<div
+			class="w-full h-fit max-h-[30rem] bg-stone-100 rounded-lg p-3 shadow-lg space-y-3"
+			:class="{ '!max-h-[72vh] overflow-auto pointer-events-auto': locale === 'en' }"
+		>
 			<div class="flex justify-between items-center gap-3 mb-3">
-				<ProseH2>ตั้งค่าตัวอักษร</ProseH2>
+				<ProseH2>{{ t('settings') }}</ProseH2>
+				<UButton
+					v-if="locale === 'en'"
+					:aria-label="t('close')"
+					size="sm"
+					type="button"
+					icon="i-material-symbols-close-rounded"
+					color="error"
+					variant="ghost"
+					class="!min-w-fit"
+					@click="closeSettings"
+				/>
 			</div>
 
 			<div>
 				<label for="input-text">
-					<p>ข้อความ</p>
+					<p>{{ t('text') }}</p>
 				</label>
 				<UTextarea
 					id="input-text"
@@ -121,7 +183,7 @@
 			<div class="grid grid-cols-12 gap-3">
 				<div class="col-span-9">
 					<label for="select-font">
-						<p>ฟอนต์</p>
+						<p>{{ t('font') }}</p>
 					</label>
 					<USelectMenu
 						id="select-font"
@@ -133,7 +195,7 @@
 				</div>
 				<div class="col-span-3">
 					<label for="font-size">
-						<p>ขนาดตัวอักษร</p>
+						<p>{{ t('size') }}</p>
 					</label>
 					<UInput
 						id="font-size"
@@ -147,7 +209,7 @@
 			<div class="flex gap-1">
 				<div>
 					<label class="block">
-						<p>สีตัวอักษร</p>
+						<p>{{ t('color') }}</p>
 					</label>
 					<ColorPicker
 						v-model:pure-color="editableTextData.fill"
@@ -158,7 +220,7 @@
 
 				<div>
 					<label class="block">
-						<p>สีพื้นหลัง</p>
+						<p>{{ t('background') }}</p>
 					</label>
 					<ColorPicker
 						v-model:pure-color="editableTextData.backgroundColor"
@@ -171,12 +233,14 @@
 			<div class="grid grid-cols-12 gap-3">
 				<div class="col-span-6">
 					<label>
-						<p>รูปแบบตัวอักษร</p>
+						<p>{{ t('format') }}</p>
 					</label>
 					<div class="flex gap-1">
-						<UTooltip text="ตัวหนา">
+						<UTooltip :text="t('bold')">
 							<UButton
+								:aria-label="t('bold')"
 								class="!min-w-fit"
+								:class="{ 'px-2 max-[375px]:px-1': locale === 'en' }"
 								type="button"
 								icon="i-material-symbols-format-bold-rounded"
 								:color="editableTextData.fontWeight === 700 ? 'primary' : 'neutral'"
@@ -184,9 +248,11 @@
 								@click="toggleBold()"
 							/>
 						</UTooltip>
-						<UTooltip text="ตัวเอียง">
+						<UTooltip :text="t('italic')">
 							<UButton
+								:aria-label="t('italic')"
 								class="!min-w-fit"
+								:class="{ 'px-2 max-[375px]:px-1': locale === 'en' }"
 								type="button"
 								icon="i-material-symbols-format-italic-rounded"
 								:color="
@@ -198,9 +264,11 @@
 								@click="toggleItalic()"
 							/>
 						</UTooltip>
-						<UTooltip text="ขีดเส้นใต้">
+						<UTooltip :text="t('underline')">
 							<UButton
+								:aria-label="t('underline')"
 								class="!min-w-fit"
+								:class="{ 'px-2 max-[375px]:px-1': locale === 'en' }"
 								type="button"
 								icon="i-material-symbols-format-underlined-rounded"
 								:color="editableTextData.underline ? 'primary' : 'neutral'"
@@ -213,12 +281,14 @@
 
 				<div class="col-span-6">
 					<label>
-						<p>การจัดตำแหน่ง</p>
+						<p>{{ t('alignment') }}</p>
 					</label>
 					<div class="flex gap-1">
-						<UTooltip text="ชิดซ้าย">
+						<UTooltip :text="t('left')">
 							<UButton
+								:aria-label="t('left')"
 								class="!min-w-fit"
+								:class="{ 'px-2 max-[375px]:px-1': locale === 'en' }"
 								type="button"
 								icon="i-material-symbols-format-align-left-rounded"
 								:color="
@@ -228,9 +298,11 @@
 								@click="setTextAlign('left')"
 							/>
 						</UTooltip>
-						<UTooltip text="ตรงกลาง">
+						<UTooltip :text="t('center')">
 							<UButton
+								:aria-label="t('center')"
 								class="!min-w-fit"
+								:class="{ 'px-2 max-[375px]:px-1': locale === 'en' }"
 								type="button"
 								icon="i-material-symbols-format-align-center-rounded"
 								:color="
@@ -242,9 +314,11 @@
 								@click="setTextAlign('center')"
 							/>
 						</UTooltip>
-						<UTooltip text="ชิดขวา">
+						<UTooltip :text="t('right')">
 							<UButton
+								:aria-label="t('right')"
 								class="!min-w-fit"
+								:class="{ 'px-2 max-[375px]:px-1': locale === 'en' }"
 								type="button"
 								icon="i-material-symbols-format-align-right-rounded"
 								:color="

@@ -22,7 +22,14 @@ const showMenu = ref<boolean>(false);
 const { locale } = useI18n();
 const lang = computed(() => locale.value as 'th' | 'en');
 const localizePath = await useLocalizedPath();
-const alternatePath = inject<string | null>(ALTERNATE_PATH, null);
+const alternatePage = inject<string | null>(ALTERNATE_PATH, null);
+const alternatePath = computed(() => {
+    const type = route.query.type;
+    if ((alternatePage === '/shop' || alternatePage === '/en/shop') && typeof type === 'string') {
+        return alternatePage + '?type=' + encodeURIComponent(type);
+    }
+    return alternatePage;
+});
 const isSlideOverOpen = ref(false);
 
 const navbarData = computed(() => (menus.value?.[0] as NavbarCollectionItem) || {});

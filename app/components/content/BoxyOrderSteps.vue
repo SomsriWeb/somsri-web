@@ -13,7 +13,21 @@ interface Props {
 }
 
 defineProps<Props>();
+
+const { t } = useI18n({ useScope: 'local' });
+const localizePath = await useLocalizedPath();
 </script>
+
+<i18n lang="json">
+{
+    "th": {
+        "details": "ดูขั้นตอนแบบละเอียด"
+    },
+    "en": {
+        "details": "See all ordering steps"
+    }
+}
+</i18n>
 
 <template>
     <section class="scroll-mt-24 bg-stone-50 px-5 py-10 lg:px-18 lg:py-14">
@@ -66,10 +80,10 @@ defineProps<Props>();
             </ul>
 
             <NuxtLink
-                to="/how-to-order"
+                :to="localizePath('/how-to-order')"
                 class="mt-5 inline-block text-base text-primary underline underline-offset-4"
             >
-                ดูขั้นตอนแบบละเอียด
+                {{ t('details') }}
             </NuxtLink>
         </div>
     </section>

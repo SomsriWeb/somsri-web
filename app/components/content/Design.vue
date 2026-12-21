@@ -7,6 +7,8 @@
 	import { PoloComponent } from "~/lib/design/polo"
 	import { getCanvasData } from "~/lib/design/productCanvasDetails"
 
+	const { locale } = useI18n()
+
 	// VARIABLE
 	const designPayload = ref<DesignData>({
 		color: "ffffff",
@@ -191,7 +193,7 @@
 		<DesignFooterToolbar
 			class="absolute bottom-0"
 			:design="designPayload"
-			@export="exportCanvas(designPayload as DesignData)"
+			@export="exportCanvas(designPayload as DesignData, locale)"
 		/>
 	</div>
 </template>

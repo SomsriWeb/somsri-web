@@ -3,9 +3,13 @@ import { ProductTypeIdEnum } from '../../types/global';
 
 const { locale } = useI18n();
 
-const { data } = await useAsyncData('fabrics', () =>
-    queryCollection('fabrics').select('uid', 'nameTh', 'nameEn', 'imageAlt', 'imageAlt-en', 'imageUrl', 'popupImageUrl', 'forProductType', 'order').order('order', 'ASC').all(),
-);
+// Nuxt Content rejects hyphenated column names such as imageAlt-en in select().
+const isEnglish = locale.value === 'en';
+const { data } = await useAsyncData(isEnglish ? 'polo-fabrics-en' : 'fabrics', () => {
+    const query = queryCollection('fabrics').order('order', 'ASC');
+    if (isEnglish) return query.all();
+    return query.select('uid', 'nameTh', 'nameEn', 'imageAlt', 'imageAlt-en', 'imageUrl', 'popupImageUrl', 'forProductType', 'order').all();
+});
 
 // COMPUTED
 const fabrics = computed(() => {

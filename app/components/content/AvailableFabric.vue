@@ -7,8 +7,9 @@ interface Props {
      * ประเภทของสินค้า
      */
     type: ProductTypeIdEnum;
+    wrapNames?: boolean;
 }
-const { type } = defineProps<Props>();
+const { type, wrapNames = false } = defineProps<Props>();
 
 const { t, locale } = useI18n({ useScope: 'local' });
 
@@ -43,7 +44,7 @@ const fabrics = computed(() => {
             <ProseImg :src="fabric.imageUrl" :alt="fabric.nameEn" class="rounded-lg mb-2" />
 
             <!-- หัวข้อ -->
-            <h3 class="text-lg uppercase text-black font-medium w-max leading-none">
+            <h3 class="text-lg uppercase text-black font-medium leading-none" :class="wrapNames ? 'w-full wrap-anywhere' : 'w-max'">
                 {{ fabric.nameEn }}
             </h3>
 

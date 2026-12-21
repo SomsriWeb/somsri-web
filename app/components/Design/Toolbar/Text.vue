@@ -15,11 +15,13 @@
 	// MODEL
 	const open = defineModel<boolean>("open", { required: true, default: false })
 
+	const { t, locale } = useI18n({ useScope: "local" })
+
 	// VARIABLE
 	const textTemplates: TextPayload[] = [
 		{
 			id: useId(),
-			text: "ตัวขนาดธรรมดา",
+			text: t("normal"),
 			fontWeight: 400,
 			fill: "#000000",
 			fontSize: 18,
@@ -27,14 +29,14 @@
 		{
 			id: useId(),
 
-			text: "ตัวขนาดกลาง",
+			text: t("medium"),
 			fontWeight: 500,
 			fill: "#000000",
 			fontSize: 20,
 		},
 		{
 			id: useId(),
-			text: "ตัวขนาดใหญ่",
+			text: t("large"),
 			fontWeight: 700,
 			fill: "#000000",
 			fontSize: 24,
@@ -62,15 +64,36 @@
 	}
 </script>
 
+<i18n lang="json">
+{
+    "th": {
+        "text": "เพิ่มข้อความ",
+        "normal": "ตัวขนาดธรรมดา",
+        "medium": "ตัวขนาดกลาง",
+        "large": "ตัวขนาดใหญ่",
+        "close": "ปิด"
+    },
+    "en": {
+        "text": "Add text",
+        "normal": "Regular text",
+        "medium": "Medium text",
+        "large": "Large text",
+        "close": "Close"
+    }
+}
+</i18n>
+
 <template>
 	<div
+		:class="{ 'max-sm:!max-w-[calc(100vw-3rem)] overflow-auto': locale === 'en' }"
 		class="w-screen h-[90vh] max-w-56 max-h-[22rem] bg-stone-100 rounded-lg p-3 shadow-lg space-y-3"
 	>
 		<div class="flex justify-between items-center gap-3 mb-3">
-			<ProseH2>เพิ่มข้อความ</ProseH2>
+			<ProseH2>{{ t('text') }}</ProseH2>
 			<UButton
 				size="sm"
 				type="button"
+				:aria-label="t('close')"
 				icon="i-material-symbols-close-rounded"
 				color="error"
 				variant="ghost"

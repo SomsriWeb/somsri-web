@@ -20,7 +20,27 @@ interface Props {
 }
 
 defineProps<Props>();
+
+const { t } = useI18n({ useScope: 'local' });
+const localizePath = await useLocalizedPath();
 </script>
+
+<i18n lang="json">
+{
+    "th": {
+        "faded": "ดูเสื้อฟอกสีเฟด",
+        "chart": "ตารางไซซ์ตั้งต้นเสื้อ Boxy หน่วยนิ้ว",
+        "inches": "นิ้ว",
+        "regular": "ตารางไซซ์ทรงปกติ"
+    },
+    "en": {
+        "faded": "Explore faded T-shirts",
+        "chart": "Standard boxy T-shirt measurements in inches",
+        "inches": "Inches",
+        "regular": "Regular-fit size chart"
+    }
+}
+</i18n>
 
 <template>
     <section class="scroll-mt-24 px-5 py-10 lg:px-18 lg:py-14">
@@ -51,10 +71,10 @@ defineProps<Props>();
                 </p>
 
                 <NuxtLink
-                    to="/faded-shirt"
+                    :to="localizePath('/faded-shirt')"
                     class="mt-3 inline-block text-sm text-primary underline underline-offset-4"
                 >
-                    ดูเสื้อฟอกสีเฟด
+                    {{ t('faded') }}
                 </NuxtLink>
             </div>
 
@@ -69,7 +89,7 @@ defineProps<Props>();
                 >
                     <table class="w-full min-w-[22rem] border-collapse text-sm">
                         <caption class="sr-only">
-                            ตารางไซซ์ตั้งต้นเสื้อ Boxy หน่วยนิ้ว
+                            {{ t('chart') }}
                         </caption>
 
                         <thead>
@@ -78,7 +98,7 @@ defineProps<Props>();
                                     scope="col"
                                     class="sticky left-0 z-20 bg-primary px-3 py-3 text-left"
                                 >
-                                    นิ้ว
+                                    {{ t('inches') }}
                                 </th>
 
                                 <th
@@ -125,10 +145,10 @@ defineProps<Props>();
                 </p>
 
                 <NuxtLink
-                    to="/size"
+                    :to="localizePath('/size')"
                     class="mt-3 inline-block text-sm text-primary underline underline-offset-4"
                 >
-                    ตารางไซซ์ทรงปกติ
+                    {{ t('regular') }}
                 </NuxtLink>
             </div>
         </div>

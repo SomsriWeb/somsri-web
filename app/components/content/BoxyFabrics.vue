@@ -19,7 +19,23 @@ interface Props {
 }
 
 defineProps<Props>();
+
+const { t } = useI18n({ useScope: 'local' });
+const localizePath = await useLocalizedPath();
 </script>
+
+<i18n lang="json">
+{
+    "th": {
+        "weight": "{weight} แกรม",
+        "all": "ดูผ้าทั้งหมด"
+    },
+    "en": {
+        "weight": "{weight} gsm",
+        "all": "View all fabrics"
+    }
+}
+</i18n>
 
 <template>
     <section class="scroll-mt-24 px-5 py-10 lg:px-18 lg:py-14">
@@ -54,7 +70,7 @@ defineProps<Props>();
 
                     <div class="p-4">
                         <p class="text-sm font-semibold text-primary">
-                            {{ item.weight }} แกรม
+                            {{ t('weight', { weight: item.weight }) }}
                         </p>
 
                         <h3 class="mt-1 text-lg font-semibold leading-tight text-stone-900">
@@ -76,10 +92,10 @@ defineProps<Props>();
             </p>
 
             <NuxtLink
-                to="/fabric-specification"
+                :to="localizePath('/fabric-specification')"
                 class="mt-3 inline-block text-base text-primary underline underline-offset-4"
             >
-                ดูผ้าทั้งหมด
+                {{ t('all') }}
             </NuxtLink>
         </div>
     </section>

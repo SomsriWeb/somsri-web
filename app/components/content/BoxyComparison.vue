@@ -13,7 +13,30 @@ interface Props {
 }
 
 defineProps<Props>();
+
+const { t } = useI18n({ useScope: 'local' });
 </script>
+
+<i18n lang="json">
+{
+    "th": {
+        "compare": "เปรียบเทียบทรงเสื้อ",
+        "caption": "เปรียบเทียบทรง Regular, Oversize และ Boxy",
+        "details": "รายละเอียด",
+        "diagram": "ภาพเปรียบเทียบทรงเสื้อ Regular และ Boxy",
+        "wide": "อกกว้าง",
+        "short": "ตัวสั้น"
+    },
+    "en": {
+        "compare": "Compare T-shirt fits",
+        "caption": "Regular, oversized and boxy T-shirts compared",
+        "details": "Feature",
+        "diagram": "Regular and boxy T-shirt silhouettes side by side",
+        "wide": "Wide chest",
+        "short": "Shorter body"
+    }
+}
+</i18n>
 
 <template>
     <section class="scroll-mt-24 px-5 py-10 lg:px-18 lg:py-14">
@@ -34,13 +57,13 @@ defineProps<Props>();
 
                     <div
                         role="region"
-                        aria-label="เปรียบเทียบทรงเสื้อ"
+                        :aria-label="t('compare')"
                         tabindex="0"
                         class="overflow-x-auto rounded-xl border border-stone-200 focus-visible:outline-2 focus-visible:outline-primary"
                     >
                         <table class="w-full min-w-[28rem] border-collapse text-sm">
                             <caption class="sr-only">
-                                เปรียบเทียบทรง Regular, Oversize และ Boxy
+                                {{ t('caption') }}
                             </caption>
 
                             <thead>
@@ -49,7 +72,7 @@ defineProps<Props>();
                                         scope="col"
                                         class="px-3 py-3 text-left"
                                     >
-                                        รายละเอียด
+                                        {{ t('details') }}
                                     </th>
 
                                     <th
@@ -95,7 +118,7 @@ defineProps<Props>();
                         width="520"
                         height="300"
                         role="img"
-                        aria-label="ภาพเปรียบเทียบทรงเสื้อ Regular และ Boxy"
+                        :aria-label="t('diagram')"
                         class="h-auto w-full"
                     >
                         <g
@@ -147,7 +170,7 @@ defineProps<Props>();
                                 Boxy
                             </text>
                             <text x="375" y="250" font-size="14">
-                                อกกว้าง
+                                {{ t('wide') }}
                             </text>
                             <text
                                 x="492"
@@ -155,7 +178,7 @@ defineProps<Props>();
                                 font-size="14"
                                 transform="rotate(90 492 145)"
                             >
-                                ตัวสั้น
+                                {{ t('short') }}
                             </text>
                         </g>
                     </svg>

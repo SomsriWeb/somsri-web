@@ -35,7 +35,26 @@ const silhouettes: Record<StyleVariant, string> = {
 
 const regularSilhouette =
     'M90,34 L68,42 L41,72 L58,87 L70,70 L70,196 L150,196 L150,70 L162,87 L179,72 L152,42 L130,34 L130,34 Q110,62 90,34 Z';
+
+const { t } = useI18n({ useScope: 'local' });
 </script>
+
+<i18n lang="json">
+{
+    "th": {
+        "key": "พื้นสีคือทรง Boxy · เส้นประคือเสื้อยืดทรงปกติ",
+        "compare": "ภาพทรง {style} เทียบทรงปกติ",
+        "waist": "เอว",
+        "suitable": "เหมาะกับ:"
+    },
+    "en": {
+        "key": "The shaded area shows the boxy fit. The dashed line shows a regular fit.",
+        "compare": "{style} compared with a regular fit",
+        "waist": "Waist",
+        "suitable": "Best for"
+    }
+}
+</i18n>
 
 <template>
     <section class="scroll-mt-24 px-5 py-10 lg:px-18 lg:py-14">
@@ -52,7 +71,7 @@ const regularSilhouette =
             </header>
 
             <p class="mb-5 text-sm text-stone-500">
-                พื้นสีคือทรง Boxy · เส้นประคือเสื้อยืดทรงปกติ
+                {{ t('key') }}
             </p>
 
             <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -64,7 +83,7 @@ const regularSilhouette =
                     <svg
                         viewBox="0 0 220 210"
                         role="img"
-                        :aria-label="`ภาพทรง ${item.name} เทียบทรงปกติ`"
+                        :aria-label="t('compare', { style: item.name })"
                         class="mx-auto mb-4 aspect-[220/210] w-full max-w-56 text-primary"
                     >
                         <path
@@ -92,7 +111,7 @@ const regularSilhouette =
                                 font-size="11"
                                 fill="currentColor"
                             >
-                                เอว
+                                {{ t('waist') }}
                             </text>
                         </g>
 
@@ -155,7 +174,7 @@ const regularSilhouette =
                     </dl>
 
                     <p class="mt-4 border-t border-stone-100 pt-3 text-sm text-stone-600">
-                        <strong class="text-stone-900">เหมาะกับ:</strong>
+                        <strong class="text-stone-900">{{ t('suitable') }}</strong>
                         {{ item.suitable }}
                     </p>
                 </article>

@@ -12,7 +12,20 @@ interface Props {
 }
 
 defineProps<Props>();
+
+const { t } = useI18n({ useScope: 'local' });
 </script>
+
+<i18n lang="json">
+{
+    "th": {
+        "scroll": "เลื่อนซ้าย–ขวาเพื่อดูรีวิวเพิ่มเติม"
+    },
+    "en": {
+        "scroll": "Scroll sideways for more reviews"
+    }
+}
+</i18n>
 
 <template>
     <section class="scroll-mt-24 px-5 py-10 lg:px-18 lg:py-14">
@@ -22,7 +35,7 @@ defineProps<Props>();
             </ProseH2>
 
             <p class="mb-3 text-sm text-stone-500">
-                เลื่อนซ้าย–ขวาเพื่อดูรีวิวเพิ่มเติม
+                {{ t('scroll') }}
             </p>
 
             <div

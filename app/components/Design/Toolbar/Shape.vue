@@ -22,17 +22,34 @@
 		pathPayload.controls.deleteControl = deleteObjectBtn(pathPayload)
 		activeCanvas.value.add(pathPayload)
 	}
+
+	const { t, locale } = useI18n({ useScope: "local" })
 </script>
+
+<i18n lang="json">
+{
+    "th": {
+        "shape": "เพิ่มรูปร่าง",
+        "close": "ปิด"
+    },
+    "en": {
+        "shape": "Add shape",
+        "close": "Close"
+    }
+}
+</i18n>
 
 <template>
 	<div
+		:class="{ 'max-sm:!max-w-[calc(100vw-3rem)] overflow-auto': locale === 'en' }"
 		class="w-screen h-[90vh] max-w-56 max-h-[22rem] bg-stone-100 rounded-lg p-3 shadow-lg space-y-3"
 	>
 		<div class="flex justify-between items-center gap-3 mb-3">
-			<ProseH2>เพิ่มรูปร่าง</ProseH2>
+			<ProseH2>{{ t('shape') }}</ProseH2>
 			<UButton
 				size="sm"
 				type="button"
+				:aria-label="t('close')"
 				icon="i-material-symbols-close-rounded"
 				color="error"
 				variant="ghost"

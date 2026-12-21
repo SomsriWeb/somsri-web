@@ -1,3 +1,4 @@
+import { productNames, fabricNames, styleNames } from './englishLabels';
 import { CanvasSideId, Side, type DesignData } from '~/types/design';
 
 const MOCKUP_HEIGHT = 900;
@@ -95,7 +96,7 @@ function drawRightImage(designData: DesignData, bgContext: CanvasRenderingContex
     });
 }
 
-function drawText(designData: DesignData, bgContext: CanvasRenderingContext2D, imgMetadata: { width: number; height: number }) {
+function getThaiCaption(designData: DesignData) {
     let str = '';
     str += 'ชนิดสินค้า: ';
 
@@ -130,13 +131,21 @@ function drawText(designData: DesignData, bgContext: CanvasRenderingContext2D, i
 
     str += `, Color code: #${designData.color}`;
 
+    return str;
+}
+
+function drawText(designData: DesignData, bgContext: CanvasRenderingContext2D, imgMetadata: { width: number; height: number }, locale: string) {
+    const str = locale === 'en'
+        ? `${productNames[designData.type]} · ${styleNames[designData.style]} · ${fabricNames[designData.fabric]} · Color #${designData.color}`
+        : getThaiCaption(designData);
+
     bgContext.font = '50px Arial';
     bgContext.fillStyle = 'red';
     bgContext.textAlign = 'center';
     bgContext.fillText(str, imgMetadata.width / 2, imgMetadata.height - 70);
 }
 
-export default (designData: DesignData) => {
+export default (designData: DesignData, locale = 'th') => {
     const background = new Image();
     background.src = '/image/renderbg.jpg';
 
@@ -157,7 +166,7 @@ export default (designData: DesignData) => {
         await drawRightImage(designData, bgContext);
 
         // สร้างลิงก์การดาวน์โหลด
-        drawText(designData, bgContext, { width: bgCanvas.width, height: bgCanvas.height });
+        drawText(designData, bgContext, { width: bgCanvas.width, height: bgCanvas.height }, locale);
         const link = document.createElement('a');
         link.href = bgCanvas.toDataURL();
         link.download = 'design-somsritshirt.png';
