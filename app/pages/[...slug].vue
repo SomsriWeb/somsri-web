@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ALTERNATE_PATH } from '~/lib/alternatePath';
+import { BLOG_VIEW } from '~/lib/blogView';
 import { LINE_LINK } from '~/lib/lineLink';
 import { USE_FOOTER } from '~/lib/useFooter';
 import { USE_LINE_FLOATING_BUTTON } from '~/lib/useLineFloatingButton';
@@ -54,6 +55,7 @@ if (data.value?.hasAlternates) {
 }
 
 provide(LINE_LINK, page.value.lineLink);
+provide(BLOG_VIEW, isBlog.value || contentPath === '/blog');
 provide(USE_NAVBAR, page.value.navbar);
 provide(USE_FOOTER, page.value.footer);
 provide(USE_LINE_FLOATING_BUTTON, page.value.lineFloatingButton);
