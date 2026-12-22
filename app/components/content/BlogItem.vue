@@ -4,11 +4,11 @@
 	// PROPS
 	interface Props {
 		blog: Pick<BlogCollectionItem, "path" | "title" | "image" | "date">
-		cardTitle?: string
+		english?: boolean
 	}
-	const { blog, cardTitle = "" } = defineProps<Props>()
-	const title = computed(() => cardTitle || blog.title)
+	const { blog, english = false } = defineProps<Props>()
 	const { locale } = useI18n()
+	const readLabel = computed(() => english ? "Read more" : locale.value === "en" ? "Read in Thai" : "อ่านต่อ")
 
 	// VARIABLE
 	const ui = {
@@ -19,18 +19,18 @@
 
 <template>
 	<UCard :ui="ui" class="shadow hover:scale-105 transition duration-300">
-		<template #header>
+		<template v-if="blog.image" #header>
 			<div class="aspect-4/3 overflow-hidden">
-				<ProseImg :src="blog.image" :alt="title" class="h-full w-full object-cover" />
+				<ProseImg :src="blog.image" :alt="blog.title" class="h-full w-full object-cover" />
 			</div>
 		</template>
 
 		<NuxtLink :to="blog.path" :no-prefetch="locale === 'en'">
-			<h2 class="text-xl font-bold text-primary leading-none">{{ title }}</h2>
+			<h2 class="text-xl font-bold text-primary leading-none">{{ blog.title }}</h2>
 		</NuxtLink>
 		<ProseP>{{ blog.date }}</ProseP>
 		<NuxtLink :to="blog.path" :no-prefetch="locale === 'en'" class="block w-full text-left">
-			<UButton variant="link" color="primary" class="justify-start! px-0 text-stone-600">{{ locale === 'en' ? 'Read in Thai' : 'อ่านต่อ' }}</UButton>
+			<UButton variant="link" color="primary" class="justify-start! px-0 text-stone-600">{{ readLabel }}</UButton>
 		</NuxtLink>
 	</UCard>
 </template>
