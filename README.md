@@ -1,5 +1,7 @@
 # Nuxt Content Starter
 
+[คู่มือทีม SEO สำหรับลงบทความไทยและอังกฤษใน Nuxt Studio](docs/seo-blog.md)
+
 Look at the [Nuxt Content documentation](https://content.nuxt.com) to learn more.
 
 ## Setup

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ALTERNATE_PATH } from '~/lib/alternatePath';
+import { BLOG_VIEW } from '~/lib/blogView';
 import { LINE_LINK } from '~/lib/lineLink';
 import { USE_FOOTER } from '~/lib/useFooter';
 import { USE_LINE_FLOATING_BUTTON } from '~/lib/useLineFloatingButton';
@@ -10,50 +11,40 @@ const SITE_URL = useSiteConfig().url;
 
 const route = useRoute();
 const { locale } = useI18n();
-const pageType = ref<'page' | 'blog'>('page');
-const contentRendererClass = computed(() => (page.value?.contentSpacing === false ? '' : 'space-y-8'));
+const isEnglish = locale.value === 'en';
 
 // path ของเนื้อหาโดยไม่มี prefix ภาษา เช่น /en/tshirt → /tshirt
 const slug = route.params.slug;
 const contentPath = '/' + (Array.isArray(slug) ? slug.join('/') : slug || '').replace(/\/$/, '');
+const thaiPath = contentPath;
+const englishPath = contentPath === '/' ? '/en' : `/en${contentPath}`;
 
 const { data } = await useAsyncData(`page-${locale.value}-${contentPath}`, async () => {
-    // ภาษาอังกฤษ: มีเฉพาะหน้าใน content/page-en/ (บทความไม่มีฉบับอังกฤษ → 404)
-    if (locale.value === 'en') {
-        const page = await queryCollection('contentEn').path(contentPath).first();
-        const thaiVersion = page ? await queryCollection('content').path(contentPath).select('path').first() : null;
-        return { page, hasThai: !!thaiVersion, hasEnglish: !!page };
-    }
-
-    let page = await queryCollection('content').path(contentPath).first();
-    let englishVersion = null;
-
+    // Pages use unprefixed paths in both collections. Only pair like with like.
+    const page = await queryCollection(isEnglish ? 'contentEn' : 'content').path(contentPath).first();
     if (page) {
-        englishVersion = await queryCollection('contentEn').path(contentPath).select('path').first();
-    } else {
-        page = await queryCollection('blog').path(contentPath).first();
+        const translation = await queryCollection(isEnglish ? 'content' : 'contentEn').path(contentPath).select('path').first();
+        return { page, isBlog: false, hasTranslation: !!translation, hasAlternates: !!translation };
     }
 
-    return { page, hasThai: !!page, hasEnglish: !!englishVersion };
+    // Never serve the other language's body under a missing URL.
+    const post = await queryCollection(isEnglish ? 'blogEn' : 'blog').path(isEnglish ? englishPath : thaiPath).first();
+    const translation = post
+        ? await queryCollection(isEnglish ? 'blog' : 'blogEn').path(isEnglish ? thaiPath : englishPath).select('noindex').first()
+        : null;
+    return { page: post, isBlog: true, hasTranslation: !!translation, hasAlternates: !!translation && !post?.noindex && !translation.noindex };
 });
 
 const page = computed(() => data.value?.page);
+const isBlog = computed(() => data.value?.isBlog);
+const contentRendererClass = computed(() => (page.value?.contentSpacing === false ? '' : 'space-y-8'));
 
 if (!page.value) {
     throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true });
 }
 
-// ASSING BLOG PAGE TYPE
-if (page.value.id.startsWith('blog')) {
-    pageType.value = 'blog';
-}
-
 // SEO: hreflang เฉพาะหน้าที่มีครบสองภาษา
-const thaiPath = contentPath;
-const englishPath = contentPath === '/' ? '/en' : `/en${contentPath}`;
-const hasBothLanguages = data.value?.hasThai && data.value?.hasEnglish;
-
-if (hasBothLanguages) {
+if (data.value?.hasAlternates) {
     useHead({
         link: [
             { rel: 'alternate', hreflang: 'th', href: SITE_URL + thaiPath },
@@ -64,24 +55,26 @@ if (hasBothLanguages) {
 }
 
 provide(LINE_LINK, page.value.lineLink);
+provide(BLOG_VIEW, isBlog.value || contentPath === '/blog');
 provide(USE_NAVBAR, page.value.navbar);
 provide(USE_FOOTER, page.value.footer);
 provide(USE_LINE_FLOATING_BUTTON, page.value.lineFloatingButton);
-provide(ALTERNATE_PATH, hasBothLanguages ? (locale.value === 'en' ? thaiPath : englishPath) : null);
+provide(ALTERNATE_PATH, data.value?.hasTranslation ? (isEnglish ? thaiPath : englishPath) : null);
 </script>
 
 <template>
     <div v-if="page">
         <Metadata :page="page" />
-        <NuxtLayout :name="page.activeNavbar || pageType === 'blog' ? 'color' : 'default'">
+        <NuxtLayout :name="page.activeNavbar || isBlog ? 'color' : 'default'">
             <main>
-                <ContentRenderer v-if="pageType === 'page'" :class="contentRendererClass" :value="page" />
+                <ContentRenderer v-if="!isBlog" :class="contentRendererClass" :value="page" />
 
                 <template v-else>
-                    <BlogHeader :image="page.image" :alt="page.title">
+                    <BlogHeader v-if="page.image" :image="page.image" :alt="page.title">
                         <template #title>{{ page.title }}</template>
                     </BlogHeader>
                     <Container>
+                        <h1 v-if="!page.image" class="mb-8 text-3xl font-bold lg:text-6xl">{{ page.title }}</h1>
                         <ContentRenderer :class="contentRendererClass" :value="page" />
                     </Container>
                 </template>
