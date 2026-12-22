@@ -64,13 +64,11 @@ const { t } = useI18n({ useScope: 'local' });
                     :key="fabric.name"
                     class="flex flex-col gap-3 rounded-xl border border-stone-200 bg-white p-3.5 md:p-5"
                 >
-                    <NuxtImg
+                    <AppImg
                         :src="fabric.image"
                         :alt="fabric.alt || fabric.name"
-                        loading="lazy"
-                        format="webp"
                         class="aspect-[4/3] w-full rounded-xl bg-primary/12 object-cover"
-                    />
+                   />
                     <span v-if="fabric.price" class="text-xs font-bold tracking-wide text-primary">{{ fabric.price }}</span>
                     <h3 class="-mt-2 text-base font-bold text-stone-900 md:text-lg">{{ fabric.name }}</h3>
                     <dl v-if="fabric.specs?.length" class="text-sm">

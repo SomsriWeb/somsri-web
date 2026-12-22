@@ -22,11 +22,11 @@ defineSlots<Slots>();
         <div class="relative hidden min-h-[20rem] lg:min-h-[24rem] xl:min-h-[26rem] w-full md:flex items-center justify-center">
             <!-- Background Image -->
             <div class="absolute inset-0">
-                <NuxtImg
+                <AppImg
                     :src="image"
                     :alt="alt"
                     class="h-full w-full object-cover object-center"
-                />
+               />
             </div>
 
             <!-- Subtle center gradient for enhanced text contrast if needed -->
@@ -52,12 +52,12 @@ defineSlots<Slots>();
         <div class="relative min-h-[22rem] w-full flex items-center justify-center md:hidden">
             <!-- Background Image -->
             <div class="absolute inset-0">
-                <NuxtImg
+                <AppImg
                     :src="imageMobile || image"
                     :alt="alt"
                     class="h-full w-full object-cover"
                     :class="[mobileImagePosition]"
-                />
+               />
             </div>
 
             <!-- Translucent Overlay for text readability on mobile (softer on right so person is clear) -->

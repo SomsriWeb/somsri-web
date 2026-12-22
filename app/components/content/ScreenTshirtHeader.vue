@@ -23,7 +23,7 @@ const { locale } = useI18n();
 <template>
 	<div>
 		<header>
-			<NuxtImg src="/screen-tshirt-service/bg.png" class="w-screen h-screen object-cover" />
+			<AppImg src="/screen-tshirt-service/bg.png" class="w-screen h-screen object-cover" />
 			<div class="absolute inset-0 bg-black/30" />
 			<div
 				class="absolute grid grid-cols-2 gap-5 bottom-[3rem] px-5 md:px-[4.6rem] text-white"

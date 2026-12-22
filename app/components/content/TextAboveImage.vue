@@ -30,11 +30,11 @@ const { image, alt = '' } = defineProps<Props>();
 
         <!-- Bottom: Full-width image -->
         <div class="w-full">
-            <img
+            <AppImg
                 :src="image"
                 :alt="alt"
                 class="w-full object-cover"
-            />
+           />
         </div>
     </div>
 </template>

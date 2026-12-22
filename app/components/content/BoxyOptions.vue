@@ -58,7 +58,7 @@ const localizePath = await useLocalizedPath();
                             aria-hidden="true"
                             class="size-6 shrink-0 rounded-full border border-stone-300"
                             :style="{ backgroundColor: color.color }"
-                        />
+                       />
                         <span>{{ color.name }}</span>
                     </li>
                 </ul>

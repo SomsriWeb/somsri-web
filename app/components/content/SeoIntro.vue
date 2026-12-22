@@ -27,7 +27,7 @@ defineSlots<Slots>();
         <!-- ===== Desktop: รูปเป็น bg เต็ม section ข้อความลอยทับ มี gradient ===== -->
         <div class="relative hidden md:block">
             <div class="absolute inset-0">
-                <NuxtImg :src="image" :alt="alt" class="h-full w-full object-cover" />
+                <AppImg :src="image" :alt="alt" class="h-full w-full object-cover" />
             </div>
             <div class="absolute inset-0 bg-gradient-to-r from-white via-white/85 via-45% to-transparent" />
 
@@ -73,6 +73,6 @@ defineSlots<Slots>();
             </div>
         </div>
 
-        <NuxtImg :src="imageMobile || image" :alt="alt" class="w-full object-cover md:hidden" />
+        <AppImg :src="imageMobile || image" :alt="alt" class="w-full object-cover md:hidden" />
     </section>
 </template>

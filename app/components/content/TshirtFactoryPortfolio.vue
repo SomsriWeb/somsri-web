@@ -76,13 +76,10 @@
 		>
 			<ProseH3>{{ item.title }}</ProseH3>
 			<ProseP>{{ item.description }}</ProseP>
-			<NuxtImg
+			<AppImg
 				:src="item.image"
 				:alt="item.alt || item.title"
 				class="aspect-square object-cover rounded-lg w-full"
-				format="webp"
-				placeholder
-				loading="lazy"
 			/>
 			<LinkButton :to="item.link.to">{{ item.link.label }}</LinkButton>
 		</div>

@@ -58,7 +58,7 @@ const { t } = useI18n({ useScope: 'local' });
                         format="webp"
                         loading="lazy"
                         class="h-auto w-full"
-                    />
+                   />
                 </figure>
             </div>
         </div>

@@ -86,12 +86,11 @@ defineSlots<Slots>();
 
                     <!-- Bottom Half: Photo -->
                     <div class="relative w-full h-[260px] sm:h-[300px] lg:h-[340px] overflow-hidden bg-stone-900">
-                        <NuxtImg
+                        <AppImg
                             :src="image1"
                             :alt="resolvedAlt1"
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
-                            loading="lazy"
-                        />
+                       />
                     </div>
                 </div>
 
@@ -99,12 +98,11 @@ defineSlots<Slots>();
                 <div class="group flex flex-col rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition duration-300 bg-primary">
                     <!-- Top Half: Photo -->
                     <div class="relative w-full h-[260px] sm:h-[300px] lg:h-[340px] overflow-hidden bg-stone-900">
-                        <NuxtImg
+                        <AppImg
                             :src="image2"
                             :alt="resolvedAlt2"
                             class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
-                            loading="lazy"
-                        />
+                       />
                     </div>
 
                     <!-- Bottom Half: Red Content -->

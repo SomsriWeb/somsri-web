@@ -174,7 +174,7 @@ const note2 = computed(() => props.note2 ?? t('note2'));
                 :title="group.title"
                 :description="group.description"
                 :sizes="group.sizes"
-            />
+           />
 
             <!-- Footer Notes -->
             <div class="pt-2 text-left space-y-1.5 px-2">

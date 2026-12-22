@@ -59,7 +59,7 @@ function openModal(index: number) {
             <div v-for="(video, index) in videos" :key="video.videoId" class="relative group cursor-pointer" @click="openModal(index)">
                 <!-- Thumbnail with play button overlay -->
                 <div class="relative w-full overflow-hidden rounded-2xl shadow-md transition-all duration-300 hover:shadow-xl hover:scale-[1.02]" style="aspect-ratio: 16/9">
-                    <img :src="getThumbnailUrl(video)" :alt="titleOf(video) || 'Video thumbnail'" class="w-full h-full object-cover" />
+                    <AppImg :src="getThumbnailUrl(video)" :alt="titleOf(video) || 'Video thumbnail'" class="w-full h-full object-cover" />
                     <!-- Play button overlay -->
                     <div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition-colors">
                         <div class="w-16 h-16 rounded-full bg-primary/90 flex items-center justify-center group-hover:scale-110 transition-transform">

@@ -147,14 +147,13 @@ onMounted(() => {
                             class="w-full overflow-hidden rounded-xl transition-all duration-700 delay-200 timeline-mobile-image"
                             :class="item.isVisible ? 'scale-100 opacity-100' : 'scale-0 opacity-0'"
                         >
-                            <img
+                            <AppImg
                                 :src="item.image"
                                 :alt="t('imageAlt', { year: item.year, title: item.title })"
                                 :title="item.title"
                                 class="w-full h-48 object-cover rounded-xl shadow-md hover:scale-105 transition-transform duration-500"
-                                loading="lazy"
                                 decoding="async"
-                            />
+                           />
                         </div>
 
                         <!-- ข้อความ -->
@@ -178,14 +177,13 @@ onMounted(() => {
 
                         <!-- เลขคี่: ฝั่งซ้ายคือ "รูปภาพ (Image)" ไม่มีพื้นหลัง -->
                         <div v-else class="overflow-hidden rounded-xl timeline-image-left" :class="{ 'is-visible': item.isVisible }">
-                            <img
+                            <AppImg
                                 :src="item.image"
                                 :alt="t('imageAlt', { year: item.year, title: item.title })"
                                 :title="item.title"
                                 class="w-full h-48 object-cover rounded-xl shadow-md hover:scale-105 transition-transform duration-500"
-                                loading="lazy"
                                 decoding="async"
-                            />
+                           />
                         </div>
                     </div>
 
@@ -204,14 +202,13 @@ onMounted(() => {
                     <div class="hidden md:flex w-5/12 justify-start px-4 relative">
                         <!-- เลขคู่: ฝั่งขวาคือ "รูปภาพ (Image)" -->
                         <div v-if="index % 2 === 0" class="overflow-hidden rounded-xl timeline-image-right" :class="{ 'is-visible': item.isVisible }">
-                            <img
+                            <AppImg
                                 :src="item.image"
                                 :alt="t('imageAlt', { year: item.year, title: item.title })"
                                 :title="item.title"
                                 class="w-full h-48 object-cover rounded-xl shadow-md hover:scale-105 transition-transform duration-500"
-                                loading="lazy"
                                 decoding="async"
-                            />
+                           />
                         </div>
 
                         <!-- เลขคี่: ฝั่งขวาคือ "ข้อมูล (Content)" มีพื้นหลัง -->

@@ -72,7 +72,7 @@ useScrollTriggerRef(rootRef, ({ gsap, el }) => {
                     :alt="alt || name"
                     :class="['h-full w-full aspect-5/7 object-cover', props.imageRotateClass]"
                     sizes="sm:300px 3xl:400px"
-                />
+               />
                 <div class="absolute inset-0 bg-black/15" />
                 <p class="absolute top-3 left-3 text-white text-xl">{{ name }}</p>
 

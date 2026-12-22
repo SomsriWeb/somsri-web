@@ -101,7 +101,7 @@ function openItemModal(uid: string) {
                         :description="lang === 'th' ? item.description : item['description-en']"
                         :image="item.image"
                         @click="openItemModal(item.uid)"
-                    />
+                   />
                 </swiper-slide>
             </swiper-container>
         </ClientOnly>
@@ -114,7 +114,7 @@ function openItemModal(uid: string) {
                 class="rounded-full min-w-fit! p-2! sm:p-2.5!"
                 :aria-label="$t('a11y.previous')"
                 @click="swiper.prev()"
-            />
+           />
             <UButton
                 color="neutral"
                 variant="outline"
@@ -122,7 +122,7 @@ function openItemModal(uid: string) {
                 class="rounded-full min-w-fit! p-2! sm:p-2.5!"
                 :aria-label="$t('a11y.next')"
                 @click="swiper.next()"
-            />
+           />
         </div>
 
         <MinimumModal v-model:open="minimumModalState" />

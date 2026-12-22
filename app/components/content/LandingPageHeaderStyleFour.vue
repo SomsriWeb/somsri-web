@@ -77,7 +77,7 @@ const { t } = useI18n({ useScope: 'local' });
                 :src="image"
                 :alt="alt"
                 class="ml-auto max-h-72 w-auto max-w-full origin-bottom-right object-contain object-bottom-right"
-            />
+           />
         </div>
 
         <!-- desktop: รูปฝั่งขวา -->
@@ -86,7 +86,7 @@ const { t } = useI18n({ useScope: 'local' });
                 :src="image"
                 :alt="alt"
                 class="h-full w-full scale-115 object-contain object-bottom-right origin-bottom-right"
-            />
+           />
         </div>
     </div>
 </template>

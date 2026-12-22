@@ -58,16 +58,44 @@ const swiper = useSwiper(containerRef, swiperOptions.value);
 
 <template>
     <div class="relative min-w-0">
-        <ClientOnly>
-            <swiper-container ref="containerRef" class="min-w-0">
-                <swiper-slide v-for="priceList in priceData.priceLists" :key="priceList.fabricName" class="h-auto">
-                    <PriceCarouselCard :price-lists="priceList" />
-                </swiper-slide>
-            </swiper-container>
-        </ClientOnly>
+        <swiper-container ref="containerRef" class="min-w-0">
+            <swiper-slide v-for="priceList in priceData.priceLists" :key="priceList.fabricName" class="h-auto">
+                <PriceCarouselCard :price-lists="priceList" />
+            </swiper-slide>
+        </swiper-container>
 
         <UButton icon="i-heroicons-chevron-left" class="text-primary! min-w-fit! absolute top-[46%] left-1 z-2" color="neutral" variant="outline" @click="swiper.prev()" />
 
         <UButton icon="i-heroicons-chevron-right" class="text-primary! min-w-fit! absolute top-[46%] right-1 z-2" color="neutral" variant="outline" @click="swiper.next()" />
     </div>
 </template>
+
+<style scoped>
+/* ก่อน Swiper โหลดเสร็จ: วางการ์ดเรียงแถวตามจำนวนใน breakpoints ด้านบน หน้าจะได้ไม่กระโดด */
+swiper-container:not(:defined) {
+    --cards: v-bind('capSlidesPerView(2, slidesCount)');
+    --gap: 12px;
+    display: flex;
+    gap: var(--gap);
+    overflow: hidden;
+}
+
+swiper-container:not(:defined) > swiper-slide {
+    flex: 0 0 calc((100% - (var(--cards) - 1) * var(--gap)) / var(--cards));
+    min-width: 0;
+}
+
+@media (min-width: 768px) {
+    swiper-container:not(:defined) {
+        --cards: v-bind('capSlidesPerView(3, slidesCount)');
+        --gap: 16px;
+    }
+}
+
+@media (min-width: 1280px) {
+    swiper-container:not(:defined) {
+        --cards: v-bind('capSlidesPerView(4, slidesCount)');
+        --gap: 18px;
+    }
+}
+</style>

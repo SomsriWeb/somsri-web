@@ -169,7 +169,7 @@ onUnmounted(() => {
                     variant="ghost"
                     class="rounded-full"
                     @click="close"
-                />
+               />
             </div>
         </template>
         <template #body>
@@ -185,7 +185,7 @@ onUnmounted(() => {
                         variant="outline"
                         size="lg"
                         @click="prevImage"
-                    />
+                   />
 
                     <!-- Large Image Display -->
                     <div class="flex-1 flex justify-center items-center max-h-[50vh] overflow-hidden p-4 bg-gray-50 relative">
@@ -194,7 +194,7 @@ onUnmounted(() => {
                             :src="currentImage.image"
                             :alt="currentImage.alt || ''"
                             class="max-w-full max-h-[50vh] object-contain rounded-lg"
-                        />
+                       />
                         <!-- Image Counter -->
                         <div v-if="currentImage" class="absolute top-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
                             {{ currentImageIndex + 1 }} / {{ images?.length || 0 }}
@@ -210,7 +210,7 @@ onUnmounted(() => {
                         variant="outline"
                         size="lg"
                         @click="nextImage"
-                    />
+                   />
                 </div>
             </div>
         </template>
@@ -235,7 +235,7 @@ onUnmounted(() => {
                             :src="image.image"
                             :alt="image.alt || ''"
                             class="w-5 h-5 md:w-10 md:h-10 object-cover rounded-lg"
-                        />
+                       />
                     </div>
                 </div>
             </div>

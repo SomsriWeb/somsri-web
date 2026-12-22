@@ -124,7 +124,7 @@ function cardAlt(card: { alt: string; 'alt-en'?: string }) {
                 url="#"
                 :image="card.image"
                 :alt="cardAlt(card)"
-            />
+           />
         </div>
     </div>
 </template>

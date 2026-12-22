@@ -34,22 +34,18 @@ defineSlots<Slots>();
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 <article v-for="item in items" :key="item.title" class="group flex flex-col rounded-xl border border-stone-200 bg-white p-5">
                     <div class="relative mb-3.5 aspect-square overflow-hidden rounded-xl bg-primary/12">
-                        <NuxtImg
+                        <AppImg
                             :src="item.image"
                             :alt="item.alt || item.title"
-                            loading="lazy"
-                            format="webp"
                             class="absolute inset-0 h-full w-full object-cover"
-                        />
-                        <NuxtImg
+                       />
+                        <AppImg
                             v-if="item.hoverImage"
                             :src="item.hoverImage"
                             alt=""
                             aria-hidden="true"
-                            loading="lazy"
-                            format="webp"
                             class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                        />
+                       />
                     </div>
                     <h3 class="text-base font-bold text-stone-900 md:text-lg">{{ item.title }}</h3>
                     <p class="mt-1.5 text-sm text-slate-500">{{ item.text }}</p>

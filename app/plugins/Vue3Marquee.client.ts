@@ -1,5 +1,7 @@
-import Vue3Marquee from "vue3-marquee"
-
+// โหลดเฉพาะหน้าที่มี <Vue3Marquee>
 export default defineNuxtPlugin((nuxtApp) => {
-	nuxtApp.vueApp.use(Vue3Marquee, { name: "Vue3Marquee" })
+	nuxtApp.vueApp.component(
+		"Vue3Marquee",
+		defineAsyncComponent(() => import("vue3-marquee").then((m) => m.Vue3Marquee))
+	)
 })

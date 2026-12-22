@@ -61,7 +61,7 @@ defineSlots<Slots>();
 
                     <div
                         class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-black/60 sm:hidden"
-                    />
+                   />
                     <h3 class="absolute inset-x-0 bottom-0 p-4 text-2xl font-bold text-white sm:hidden">
                         <slot :name="`item-${n}-title`" mdc-unwrap="p" />
                     </h3>

@@ -120,13 +120,13 @@ const handleClick = (index: number) => {
             <div
                 v-for="(slide, index) in slides"
                 :key="index"
-                class="bg-cover bg-center bg-no-repeat transition-all duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)] relative overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-r border-white/20 last:border-none"
+                class="transition-all duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)] relative overflow-hidden cursor-pointer border-b lg:border-b-0 lg:border-r border-white/20 last:border-none"
                 :class="[activeIndex === index ? 'flex-grow-[6] grayscale-0 opacity-100' : 'flex-grow grayscale opacity-80']"
-                :style="{ backgroundImage: `url(${slide.image})` }"
                 @mouseenter="handleMouseEnter(index)"
                 @mouseleave="handleMouseLeave"
                 @click="handleClick(index)"
             >
+                <AppImg :src="slide.image" class="absolute inset-0 h-full w-full object-cover" />
                 <!-- Topic (หัวข้อ) -->
                 <div
                     class="absolute left-[20px] lg:left-[80px] origin-bottom-left transition-all duration-600 ease-in-out w-max z-20"

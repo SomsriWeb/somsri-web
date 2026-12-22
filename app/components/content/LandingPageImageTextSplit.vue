@@ -44,7 +44,7 @@ const {
             :class="desktopLayout === 'overlay' ? '' : 'lg:hidden'"
         >
             <div class="relative w-full">
-                <img
+                <AppImg
                     :src="image"
                     :alt="alt"
                     class="w-full h-[85vw] min-h-[340px] max-h-[480px] object-cover lg:h-[42vw] lg:min-h-[380px] lg:max-h-[600px]"
@@ -53,7 +53,7 @@ const {
                         isMobileRedesign ? '!h-[140vw] !min-h-[500px] !max-h-[650px] lg:!h-[42vw] lg:!min-h-[380px] lg:!max-h-[600px]' : ''
                     ]"
                     :style="{ objectPosition: imagePosition }"
-                />            
+               />            
 
                 <div
                     class="absolute bottom-0 left-0 right-0 overflow-y-auto lg:px-12 lg:pb-8 lg:pt-6"
@@ -105,7 +105,7 @@ const {
                                     isLargeTitle ? 'mt-3 mb-3' : '',
                                     isMobileRedesign ? '!hidden lg:!block' : '' 
                                 ]"
-                            />
+                           />
                         </div>
 
                         <div
@@ -143,7 +143,7 @@ const {
             :class="overlayPosition === 'right' ? 'flex-row-reverse' : 'flex-row'"
         >
             <div class="absolute inset-0">
-                <img :src="image" :alt="alt" class="w-full h-full object-cover" :style="{ objectPosition: imagePosition }" />
+                <AppImg :src="image" :alt="alt" class="w-full h-full object-cover" :style="{ objectPosition: imagePosition }" />
             </div>
 
             <div

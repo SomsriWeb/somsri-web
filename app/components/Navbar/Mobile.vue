@@ -36,7 +36,7 @@ const isOpen = defineModel<boolean>('open', { default: false });
                     :ui="{
                         link: 'text-white before:bg-transparent lg:max-h-[40px]',
                     }"
-                />
+               />
                 <NuxtLink v-if="alternatePath" :to="alternatePath" class="flex items-center gap-2 text-white px-2.5 py-1.5">
                     <Icon name="lucide:languages" />
                     {{ $t('nav.switchLanguage') }}

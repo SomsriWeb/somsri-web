@@ -35,8 +35,8 @@ const { t } = useI18n({ useScope: 'local' });
     <section class="relative left-1/2 h-[20rem] w-screen -translate-x-1/2 overflow-hidden md:h-[22rem]">
         <!-- รูปเดียวเป็น bg เต็ม section: กำหนดความสูงตายตัวให้ section เพื่อให้ข้อความอยู่กึ่งกลางแนวตั้งได้แน่นอน -->
         <div class="absolute inset-0">
-            <NuxtImg :src="image" :alt="alt" class="hidden h-full w-full object-cover md:block" />
-            <NuxtImg :src="imageMobile || image" :alt="alt" class="h-full w-full object-cover md:hidden" />
+            <AppImg :src="image" :alt="alt" class="hidden h-full w-full object-cover md:block" />
+            <AppImg :src="imageMobile || image" :alt="alt" class="h-full w-full object-cover md:hidden" />
         </div>
 
         <!-- แผ่นขาวโปร่งคลุมเบาๆ เพื่อให้ข้อความอ่านง่าย แต่ยังเห็นรูปชัด -->

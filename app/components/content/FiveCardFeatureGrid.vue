@@ -23,7 +23,7 @@ const normalized = computed<FeatureItem[]>(() => (props.items ?? []).slice(0, 5)
                     :src="item.icon"
                     :alt="item.iconAlt || item.text"
                     class="max-w-16"
-                />
+               />
                 <p class="mt-3 font-bold font-stretch-condensed text-base leading-snug text-stone-700">
                     {{ item.text }}
                 </p>

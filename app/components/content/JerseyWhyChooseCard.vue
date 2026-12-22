@@ -94,7 +94,7 @@ const resolvedButtonLink = computed(() => {
         >
             <!-- รูปภาพ -->
             <div class="min-h-[16rem] md:min-h-[26rem]">
-                <img :src="image" :alt="alt" loading="lazy" class="h-full w-full object-cover" />
+                <AppImg :src="image" :alt="alt" class="h-full w-full object-cover" />
             </div>
 
             <!-- เนื้อหา -->

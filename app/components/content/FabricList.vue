@@ -11,6 +11,6 @@ const { data: fabrics } = await useAsyncData('fabrics', () => queryCollection('f
             :name="locale === 'en' ? fabric.nameEn : fabric.nameTh"
             :image-url="fabric.imageUrl"
             :popup-image-url="fabric.popupImageUrl"
-        />
+       />
     </div>
 </template>

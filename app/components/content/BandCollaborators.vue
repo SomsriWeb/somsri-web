@@ -27,7 +27,7 @@ const { data: artists } = await useAsyncData('band-collaborators', () =>
                     class="h-6 w-auto object-contain mx-2"
                     :src="brand.src"
                     :alt="locale === 'en' ? (brand['alt-en'] ?? brand.alt) : brand.alt"
-                />
+               />
             </Vue3Marquee>
         </ClientOnly>
     </div>

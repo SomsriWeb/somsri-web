@@ -51,7 +51,7 @@ defineProps<Props>();
                         format="webp"
                         loading="lazy"
                         class="h-auto max-h-14 w-auto max-w-full object-contain"
-                    />
+                   />
                 </li>
             </ul>
 

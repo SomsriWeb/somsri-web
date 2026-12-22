@@ -18,5 +18,5 @@ if (!productContent.value) {
     <ContentRenderer
         v-if="productContent"
         :value="productContent"
-    />
+   />
 </template>

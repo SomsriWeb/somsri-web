@@ -71,13 +71,13 @@ const { t } = useI18n({ useScope: 'local' });
             </div>
 
             <div :class="compact ? 'aspect-video w-full lg:w-1/2' : 'aspect-[4/3] lg:w-1/2 lg:aspect-auto'">
-                <img
+                <AppImg
                     :src="image"
                     :alt="alt"
                     class="w-full h-full"
                     :class="imageFit === 'contain' ? 'object-contain' : 'object-cover'"
                     :style="{ objectPosition: imageAnchor === 'left' ? 'left center' : imageAnchor === 'right' ? 'right center' : 'center center' }"
-                />
+               />
             </div>
         </div>
     </div>

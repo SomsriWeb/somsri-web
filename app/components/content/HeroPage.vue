@@ -43,7 +43,7 @@ defineSlots<Slots>();
         <!-- ===== Desktop: รูปเป็น bg เต็มความสูง ชนขอบขวาจอ ===== -->
         <div class="relative hidden min-h-[26rem] w-full md:flex">
             <div class="absolute inset-y-0 right-0 w-[48%]">
-                <NuxtImg :src="image" :alt="alt" class="h-full w-full object-cover object-right" />
+                <AppImg :src="image" :alt="alt" class="h-full w-full object-cover object-right" />
             </div>
 
             <!-- gradient ให้ข้อความอ่านง่ายฝั่งซ้าย (พื้นเดิมเป็นเทาอ่อนอยู่แล้ว ไล่ผสมกับรูป) -->
@@ -107,7 +107,7 @@ defineSlots<Slots>();
                 </div>
             </div>
 
-            <NuxtImg :src="imageMobile || image" :alt="alt" class="w-full" />
+            <AppImg :src="imageMobile || image" :alt="alt" class="w-full" />
         </div>
     </section>
 </template>

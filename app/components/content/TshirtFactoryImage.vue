@@ -38,13 +38,10 @@
 <template>
 	<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
 		<div v-for="item in data" :key="item.text">
-			<NuxtImg
+			<AppImg
 				class="object-cover w-full h-full rounded-xl mb-1"
 				:src="item.image"
 				:alt="item.alt || item.text"
-				format="webp"
-				loading="lazy"
-				placeholder
 			/>
 			<p class="text-center text-lg text-primary">{{ item.text }}</p>
 		</div>

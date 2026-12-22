@@ -27,14 +27,13 @@ const sortedBrands = computed(() => [...(brands.value ?? [])].sort((a, b) => (a.
 
             <ClientOnly>
                 <Vue3Marquee :duration="duration" pause-on-hover class="rounded-xl bg-white py-4">
-                    <NuxtImg
+                    <AppImg
                         v-for="brand in sortedBrands"
                         :key="brand.src"
                         :src="brand.src"
                         :alt="locale === 'en' ? (brand['alt-en'] ?? brand.alt) : brand.alt"
-                        loading="lazy"
                         class="mx-5 h-8 w-auto object-contain md:h-10"
-                    />
+                   />
                 </Vue3Marquee>
 
                 <!-- จองพื้นที่ไว้ระหว่างรอ marquee โหลดฝั่ง client กันหน้ากระตุก -->

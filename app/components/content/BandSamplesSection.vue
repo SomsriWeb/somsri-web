@@ -183,12 +183,11 @@ const { t } = useI18n({ useScope: 'local' });
                             class="h-auto"
                         >
                             <div class="group/item relative aspect-[283/400] w-full rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition duration-300 bg-stone-100 flex items-center justify-center">
-                                <NuxtImg
+                                <AppImg
                                     :src="imgSrc"
                                     :alt="t('sampleAlt')"
                                     class="w-full h-full object-cover group-hover/item:scale-105 transition duration-500"
-                                    loading="lazy"
-                                />
+                               />
                             </div>
                         </swiper-slide>
                     </swiper-container>
@@ -225,7 +224,7 @@ const { t } = useI18n({ useScope: 'local' });
                     class="h-2 sm:h-2.5 rounded-full transition-all duration-300"
                     :class="activeIndex === index ? 'w-2 sm:w-2.5 bg-primary' : 'w-2 sm:w-2.5 bg-stone-200 hover:bg-stone-300'"
                     @click="goToSlide(index)"
-                />
+               />
             </div>
         </div>
     </section>

@@ -48,7 +48,7 @@ const { t } = useI18n({ useScope: 'local' });
                     class="w-full"
                     src="/screen-tshirt-service/technique-1.png"
                     :alt="t('rubberAlt')"
-                />
+               />
             </Card>
 
             <Card>
