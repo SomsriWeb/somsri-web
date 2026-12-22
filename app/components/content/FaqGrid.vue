@@ -75,7 +75,7 @@ function toggle(n: number) {
                         name="lucide:chevron-down"
                         class="h-5 w-5 shrink-0 text-stone-400 transition-transform duration-200"
                         :class="isOpen[n] ? 'rotate-180' : ''"
-                    />
+                   />
                 </button>
 
                 <div v-show="isOpen[n]" class="px-5 pb-4 text-sm text-stone-600 md:text-base">

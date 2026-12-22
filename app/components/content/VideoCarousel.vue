@@ -9,6 +9,7 @@ type VideoItem = {
     platform?: Platform;
     muted?: boolean;
     aspectRatio?: '16/9' | '9/16';
+    thumbnail?: string;
 };
 
 interface Props {
@@ -49,6 +50,7 @@ const resolvedItems = computed<VideoItem[]>(() => {
         platform: (v.platform as Platform) || 'facebook',
         muted: v.muted ?? true,
         aspectRatio: (v.aspectRatio ?? '9/16') as '16/9' | '9/16',
+        thumbnail: v.thumbnail,
     }));
 });
 
@@ -59,6 +61,7 @@ function proseVideoBindings(it: VideoItem, active: boolean) {
         platform: it.platform || 'facebook',
         muted: it.muted ?? true,
         aspectRatio: it.aspectRatio || '9/16',
+        thumbnail: it.thumbnail,
         active,
         autoplayWhenActive: true,
         controlMode: 'facebook-sdk' as const,

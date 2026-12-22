@@ -214,7 +214,7 @@ function optionLabel(option: { label: string; labelEn: string }) {
                                 placeholder="MIN"
                                 class="h-6 w-12 shrink-0 rounded-sm border border-stone-200 px-2 text-center text-xs outline-none placeholder:text-stone-400 focus:border-primary sm:text-sm"
                                 @input="updateFilters({ gramMin: ($event.target as HTMLInputElement).value ? Number(($event.target as HTMLInputElement).value) : null })"
-                            />
+                           />
                             <span class="text-stone-400">-</span>
                             <input
                                 :value="filters.gramMax ?? ''"
@@ -223,7 +223,7 @@ function optionLabel(option: { label: string; labelEn: string }) {
                                 placeholder="MAX"
                                 class="h-6 w-12 shrink-0 rounded-sm border border-stone-200 px-2 text-center text-xs outline-none placeholder:text-stone-400 focus:border-primary sm:text-sm"
                                 @input="updateFilters({ gramMax: ($event.target as HTMLInputElement).value ? Number(($event.target as HTMLInputElement).value) : null })"
-                            />
+                           />
                             <span class="shrink-0 text-sm text-stone-600">{{ t('gram') }}</span>
                         </div>
                     </div>

@@ -77,13 +77,11 @@ const lineLink = inject<string>(LINE_LINK);
             </PoloShirtSectionHead>
 
             <div class="grid items-start gap-8 rounded-2xl border border-stone-200 bg-white p-4 md:p-6 lg:grid-cols-[1fr_1.1fr]">
-                <NuxtImg
+                <AppImg
                     :src="image"
                     :alt="alt"
-                    loading="lazy"
-                    format="webp"
                     class="aspect-[4/3] w-full rounded-xl bg-primary/12 object-cover object-right"
-                />
+               />
 
                 <div class="flex flex-col gap-5">
                     <h3 v-if="$slots['card-title']" class="text-lg font-bold text-stone-900 md:text-xl">

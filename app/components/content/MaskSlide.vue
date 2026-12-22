@@ -22,24 +22,6 @@
 	}))
 
 	const swiper = useSwiper(containerRef, swiperOptions.value)
-
-	/**
-	 * `useSwiper` init แค่ครั้งเดียวใน onMounted + nextTick — ถ้า `swiper-container` อยู่ใน
-	 * `<ClientOnly>` ครั้งนั้น ref ยังเป็น null จะไม่มีการ retry ทำให้ Swiper ไม่ถูก initialize
-	 * (ดูคอมเมนต์ใน Carousel.vue)
-	 */
-	function mountSwiperWhenReady() {
-		const el = containerRef.value
-		if (!el || el.nodeName !== "SWIPER-CONTAINER") return
-		const opts = swiperOptions.value
-		if (!el.swiper) {
-			Object.assign(el, opts)
-			el.initialize?.()
-		}
-		swiper.instance.value = el.swiper
-	}
-
-	watch(containerRef, () => nextTick(mountSwiperWhenReady), { flush: "post" })
 </script>
 
 <i18n lang="json">

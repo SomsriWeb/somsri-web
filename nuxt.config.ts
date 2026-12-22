@@ -8,6 +8,8 @@ const META_PIXEL_ID = '796947021881915';
 const CLARITY_ID = process.env.NUXT_PUBLIC_SCRIPTS_CLARITY_ID || '';
 // Rewrites a Cloudflare image URL to /_ipx when Cloudflare cannot transform it (see the file for details)
 const IMAGE_FALLBACK_SCRIPT = readFileSync(new URL('./app/inline/image-fallback.js', import.meta.url), 'utf8');
+// Defines window.__onFirstInteraction (tracking and the home video wait for it)
+const FIRST_INTERACTION_SCRIPT = readFileSync(new URL('./app/inline/first-interaction.js', import.meta.url), 'utf8');
 
 if (!CLARITY_ID) {
     console.warn('[nuxt.config] Missing Clarity ID: set NUXT_PUBLIC_SCRIPTS_CLARITY_ID in your .env file to enable Microsoft Clarity.');
@@ -72,13 +74,6 @@ export default defineNuxtConfig({
                 },
                 {
                     rel: 'preload',
-                    href: '/fonts/DB-Helvethaica-X-300.woff2',
-                    as: 'font',
-                    type: 'font/woff2',
-                    crossorigin: 'anonymous',
-                },
-                {
-                    rel: 'preload',
                     href: '/fonts/DB-Helvethaica-X-500.woff2',
                     as: 'font',
                     type: 'font/woff2',
@@ -101,6 +96,10 @@ export default defineNuxtConfig({
                     innerHTML: IMAGE_FALLBACK_SCRIPT,
                     tagPriority: 'critical',
                 },
+                {
+                    innerHTML: FIRST_INTERACTION_SCRIPT,
+                    tagPriority: 'critical',
+                },
             ],
             meta: [
                 {
@@ -117,6 +116,8 @@ export default defineNuxtConfig({
     image: {
         // Production: Cloudflare transforms images (/cdn-cgi/image/...), so the server does not run sharp.
         provider: 'cloudflare',
+        // Without a quality Cloudflare encodes PNG sources losslessly (10x larger, no visible difference)
+        cloudflare: { modifiers: { quality: 80 } },
         // Keep the /_ipx route: it is the fallback when Cloudflare fails (app/inline/image-fallback.js)
         ipx: {},
     },
@@ -154,6 +155,16 @@ export default defineNuxtConfig({
             },
         ],
     },
+    swiper: {
+        // app/composables/useSwiper.ts replaces the module's composable (it waits until the carousel is near the screen)
+        enableComposables: false,
+    },
+    experimental: {
+        defaults: {
+            // Prefetch a page when the visitor points at its link, not for every link on screen
+            nuxtLink: { prefetchOn: { visibility: false, interaction: true } },
+        },
+    },
     colorMode: {
         preference: 'light',
         fallback: 'light',
@@ -164,6 +175,11 @@ export default defineNuxtConfig({
             const globals = components.filter((c) => ['UButton', 'UIcon'].includes(c.pascalName));
 
             globals.forEach((c) => (c.global = true));
+        },
+        // Swiper is loaded by app/lib/loadSwiper.ts only when a carousel is near the screen,
+        // instead of on every page by the module's own plugin.
+        'app:resolve': (app) => {
+            app.plugins = app.plugins.filter((plugin) => !plugin.src.includes('nuxt-swiper/dist/runtime/plugins/components.client'));
         },
     },
     viewport: {
@@ -190,7 +206,6 @@ export default defineNuxtConfig({
         '/custom-polo-shirt': { prerender: false },
         '/en/polo': { prerender: false },
         '/en/custom-polo-shirt': { prerender: false },
-        '/shop': { ssr: false, prerender: false },
         '/tshirt': { prerender: false },
         '/sitemap_index.xml': {
             prerender: false,
@@ -243,6 +258,8 @@ export default defineNuxtConfig({
     compatibilityDate: '2025-07-19',
     $production: {
         scripts: {
+            // Loaded on the first tap/scroll by app/plugins/tracking.client.ts
+            defaultScriptOptions: { trigger: 'manual' },
             registry: {
                 googleTagManager: {
                     id: GTAG_ID,

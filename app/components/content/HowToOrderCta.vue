@@ -13,9 +13,6 @@ interface Slots {
 }
 defineSlots<Slots>();
 
-// VARIABLE
-const bgImageValue = `url(${image})`;
-
 const { t } = useI18n({ useScope: 'local' });
 </script>
 
@@ -34,7 +31,8 @@ const { t } = useI18n({ useScope: 'local' });
 
 <template>
     <section class="relative">
-        <div class="relative bg-center bg-cover" :style="{ backgroundImage: bgImageValue }">
+        <div class="relative">
+            <AppImg :src="image" class="absolute inset-0 h-full w-full object-cover" />
             <div class="absolute inset-0 bg-radial from-white/90 via-white/55 to-transparent" aria-hidden="true" />
             <span class="sr-only">{{ alt }}</span>
 

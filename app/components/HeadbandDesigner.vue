@@ -172,7 +172,7 @@ const motifs = computed(() => {
                                     fill="none"
                                     :stroke="color.fg"
                                     stroke-width="2"
-                                />
+                               />
                                 <g v-for="motif in motifs" :key="motif.transform" :transform="motif.transform">
                                     <template v-if="motif.kind === 'paisley'">
                                         <use href="#pz" :fill="color.fg" />
@@ -186,7 +186,7 @@ const motifs = computed(() => {
                                         :width="motif.width"
                                         :height="motif.width / 1.5"
                                         preserveAspectRatio="xMidYMid meet"
-                                    />
+                                   />
                                     <text
                                         v-else
                                         text-anchor="middle"

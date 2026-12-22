@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useThrottleFn } from '@vueuse/core';
+import { loadSwiper } from '~/lib/loadSwiper';
 
 interface PriceTier {
     qty: string;
@@ -46,13 +47,21 @@ const swiperOptions = {
     },
 };
 
+let stopWaiting: (() => void) | undefined;
+
 onMounted(async () => {
     await nextTick();
     const el = containerRef.value;
     if (!el) return;
-    Object.assign(el, swiperOptions);
-    el.initialize();
+    stopWaiting = whenNearViewport(el, async () => {
+        await loadSwiper();
+        if (!el.isConnected) return;
+        Object.assign(el, swiperOptions);
+        el.initialize();
+    });
 });
+
+onBeforeUnmount(() => stopWaiting?.());
 
 // เรียกผ่าน swiper instance จริงเท่านั้น (ตัด useSwiper() ออก เพราะเป็นคนละ instance กับที่ init ผ่าน containerRef ทำให้ state ชนกันจนคอมโพเน้นหาย)
 const handleNext = useThrottleFn(() => {

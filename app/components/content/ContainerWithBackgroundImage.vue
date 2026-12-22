@@ -17,13 +17,11 @@ interface Slots {
     default(): unknown;
 }
 defineSlots<Slots>();
-
-// VARIABLE
-const bgImageValue = `url(${image})`;
 </script>
 
 <template>
-    <div class="w-full px-5 lg:px-[4.6rem] py-12 bg-center bg-cover" :class="{ 'space-y-8': !noSpace }" :style="{ backgroundImage: bgImageValue }">
+    <div class="w-full px-5 lg:px-[4.6rem] py-12 relative isolate" :class="{ 'space-y-8': !noSpace }">
+        <AppImg :src="image" class="absolute inset-0 -z-10 h-full w-full object-cover" />
         <slot />
     </div>
 </template>

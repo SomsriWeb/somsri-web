@@ -102,6 +102,13 @@
 		}
 	}
 
+	// The page already shows this image while the editor loads: start at its size so nothing moves
+	onMounted(() => {
+		if (!imgEl.value?.complete || !imgEl.value.naturalWidth) return
+		canvasWidth.value = imgEl.value.width
+		canvasHeight.value = imgEl.value.height
+	})
+
 	if (locale.value === "en") {
 		useResizeObserver(imgEl, () => {
 			if (imgEl.value?.naturalWidth && imgEl.value.width !== canvasWidth.value) resizeCanvas()

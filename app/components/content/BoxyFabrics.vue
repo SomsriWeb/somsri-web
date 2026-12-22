@@ -66,7 +66,7 @@ const localizePath = await useLocalizedPath();
                         format="webp"
                         loading="lazy"
                         class="aspect-square h-auto w-full object-cover"
-                    />
+                   />
 
                     <div class="p-4">
                         <p class="text-sm font-semibold text-primary">

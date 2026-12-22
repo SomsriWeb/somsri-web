@@ -14,7 +14,7 @@ const { image, alt = '', titleAsTag = 'h3', imagePosition = 'right' } = definePr
 
         <div class="relative flex lg:hidden w-full min-h-[220px] overflow-hidden border border-stone-100 ">
             <div class="absolute inset-0">
-                <img :src="image" :alt="alt" class="w-full h-full object-cover" />
+                <AppImg :src="image" :alt="alt" class="w-full h-full object-cover" />
             </div>
             
             <div 
@@ -40,7 +40,7 @@ const { image, alt = '', titleAsTag = 'h3', imagePosition = 'right' } = definePr
             :class="imagePosition === 'left' ? 'lg:flex-row-reverse' : ''"
         >
             <div class="absolute inset-0">
-                <img :src="image" :alt="alt" class="w-full h-full object-cover" />
+                <AppImg :src="image" :alt="alt" class="w-full h-full object-cover" />
             </div>
 
             <div class="relative z-10 w-[42%] flex flex-col justify-center px-12 xl:px-16 py-12 bg-white/50">

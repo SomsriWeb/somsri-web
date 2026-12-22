@@ -150,7 +150,7 @@ const getFabricColors = (fabricValue: string) => {
                             :alt="t('sample', { name: option.name })"
                             sizes="160px sm:200px lg:160px"
                             class="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
-                        />
+                       />
                     </div>
                     <p class="mt-3 min-h-10 px-1 text-lg font-medium leading-6 text-primary sm:mt-4">
                         {{ option.name }}
@@ -173,7 +173,7 @@ const getFabricColors = (fabricValue: string) => {
                             :placeholder="props.placeholder"
                             sizes="150px sm:200px"
                             class="w-full h-full object-contain p-2 sm:p-3"
-                        />
+                       />
 
                         <span v-else class="text-sm text-stone-400"> {{ t('style') }} </span>
                     </div>
@@ -237,7 +237,7 @@ const getFabricColors = (fabricValue: string) => {
                                 class="w-8 h-8 shrink-0 rounded-full border border-stone-300"
                                 :style="{ backgroundColor: `#${color}` }"
                                 :title="`#${color}`"
-                            />
+                           />
                         </div>
                         <button
                             type="button"
@@ -273,7 +273,7 @@ const getFabricColors = (fabricValue: string) => {
                         :fetchpriority="locale === 'en' ? 'high' : undefined"
                         sizes="100vw sm:560px"
                         class="max-h-[65dvh] w-full object-contain"
-                    />
+                   />
                 </div>
             </template>
         </UModal>

@@ -79,7 +79,7 @@ const localizePath = await useLocalizedPath();
                     loading="eager"
                     fetchpriority="high"
                     class="h-auto w-full rounded-2xl"
-                />
+               />
 
                 <div>
                     <h1 class="text-3xl leading-tight font-bold text-primary md:text-4xl">

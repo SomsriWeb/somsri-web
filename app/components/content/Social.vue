@@ -88,7 +88,7 @@ useHead({
                     v-if="item.icon"
                     :name="item.icon"
                     class="w-full h-full text-primary"
-                />
+               />
             </div>
             <div class="grid grid-cols-1">
                 <p class="font-bold text-primary text-sm md:text-base leading-tight">

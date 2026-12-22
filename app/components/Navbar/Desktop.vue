@@ -15,7 +15,6 @@ interface Props {
 
 defineProps<Props>();
 
-const { $viewport } = useNuxtApp();
 const hoveredCategory = ref<string | null>(null);
 </script>
 
@@ -27,7 +26,7 @@ const hoveredCategory = ref<string | null>(null);
     </div>
 
     <div
-        :class="{ hidden: !showMenu && $viewport.isLessOrEquals('lg') }"
+        :class="{ 'max-xl:hidden': !showMenu }"
         class="flex flex-col w-screen left-0 fixed pt-0 pt-5 overflow-y-auto bg-primary lg:w-auto lg:static lg:flex-row lg:gap-3 lg:pt-0 lg:overflow-visible lg:bg-transparent lg:mt-0"
     >
         <UNavigationMenu

@@ -1,18 +1,15 @@
 import type { Ref } from 'vue';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { loadGsap, type GsapModules } from '~/lib/loadGsap';
 
-type GsapContext = ReturnType<typeof gsap.context>;
+type GsapContext = ReturnType<GsapModules['gsap']['context']>;
 
-export interface ScrollTriggerRefContext {
-    gsap: typeof gsap;
-    ScrollTrigger: typeof ScrollTrigger;
+export interface ScrollTriggerRefContext extends GsapModules {
     el: HTMLElement;
 }
 
 /**
  * สร้างแอนิเมชันที่ผูกกับ ScrollTrigger ตาม element จาก ref (client-only)
- * ต้องมี `app/plugins/gsap.client.ts` ลงทะเบียน ScrollTrigger แล้ว
+ * GSAP ถูกโหลดเมื่อ element ใกล้เข้าจอเท่านั้น (ดู `~/lib/loadGsap`)
  */
 export function useScrollTriggerRef(
     target: Ref<HTMLElement | null>,
@@ -21,12 +18,11 @@ export function useScrollTriggerRef(
     if (import.meta.server) return;
 
     let context: GsapContext | null = null;
-
-    const prefersReducedMotion = () =>
-        typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let stopWaiting: (() => void) | null = null;
 
     const clear = () => {
+        stopWaiting?.();
+        stopWaiting = null;
         context?.revert();
         context = null;
     };
@@ -34,11 +30,19 @@ export function useScrollTriggerRef(
     const run = () => {
         clear();
         const el = target.value;
-        if (!el || prefersReducedMotion()) return;
+        if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        context = gsap.context(() => {
-            build({ gsap, ScrollTrigger, el });
-        }, el);
+        stopWaiting = whenNearViewport(el, async () => {
+            const { gsap, ScrollTrigger } = await loadGsap();
+            if (target.value !== el || !el.isConnected) return;
+            // ผู้ใช้เห็นส่วนนี้ไปแล้วระหว่างโหลด GSAP — ไม่ซ่อนแล้วเล่นใหม่ให้กระพริบ
+            const { top, bottom } = el.getBoundingClientRect();
+            if (top < window.innerHeight * 0.9 && bottom > 0) return;
+
+            context = gsap.context(() => {
+                build({ gsap, ScrollTrigger, el });
+            }, el);
+        });
     };
 
     watch(

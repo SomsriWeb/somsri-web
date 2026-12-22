@@ -37,7 +37,7 @@ const advantages = computed(() => (isEn.value ? (fabric['advantage-en'] ?? fabri
                 :src="fabric.imageUrl"
                 :alt="imageAlt"
                 class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-            />
+           />
         </div>
 
         <div

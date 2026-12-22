@@ -160,7 +160,7 @@ useScrollTriggerRef(rootRef, ({ gsap, el }) => {
                         class="max-w-14 md:max-w-20 mx-auto"
                         :src="item.image"
                         :alt="item.label"
-                    />
+                   />
                     <span class="how-step__badge absolute -bottom-1 -right-1 w-6 h-6 md:w-7 md:h-7 rounded-full bg-primary text-white text-xs md:text-sm font-bold flex items-center justify-center shadow-lg shadow-primary/40 ring-2 ring-white">
                         {{ i + 1 }}
                     </span>

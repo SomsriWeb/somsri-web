@@ -115,6 +115,27 @@ function loadFacebookSdk(): Promise<any> {
     return window.__somsriFbSdkPromise;
 }
 
+/** แสดงภาพปกก่อน แล้วค่อยโหลดตัวเล่นจาก YouTube/Facebook เมื่อผู้ใช้กด */
+const activated = ref(false);
+const coverUrl = computed(() => {
+    if (props.thumbnail) return props.thumbnail;
+    return props.platform === 'youtube' ? `https://i.ytimg.com/vi/${props.videoId}/hqdefault.jpg` : '';
+});
+
+async function activate() {
+    activated.value = true;
+    await nextTick();
+    if (props.platform === 'facebook' && effectiveControlMode.value === 'facebook-sdk') initFacebookPlayer();
+}
+
+// เลื่อนไปคลิปอื่น → กลับเป็นภาพปก เพื่อหยุดเล่นและคืนหน่วยความจำ
+watch(
+    () => props.active,
+    (active) => {
+        if (!active) activated.value = false;
+    },
+);
+
 const fbContainer = ref<HTMLElement | null>(null);
 const fbPlayer = shallowRef<any>(null);
 const fbReady = ref(false);
@@ -252,6 +273,7 @@ watch(
         muted: props.muted,
     }),
     async (curr, prev) => {
+        if (!activated.value) return;
         if (props.platform !== 'facebook') return;
         if (effectiveControlMode.value !== 'facebook-sdk') return;
         const identityChanged =
@@ -271,12 +293,6 @@ watch(
     },
     { flush: 'post' },
 );
-
-onMounted(() => {
-    if (props.platform === 'facebook' && effectiveControlMode.value === 'facebook-sdk') {
-        initFacebookPlayer();
-    }
-});
 
 onBeforeUnmount(() => {
     const FB = typeof window !== 'undefined' ? window.FB : null;
@@ -347,10 +363,12 @@ useHead(() => {
 <i18n lang="json">
 {
     "th": {
-        "videoLabel": "วิดีโอ: {title}"
+        "videoLabel": "วิดีโอ: {title}",
+        "play": "เล่นวิดีโอ: {title}"
     },
     "en": {
-        "videoLabel": "Video: {title}"
+        "videoLabel": "Video: {title}",
+        "play": "Play video: {title}"
     }
 }
 </i18n>
@@ -360,13 +378,21 @@ useHead(() => {
         class="prose-video-wrapper relative h-full overflow-hidden rounded-2xl shadow-md transition-all duration-300 hover:shadow-xl hover:scale-[1.02]"
         :style="{ aspectRatio: props.aspectRatio }"
     >
+        <button v-if="!activated" type="button" class="group absolute inset-0 h-full w-full cursor-pointer bg-stone-900" :aria-label="t('play', { title: props.title })" @click="activate">
+            <ProseImg v-if="coverUrl" :src="coverUrl" class="h-full object-cover" />
+            <span class="absolute inset-0 flex items-center justify-center bg-black/15">
+                <span class="flex size-14 items-center justify-center rounded-full bg-primary/90 text-white shadow-lg transition-transform group-hover:scale-110">
+                    <Icon name="lucide:play" class="size-7" />
+                </span>
+            </span>
+        </button>
         <div
-            v-if="props.platform === 'facebook' && effectiveControlMode === 'facebook-sdk'"
+            v-else-if="props.platform === 'facebook' && effectiveControlMode === 'facebook-sdk'"
             ref="fbContainer"
             class="absolute inset-0 "
-        />
+       />
         <iframe
-            v-if="shouldRenderIframe && !(props.platform === 'facebook' && effectiveControlMode === 'facebook-sdk')"
+            v-if="activated && shouldRenderIframe && !(props.platform === 'facebook' && effectiveControlMode === 'facebook-sdk')"
             :key="iframeKey"
             class="absolute top-0 left-0 w-full h-full"
             :src="iframeSrc"
@@ -379,7 +405,7 @@ useHead(() => {
             :scrolling="props.platform === 'facebook' ? 'no' : undefined"
             allowfullscreen
             loading="lazy"
-        />
+       />
         <figcaption v-if="props.description" class="sr-only">{{ props.description }}</figcaption>
     </figure>
 </template>

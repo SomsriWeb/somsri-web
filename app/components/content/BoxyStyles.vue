@@ -93,7 +93,7 @@ const { t } = useI18n({ useScope: 'local' });
                             stroke="currentColor"
                             stroke-width="3"
                             stroke-linejoin="round"
-                        />
+                       />
 
                         <g
                             v-if="item.variant === 'cropped'"
@@ -104,7 +104,7 @@ const { t } = useI18n({ useScope: 'local' });
                                 stroke="currentColor"
                                 stroke-width="2"
                                 stroke-dasharray="4 3"
-                            />
+                           />
                             <text
                                 x="186"
                                 y="162"
@@ -122,7 +122,7 @@ const { t } = useI18n({ useScope: 'local' });
                             stroke="currentColor"
                             stroke-width="2.5"
                             stroke-dasharray="4 3"
-                        />
+                       />
 
                         <g v-if="item.variant === 'heavy'">
                             <path
@@ -131,13 +131,13 @@ const { t } = useI18n({ useScope: 'local' });
                                 stroke="currentColor"
                                 stroke-width="7"
                                 stroke-linecap="round"
-                            />
+                           />
                             <path
                                 d="M56,178 H164"
                                 stroke="currentColor"
                                 stroke-width="2"
                                 stroke-dasharray="3 3"
-                            />
+                           />
                         </g>
 
                         <path
@@ -147,7 +147,7 @@ const { t } = useI18n({ useScope: 'local' });
                             stroke-width="1.6"
                             stroke-dasharray="5 4"
                             class="text-stone-400"
-                        />
+                       />
                     </svg>
 
                     <h3 class="text-lg font-semibold leading-tight text-primary">

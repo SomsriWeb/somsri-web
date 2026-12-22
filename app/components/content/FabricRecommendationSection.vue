@@ -135,12 +135,11 @@ function handleButtonClick(e: MouseEvent) {
                     <div class="grid grid-cols-2 gap-6 lg:gap-8">
                         <!-- Card 1: Cotton 100% -->
                         <div class="group relative aspect-[570/383] w-full rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition duration-300">
-                            <NuxtImg
+                            <AppImg
                                 :src="items[0]?.imageDesktop"
                                 :alt="items[0]?.title || 'Cotton 100%'"
                                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                                loading="lazy"
-                            />
+                           />
                             <!-- Scrim Overlay for high text contrast -->
                             <div class="absolute inset-0 bg-black/40 group-hover:bg-black/35 transition duration-300" />
                             
@@ -157,12 +156,11 @@ function handleButtonClick(e: MouseEvent) {
 
                         <!-- Card 2: Faded Color -->
                         <div class="group relative aspect-[570/383] w-full rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition duration-300">
-                            <NuxtImg
+                            <AppImg
                                 :src="items[1]?.imageDesktop"
                                 :alt="items[1]?.title || 'Faded Color'"
                                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                                loading="lazy"
-                            />
+                           />
                             <!-- Scrim Overlay for high text contrast -->
                             <div class="absolute inset-0 bg-black/40 group-hover:bg-black/35 transition duration-300" />
 
@@ -180,12 +178,11 @@ function handleButtonClick(e: MouseEvent) {
 
                     <!-- Bottom Row: 1 Full-width Wide Card (Tie dye) -->
                     <div class="group relative aspect-[1024/314] min-h-[220px] lg:min-h-[280px] w-full rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition duration-300">
-                        <NuxtImg
+                        <AppImg
                             :src="items[2]?.imageDesktop"
                             :alt="items[2]?.title || 'Tie dye'"
                             class="absolute inset-0 w-full h-full object-cover object-left group-hover:scale-[1.02] transition duration-500"
-                            loading="lazy"
-                        />
+                       />
                         <!-- Subtle dark gradient on the right to make text stand out while model on left is clear -->
                         <div class="absolute inset-0 bg-gradient-to-r from-transparent via-black/30 to-black/60" />
 
@@ -236,12 +233,11 @@ function handleButtonClick(e: MouseEvent) {
                         :key="idx"
                         class="relative aspect-[337/135] w-full rounded-2xl overflow-hidden shadow-sm"
                     >
-                        <NuxtImg
+                        <AppImg
                             :src="item.imageMobile || item.imageDesktop"
                             :alt="item.title"
                             class="absolute inset-0 w-full h-full object-cover"
-                            loading="lazy"
-                        />
+                       />
                         <!-- Scrim Overlay for crisp white text -->
                         <div class="absolute inset-0 bg-black/45" />
 

@@ -98,6 +98,16 @@ const displayedScreens = computed(() => {
     return firstScreens.sort((a, b) => (a.order || 0) - (b.order || 0));
 });
 
+const carouselItems = computed(() =>
+    displayedScreens.value.map((screen, index) => ({
+        index,
+        name: getScreenName(screen),
+        url: getScreenUrl(screen),
+        image: getScreenImage(screen),
+        alt: getScreenAlt(screen),
+    })),
+);
+
 // Get images for selected category
 const galleryImages = computed(() => {
     if (!selectedCategory.value || !screensByCategory.value) return [];
@@ -194,53 +204,12 @@ useScrollRevealUp(carouselRef, {
         </div>
 
         <div v-if="displayedScreens.length" ref="carouselRef" class="w-full">
-            <UCarousel
-                v-slot="{ item }"
-                :items="displayedScreens"
-                loop
-                :start-index="2"
-                align="center"
-                :contain-scroll="false"
-                arrows
-                prev-icon="i-heroicons-chevron-left"
-                next-icon="i-heroicons-chevron-right"
-                class="w-full"
-                :ui="{
-                    root: 'relative w-full min-w-0 overflow-hidden',
-                    viewport: 'min-w-0 px-10 sm:px-12',
-                    container: 'flex gap-5',
-                    item: 'min-w-0 shrink-0 grow-0 basis-full sm:basis-1/2 md:basis-1/3 xl:basis-1/5',
-                    controls: 'absolute inset-0 z-10 pointer-events-none',
-                    arrows: 'absolute inset-0 flex items-center justify-between px-2 sm:px-3',
-                    prev: '!static !relative !inset-auto !translate-none sm:!start-auto sm:!end-auto pointer-events-auto z-20 rounded-full bg-primary text-white shadow-md',
-                    next: '!static !relative !inset-auto !translate-none sm:!start-auto sm:!end-auto pointer-events-auto z-20 rounded-full bg-primary text-white shadow-md',
-                }"
-                :prev="{
-                    color: 'neutral',
-                    variant: 'solid',
-                    disabled: false,
-                    class: 'min-w-fit! p-2! sm:p-2.5! rounded-full',
-                }"
-                :next="{
-                    color: 'neutral',
-                    variant: 'solid',
-                    disabled: false,
-                    class: 'min-w-fit! p-2! sm:p-2.5! rounded-full',
-                }"
-                :aria-label="$t('a11y.portfolio')"
-            >
-                <div
-                    class="relative min-w-0 w-full cursor-pointer group"
-                    @click="openModalFromItem(item)"
-                >
-                    <HomePortfolioCard
-                        :name="getScreenName(item)"
-                        :url="getScreenUrl(item)"
-                        :image="getScreenImage(item)"
-                        :alt="getScreenAlt(item)"
-                    />
-                </div>
-            </UCarousel>
+            <LazyHomePortfolioCarousel
+                :hydrate-on-visible="{ rootMargin: '300px' }"
+                :items="carouselItems"
+                :label="$t('a11y.portfolio')"
+                @select="(index) => openModalFromItem(displayedScreens[index]!)"
+            />
         </div>
 
         <!-- Modal Component -->
@@ -250,6 +219,6 @@ useScrollRevealUp(carouselRef, {
             :images="galleryImages"
             :lang="lang"
             :initial-index="initialImageIndex"
-        />
+       />
     </div>
 </template>

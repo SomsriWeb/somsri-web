@@ -23,7 +23,7 @@ const groups = headbandSizes.map((size) => ({
             `Production takes ${headbandProductionDays} days.`,
         ]"
         :right-notes="['Prices include full-surface printing.', 'Prices exclude 7% VAT and shipping.']"
-    />
+   />
 </template>
 
 <style scoped>

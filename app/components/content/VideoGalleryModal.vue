@@ -167,7 +167,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
                     size="sm"
                     :aria-label="$t('a11y.previousVideo')"
                     @click="prevVideo"
-                />
+               />
 
                 <div
                     ref="videoContainer"
@@ -194,7 +194,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
                         allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                         allowFullScreen="true"
                         loading="lazy"
-                    />
+                   />
                 </div>
 
                 <UButton
@@ -206,7 +206,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
                     size="sm"
                     :aria-label="$t('a11y.nextVideo')"
                     @click="nextVideo"
-                />
+               />
             </div>
         </template>
     </UModal>

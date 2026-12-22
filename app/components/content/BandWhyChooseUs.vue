@@ -82,19 +82,17 @@ const buttonText = computed(() => props.buttonText ?? t('buttonText'));
                 <!-- Left: Product Image -->
                 <div class="relative w-full aspect-square sm:aspect-[4/3] md:aspect-auto md:h-[380px] lg:h-[420px] bg-stone-900 overflow-hidden rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none">
                     <!-- Desktop Image -->
-                    <NuxtImg
+                    <AppImg
                         :src="desktopImage"
                         :alt="t('imageAlt')"
                         class="hidden md:block w-full h-full object-cover object-center rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none"
-                        loading="lazy"
-                    />
+                   />
                     <!-- Mobile Image -->
-                    <NuxtImg
+                    <AppImg
                         :src="mobileImage"
                         :alt="t('imageAlt')"
                         class="block md:hidden w-full h-full object-cover object-center rounded-t-3xl"
-                        loading="lazy"
-                    />
+                   />
                 </div>
 
                 <!-- Right: Red Content Box -->

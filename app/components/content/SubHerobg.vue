@@ -22,12 +22,12 @@ defineSlots<Slots>();
     <section class="relative left-1/2 w-screen -translate-x-1/2 bg-white">
         <!-- ===== Desktop: รูปเป็น bg เต็มความกว้าง/สูงของ section ข้อความลอยทับบนพื้นที่ว่างของรูป ===== -->
         <div class="relative hidden h-[20rem] w-full overflow-hidden md:block">
-            <NuxtImg
+            <AppImg
                 :src="image"
                 :alt="alt"
                 class="absolute inset-0 h-full w-full object-cover"
                 :class="imagePosition === 'left' ? 'object-left' : 'object-right'"
-            />
+           />
 
             <div
                 class="absolute inset-y-0 flex w-[45%] items-center"
@@ -50,7 +50,7 @@ defineSlots<Slots>();
         <!-- ===== Mobile: รูปเป็น bg เต็ม section ข้อความลอยทับด้านบน ไล่เฉดขาวจากด้านบนกลืนลงไปหารูป ===== -->
         <div class="relative h-[34rem] w-full overflow-hidden md:hidden">
             <div class="absolute inset-0">
-                <NuxtImg :src="imageMobile || image" :alt="alt" class="h-full w-full object-cover object-bottom" />
+                <AppImg :src="imageMobile || image" :alt="alt" class="h-full w-full object-cover object-bottom" />
             </div>
 
             <!-- ขาวจางๆ ให้เห็นรูปโปร่งแสงลอดออกมาโซนข้อความ แล้วค่อยไล่เต็มรูปด้านล่าง -->

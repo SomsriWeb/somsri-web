@@ -34,7 +34,7 @@ const { t } = useI18n({ useScope: 'local' });
         </div>
 
         <div>
-            <NuxtImg src="/tshirt-factory/introduce-factory.png" :alt="t('factoryAlt')" class="object-cover w-full h-full rounded-xl" format="webp" loading="lazy" placeholder />
+            <AppImg src="/tshirt-factory/introduce-factory.png" :alt="t('factoryAlt')" class="object-cover w-full h-full rounded-xl" />
         </div>
     </div>
 </template>

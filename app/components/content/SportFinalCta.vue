@@ -35,7 +35,7 @@ const { t } = useI18n({ useScope: 'local' });
     <section class="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden py-10 md:py-14">
         <!-- รูปเดียวเป็น bg เต็ม section -->
         <div class="absolute inset-0">
-            <NuxtImg :src="image" :alt="alt" class="h-full w-full object-cover" />
+            <AppImg :src="image" :alt="alt" class="h-full w-full object-cover" />
         </div>
 
         <!-- แผ่นขาวโปร่งคลุมเบาๆ เพื่อให้ข้อความกลางจออ่านง่าย แต่ยังเห็นรูปชัด -->

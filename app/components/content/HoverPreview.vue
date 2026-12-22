@@ -138,14 +138,14 @@ const showMobileSwapButton = computed(
                 :aria-pressed="showAltOnMobile"
                 aria-label="สลับดูภาพอีกแบบ"
                 @click="toggleMobileAlt"
-            />
+           />
         </div>
 
         <div
             v-if="showCaptionPush"
             class="hp-caption-push shrink-0"
             aria-hidden="true"
-        />
+       />
 
         <div
             v-if="$slots.caption"

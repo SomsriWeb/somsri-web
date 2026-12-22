@@ -38,14 +38,14 @@ defineSlots<Slots>();
             </div>
 
             <div class="flex w-full" :class="imagePosition === 'left' ? 'order-1 justify-start' : 'order-2 justify-end'">
-                <NuxtImg :src="image" :alt="alt" class="w-full max-w-[36rem]" />
+                <AppImg :src="image" :alt="alt" class="w-full max-w-[36rem]" />
             </div>
         </div>
 
         <!-- ===== Mobile: รูปเป็น bg เต็ม section ข้อความลอยทับด้านบน ไล่เฉดขาวจากด้านบนกลืนลงไปหารูป ===== -->
         <div class="relative min-h-[34rem] w-full md:hidden">
             <div class="absolute inset-0">
-                <NuxtImg :src="imageMobile || image" :alt="alt" class="h-full w-full object-cover object-bottom" />
+                <AppImg :src="imageMobile || image" :alt="alt" class="h-full w-full object-cover object-bottom" />
             </div>
 
             <!-- ขาวจางๆ ให้เห็นรูปโปร่งแสงลอดออกมาโซนข้อความ แล้วค่อยไล่เต็มรูปด้านล่าง -->

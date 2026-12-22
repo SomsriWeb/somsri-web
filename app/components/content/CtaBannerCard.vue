@@ -17,13 +17,10 @@ const {
         <div
             class="relative w-full flex items-center justify-center text-center px-3 sm:px-6 md:px-12 py-4 sm:py-6 md:py-10 overflow-hidden rounded-xl aspect-[12/5] md:aspect-auto md:min-h-[16.25rem]"
         >
-            <NuxtPicture
+            <AppImg
                 :src="image"
                 :alt="alt"
-                class="absolute inset-0 w-full h-full pointer-events-none"
-                :img-attrs="{
-                    class: 'w-full h-full object-cover object-center'
-                }"
+                class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
             />
 
             <div class="relative z-10 flex flex-col items-center gap-1 sm:gap-2 md:gap-3 max-w-md">

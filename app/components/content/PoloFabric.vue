@@ -34,6 +34,6 @@ const fabrics = computed(() => {
             :image-url="fabric.imageUrl"
             :popup-image-url="fabric.popupImageUrl"
             class="w-full max-w-[250px] h-auto object-contain mx-auto"
-        />
+       />
     </div>
 </template>

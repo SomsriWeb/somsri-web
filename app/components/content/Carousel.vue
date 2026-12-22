@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { Swiper } from 'swiper/types';
-import { Autoplay } from 'swiper/modules';
 import { useDebounceFn, useResizeObserver, useWindowSize } from '@vueuse/core';
 import { useScrollTriggerRef } from '~/composables/useScrollTriggerRef';
+import { loadSwiper } from '~/lib/loadSwiper';
 
 // PROPS
 interface Props {
@@ -172,9 +172,6 @@ const swiperOptions = computed(() => {
             };
 
     return {
-        // Explicitly include modules used by options (autoplay).
-        // When this component initializes Swiper manually, we must provide modules ourselves.
-        modules: [Autoplay],
         breakpointsBase: props.breakpointsBase,
         slidesPerView: isPortfolioGrid ? 1 : props.slidesPerView,
         spaceBetween,
@@ -203,9 +200,21 @@ function getContainer(): SwiperContainerEl | null {
     return containerRef.value;
 }
 
+let stopWaiting: (() => void) | undefined;
+
+/** โหลด Swiper เมื่อแคโรเซลใกล้เข้าจอ แล้วค่อย init */
+function mountSwiperWhenNear(el: SwiperContainerEl) {
+    stopWaiting?.();
+    stopWaiting = whenNearViewport(el, async () => {
+        await loadSwiper();
+        if (getContainer() === el) mountSwiperElement();
+    });
+}
+
 function mountSwiperElement() {
     const el = getContainer();
-    if (!el || el.nodeName !== 'SWIPER-CONTAINER') return;
+    // ยังไม่ได้โหลด Swiper — mountSwiperWhenNear จะเรียกซ้ำเอง
+    if (!el || el.nodeName !== 'SWIPER-CONTAINER' || !el.initialize) return;
 
     const opts = swiperOptions.value as Record<string, unknown>;
     Object.assign(el, opts);
@@ -275,13 +284,14 @@ useResizeObserver(containerRef, (entries) => {
 watch(
     containerRef,
     (el) => {
-        if (el) nextTick(mountSwiperElement);
+        if (el) nextTick(() => mountSwiperWhenNear(el));
         else swiperInstance.value = null;
     },
     { flush: 'post' },
 );
 
 onBeforeUnmount(() => {
+    stopWaiting?.();
     const inst = swiperInstance.value;
     if (inst && !inst.destroyed) {
         inst.destroy(true, true);
@@ -291,7 +301,7 @@ onBeforeUnmount(() => {
 
 watch(swiperOptions, () => {
     const el = getContainer();
-    if (!el) return;
+    if (!el?.initialize) return;
     Object.assign(el, swiperOptions.value as Record<string, unknown>);
     if (el.swiper) {
         swiperInstance.value = el.swiper;
@@ -395,7 +405,7 @@ useScrollTriggerRef(revealRootRef, ({ gsap, el }) => {
                             class="pointer-events-auto min-w-fit! p-1.5! sm:p-2.5! rounded-full bg-primary/75 text-white shadow-md backdrop-blur-sm hover:bg-primary/90"
                             :aria-label="$t('a11y.previousSlide')"
                             @click="handlePrev"
-                        />
+                       />
                         <UButton
                             icon="i-heroicons-chevron-right"
                             color="neutral"
@@ -403,7 +413,7 @@ useScrollTriggerRef(revealRootRef, ({ gsap, el }) => {
                             class="pointer-events-auto min-w-fit! p-1.5! sm:p-2.5! rounded-full bg-primary/75 text-white shadow-md backdrop-blur-sm hover:bg-primary/90"
                             :aria-label="$t('a11y.nextSlide')"
                             @click="handleNext"
-                        />
+                       />
                     </div>
                 </div>
 
@@ -418,7 +428,7 @@ useScrollTriggerRef(revealRootRef, ({ gsap, el }) => {
                         class="carousel-dot"
                         :class="idx === activeRealIndex ? 'carousel-dot--active' : ''"
                         @click="goToSlide(idx)"
-                    />
+                   />
                 </div>
             </div>
         </ClientOnly>

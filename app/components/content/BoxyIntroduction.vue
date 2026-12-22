@@ -33,7 +33,7 @@ const lineLink = inject<string>(LINE_LINK);
                     format="webp"
                     loading="lazy"
                     class="h-auto w-full rounded-xl"
-                />
+               />
 
                 <p class="mt-4 rounded-xl bg-primary px-4 py-3 text-base text-white">
                     {{ badge }}

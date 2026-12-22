@@ -137,7 +137,7 @@ useHead(() => ({
                     sizes="sm:400px md:500px lg:600px"
                     loading="lazy"
                     decoding="async"
-                />
+               />
             </article>
         </UCarousel>
     </section>

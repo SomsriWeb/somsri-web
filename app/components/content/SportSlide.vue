@@ -9,6 +9,7 @@ const swiperOptions = computed(() => ({
     slidesPerView: 1,
     loop: true,
     effect: 'creative',
+    autoplay: { delay: 3000, disableOnInteraction: false },
 }));
 const swiper = useSwiper(containerRef, swiperOptions.value);
 </script>
@@ -17,7 +18,7 @@ const swiper = useSwiper(containerRef, swiperOptions.value);
     <div class="flex flex-col items-center justify-center px-4 p-5">
         <ClientOnly>
             <div class="flex justify-center items-center w-full">
-                <swiper-container ref="containerRef" :autoplay="{ delay: 3000, disableOnInteraction: false }" class="w-full max-w-full rounded-xl overflow-hidden">
+                <swiper-container ref="containerRef" class="w-full max-w-full rounded-xl overflow-hidden">
                     <Swiper-Slide v-for="(item, index) in sportData" :key="index">
                         <ProseImg :src="item.image" :alt="`sport-image-${index}`" class="object-fill" />
                     </Swiper-Slide>

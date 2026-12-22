@@ -30,12 +30,12 @@ const { t } = useI18n({ useScope: 'local' });
         :class="screenHeight ? 'h-dvh' : 'py-20 min-h-[30rem]'"
     >
         <!-- BG image เต็มจอพอดี เหมือน video ในไฟล์ index -->
-        <img
+        <AppImg
             :src="image"
             :alt="alt"
             class="absolute inset-0 h-full w-full object-cover"
             :style="{ objectPosition: imageAnchor }"
-        />
+       />
 
         <div class="absolute inset-0 bg-[#D6D6D6]/70 z-0" />
 

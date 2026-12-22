@@ -127,17 +127,16 @@ const localizePath = await useLocalizedPath();
                 </div>
 
                 <div class="relative grid grid-cols-2 gap-3">
-                    <NuxtImg
+                    <AppImg
                         v-for="(img, i) in images"
                         :key="img.src"
                         :src="img.src"
                         :alt="img.alt"
                         :loading="i === 0 ? 'eager' : 'lazy'"
                         :fetchpriority="i === 0 ? 'high' : undefined"
-                        format="webp"
                         class="w-full rounded-xl bg-primary/12 object-cover"
                         :class="i === 0 ? 'col-span-2 aspect-video' : 'aspect-square'"
-                    />
+                   />
                     <div
                         v-if="badgeValue"
                         class="absolute bottom-6 left-2.5 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-xs shadow-xl lg:-left-5"

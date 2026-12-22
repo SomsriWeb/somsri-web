@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { withTrailingSlash, withLeadingSlash, joinURL } from 'ufo';
 import { useRuntimeConfig, computed } from '#imports';
-import { isCampaignPath } from '~/lib/campaignPath';
-import { BLOG_VIEW } from '~/lib/blogView';
 import { NuxtImg } from '#components';
 
 // PROPS
@@ -12,7 +10,6 @@ interface Props {
     width?: string | number;
     height?: string | number;
     lazy?: boolean;
-    placeholder?: boolean;
     sizes?: string;
     class?: string;
 }
@@ -22,20 +19,10 @@ const props = withDefaults(defineProps<Props>(), {
     width: undefined,
     height: undefined,
     lazy: true,
-    placeholder: true,
     sizes: undefined,
     class: '',
 });
 
-// IPX does not support the blur modifier. Keep the original image on these routes.
-const route = useRoute();
-const blogView = inject(BLOG_VIEW, false);
-const usePlaceholder = computed(() => {
-    if (blogView) return false;
-    const path = route.path.replace(/\/$/, '');
-    if (['/headband', '/en/headband', '/en/boxy-tshirt', '/en/shop'].includes(path)) return false;
-    return props.placeholder && !(path.startsWith('/en/') && isCampaignPath(path));
-});
 const refinedSrc = computed(() => {
     if (props.src?.startsWith('/') && !props.src.startsWith('//')) {
         const _base = withLeadingSlash(withTrailingSlash(useRuntimeConfig().app.baseURL));
@@ -45,20 +32,24 @@ const refinedSrc = computed(() => {
     }
     return props.src;
 });
+
+// ระบุขนาดมาเอง → ใช้ NuxtImg, ไม่ระบุ → AppImg เลือกขนาดให้
+const hasExplicitSize = computed(() => !!(props.sizes || props.width || props.height));
 </script>
 
 <template>
     <component
         :is="NuxtImg"
+        v-if="hasExplicitSize"
         class="w-full"
         :class="props.class"
+        :loading="props.lazy ? 'lazy' : 'eager'"
         :src="refinedSrc"
         :alt="props.alt"
         :width="props.width"
         :height="props.height"
         format="webp"
         :sizes="props.sizes"
-        :placeholder="usePlaceholder"
-        :loading="props.lazy ? 'lazy' : 'eager'"
     />
+    <AppImg v-else class="w-full" :class="props.class" :loading="props.lazy ? 'lazy' : 'eager'" :src="refinedSrc" :alt="props.alt" />
 </template>

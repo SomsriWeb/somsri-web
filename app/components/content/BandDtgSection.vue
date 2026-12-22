@@ -84,34 +84,31 @@ const screenLink = computed(() => localizePath(locale.value === 'en' ? '/screen-
 
                 <!-- Big Shirt Mockup -->
                 <div class="w-full flex justify-center my-6 lg:my-8">
-                    <NuxtImg
+                    <AppImg
                         :src="mainShirtImage"
                         :alt="t('mainAlt')"
                         class="w-full max-w-2xl lg:max-w-3xl object-contain drop-shadow-sm hover:scale-[1.01] transition duration-300"
-                        loading="lazy"
-                    />
+                   />
                 </div>
 
                 <!-- Bottom Showcase Grid: Left Cheunjai / Right Maleehuana + Centered Text -->
                 <div class="grid grid-cols-2 gap-6 lg:gap-8 items-stretch mt-6">
                     <!-- Left: Cheunjai Vertical Image (height matches Right Column automatically) -->
                     <div class="relative w-full h-full min-h-0 rounded-2xl overflow-hidden shadow-sm">
-                        <NuxtImg
+                        <AppImg
                             :src="sampleImage1"
                             :alt="t('sample1Alt')"
                             class="absolute inset-0 w-full h-full object-cover"
-                            loading="lazy"
-                        />
+                       />
                     </div>
 
                     <!-- Right: Maleehuana (Top) + DTG Text (Bottom, Centered) -->
                     <div class="w-full flex flex-col items-center">
-                        <NuxtImg
+                        <AppImg
                             :src="sampleImage2"
                             :alt="t('sample2Alt')"
                             class="w-full aspect-[16/10] object-cover rounded-2xl shadow-sm"
-                            loading="lazy"
-                        />
+                       />
                         <div class="mt-5 lg:mt-6 text-center flex flex-col items-center px-2">
                             <h3 class="text-3xl lg:text-4xl font-bold text-primary mb-3">
                                 <slot name="sampleTitle">{{ t('sampleTitle') }}</slot>
@@ -145,22 +142,20 @@ const screenLink = computed(() => localizePath(locale.value === 'en' ? '/screen-
 
                 <!-- Big Shirt Mockup -->
                 <div class="w-full flex justify-center py-2">
-                    <NuxtImg
+                    <AppImg
                         :src="mainShirtImage"
                         :alt="t('mainAlt')"
                         class="w-full max-w-[300px] object-contain"
-                        loading="lazy"
-                    />
+                   />
                 </div>
 
                 <!-- Sample Image 2 (Maleehuana) -->
                 <div class="w-full">
-                    <NuxtImg
+                    <AppImg
                         :src="sampleImage2"
                         :alt="t('sample2Alt')"
                         class="w-full aspect-[16/10] object-cover rounded-xl shadow-sm"
-                        loading="lazy"
-                    />
+                   />
                 </div>
 
                 <!-- DTG Explanation (Mobile) -->
@@ -177,12 +172,11 @@ const screenLink = computed(() => localizePath(locale.value === 'en' ? '/screen-
 
                 <!-- Sample Image 1 (Cheunjai) -->
                 <div class="w-full pt-2 flex justify-center">
-                    <NuxtImg
+                    <AppImg
                         :src="sampleImage1"
                         :alt="t('sample1Alt')"
                         class="w-full max-w-[340px] aspect-[3/4] object-cover rounded-xl shadow-sm"
-                        loading="lazy"
-                    />
+                   />
                 </div>
             </div>
         </div>

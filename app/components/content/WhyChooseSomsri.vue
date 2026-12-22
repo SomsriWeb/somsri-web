@@ -64,7 +64,7 @@ useScrollRevealUp(sectionRef, {
                         :src="item.image"
                         :alt="itemLabel(item)"
                         class="max-w-8 sm:max-w-12 lg:max-w-16"
-                    />
+                   />
                     <p class="font-bold font-stretch-condensed text-xs sm:text-base md:text-lg lg:text-xl text-white leading-tight text-center mt-1.5 sm:mt-3">
                         {{ itemLabel(item) }}
                     </p>

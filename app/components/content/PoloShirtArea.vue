@@ -65,7 +65,7 @@ defineSlots<Slots>();
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
                 class="aspect-[4/3] w-full rounded-xl border-0 bg-stone-100"
-            />
+           />
         </div>
     </section>
 </template>

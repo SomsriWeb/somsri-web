@@ -29,7 +29,7 @@ const { t } = useI18n({ useScope: 'local' });
 <template>
     <div>
         <header>
-            <NuxtImg src="/tshirt-factory/bg.png" class="w-screen h-screen object-cover" />
+            <AppImg src="/tshirt-factory/bg.png" class="w-screen h-screen object-cover" />
             <div class="absolute inset-0 bg-black/30" />
             <div class="absolute bottom-[5rem] left-[5rem] text-white max-w-[35rem]">
                 <p class="text-xl text-white">{{ $t('brand') }}</p>

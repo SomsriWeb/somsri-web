@@ -73,13 +73,11 @@ const isVisible = (item: Work) => activeFilter.value === 'all' || item.category 
                     :key="item.image"
                     class="m-0 overflow-hidden rounded-xl border border-stone-200 bg-white"
                 >
-                    <NuxtImg
+                    <AppImg
                         :src="item.image"
                         :alt="item.alt || item.name"
-                        loading="lazy"
-                        format="webp"
                         class="aspect-square w-full bg-primary/12 object-cover"
-                    />
+                   />
                     <figcaption class="grid gap-2 px-3.5 pt-3 pb-4 text-sm">
                         <b class="text-base text-stone-900">{{ item.name }}</b>
                         <span v-if="item.tags?.length" class="flex flex-wrap gap-1.5 text-xs">

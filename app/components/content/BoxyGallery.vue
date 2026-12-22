@@ -124,7 +124,7 @@ const filteredItems = computed(() => {
                         format="webp"
                         loading="lazy"
                         class="aspect-square h-auto w-full rounded-xl object-cover"
-                    />
+                   />
 
                     <figcaption class="mt-2 text-sm text-stone-700">
                         {{ item.caption }}

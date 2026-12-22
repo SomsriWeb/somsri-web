@@ -73,13 +73,12 @@ defineSlots<Slots>();
         </div>
 
         <!-- ===== รูปภาพเต็มความกว้าง ===== -->
-        <img
+        <AppImg
             :src="image"
             :alt="alt"
-            loading="lazy"
             class="block h-[42vw] max-h-[420px] min-h-[180px] w-full object-cover"
             :style="{ objectPosition: imagePosition }"
-        />
+       />
     </section>
 </template>
 

@@ -10,7 +10,7 @@ navbar: true
 เพิ่ม script ใน head: []
 ---
 
-:design
+:design-editor
 
 ::container
   :::title-with-description

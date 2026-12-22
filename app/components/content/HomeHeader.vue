@@ -16,13 +16,32 @@ interface Slots {
     button(): unknown;
 }
 defineSlots<Slots>();
+
+// ภาพนิ่งแสดงก่อน แล้วโหลดวิดีโอเมื่อผู้ใช้เริ่มเลื่อนหรือแตะจอ
+const playVideo = ref(false);
+const videoReady = ref(false);
+
+onMounted(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    window.__onFirstInteraction?.(() => (playVideo.value = true));
+});
 </script>
 
 <template>
     <header>
         <div class="relative overflow-hidden h-screen">
-            <video class="absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata">
-                <source src="https://storage.googleapis.com/somsri-web/SomsriGarment.mp4" type="video/mp4" />
+            <ProseImg src="/home/hero/poster.jpg" :lazy="false" class="absolute inset-0 h-full object-cover" />
+            <video
+                v-if="playVideo"
+                class="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+                :class="videoReady ? 'opacity-100' : 'opacity-0'"
+                autoplay
+                muted
+                loop
+                playsinline
+                @playing="videoReady = true"
+            >
+                <source src="/home/hero/hero.mp4" type="video/mp4" />
             </video>
             <div class="absolute inset-0 bg-black/30" />
         </div>
