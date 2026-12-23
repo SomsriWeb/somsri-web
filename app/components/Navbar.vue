@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ALTERNATE_PATH } from '~/lib/alternatePath';
+import { LazyHydratedNavbarDesktop } from '~/lib/lazyLayoutComponents';
 import type { NavigationMenuItem } from '@nuxt/ui';
 import type { NavbarCollectionItem } from '@nuxt/content';
 
@@ -108,7 +109,7 @@ onUnmounted(() => {
 
 <template>
     <nav :class="navbarClass" class="text-white flex justify-between px-6 py-2 md:py-5 lg:px-18 lg:py-0 lg:max-h-[72px]">
-        <NavbarDesktop :show-menu="showMenu" :items="items" :product-items="productItems" :lang="lang" :home-path="localizePath('/')" :alternate-path="alternatePath" :localize-path="localizePath" />
+        <LazyHydratedNavbarDesktop :show-menu="showMenu" :items="items" :product-items="productItems" :lang="lang" :home-path="localizePath('/')" :alternate-path="alternatePath" :localize-path="localizePath" />
 
         <NavbarMobile v-model:open="isSlideOverOpen" :items="items" :home-path="localizePath('/')" :alternate-path="alternatePath" />
     </nav>

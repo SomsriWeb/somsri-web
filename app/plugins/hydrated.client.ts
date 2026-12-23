@@ -1,3 +1,5 @@
+import { hydrateContaining, isAwaitingHydration } from '~/lib/lazyHydrate';
+
 declare global {
     interface Window {
         __hydrated?: boolean;
@@ -12,6 +14,8 @@ export default defineNuxtPlugin((nuxtApp) => {
         if (window.__hydrated) return;
         window.__hydrated = true;
         const target = window.__pendingClick;
+        // ปุ่มอยู่ในส่วนที่ hydrate ทีหลัง: app/lib/lazyHydrate.ts กดให้เองตอนส่วนนั้น hydrate เสร็จ
+        if (target && isAwaitingHydration(target)) return hydrateContaining(target);
         window.__pendingClick = undefined;
         if (target?.isConnected) nextTick(() => target.click());
     });
