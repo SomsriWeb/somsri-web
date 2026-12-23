@@ -1,6 +1,67 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
+/*
+ * ฟอนต์ของเครื่องที่แสดงระหว่างรอ DB Helvethaica X (เน็ตช้า) ย่อให้กว้างเท่ากัน (size-adjust)
+ * ไม่งั้นข้อความจะตัดบรรทัดใหม่และหน้าขยับตอนฟอนต์จริงโหลดเสร็จ
+ * Thonburi = iOS/macOS, Noto = Android, Tahoma = Windows, Latin = ตัวอังกฤษของ Android
+ */
+@font-face {
+    font-family: 'Helvethaica Fallback Thonburi';
+    font-weight: 400;
+    src: local('Thonburi');
+    size-adjust: 65%;
+}
+
+@font-face {
+    font-family: 'Helvethaica Fallback Thonburi';
+    font-weight: 700;
+    src: local('Thonburi-Bold'), local('Thonburi Bold');
+    size-adjust: 60%;
+}
+
+@font-face {
+    font-family: 'Helvethaica Fallback Noto';
+    font-weight: 400;
+    src: local('Noto Sans Thai'), local('NotoSansThai-Regular'), local('Noto Sans Thai Regular');
+    size-adjust: 69%;
+}
+
+@font-face {
+    font-family: 'Helvethaica Fallback Noto';
+    font-weight: 700;
+    src: local('Noto Sans Thai Bold'), local('NotoSansThai-Bold');
+    size-adjust: 60%;
+}
+
+@font-face {
+    font-family: 'Helvethaica Fallback Tahoma';
+    font-weight: 400;
+    src: local('Tahoma');
+    size-adjust: 66%;
+}
+
+@font-face {
+    font-family: 'Helvethaica Fallback Tahoma';
+    font-weight: 700;
+    src: local('Tahoma Bold'), local('Tahoma-Bold');
+    size-adjust: 56%;
+}
+
+@font-face {
+    font-family: 'Helvethaica Fallback Latin';
+    font-weight: 400;
+    src: local('Roboto'), local('Roboto Regular'), local('Arial');
+    size-adjust: 68%;
+}
+
+@font-face {
+    font-family: 'Helvethaica Fallback Latin';
+    font-weight: 700;
+    src: local('Roboto Bold'), local('Roboto-Bold'), local('Arial Bold'), local('Arial-BoldMT');
+    size-adjust: 60%;
+}
+
 html {
     font-size: 28px !important;
     font-weight: 300;
@@ -39,8 +100,8 @@ strong {
 }
 
 @theme {
-    --font-sans: 'DB Helvethaica X', 'sans-serif';
-    --default-font-family: 'DB Helvethaica X', 'sans-serif';
+    --font-sans: 'DB Helvethaica X', 'Helvethaica Fallback Thonburi', 'Helvethaica Fallback Noto', 'Helvethaica Fallback Tahoma', 'Helvethaica Fallback Latin', sans-serif;
+    --default-font-family: 'DB Helvethaica X', 'Helvethaica Fallback Thonburi', 'Helvethaica Fallback Noto', 'Helvethaica Fallback Tahoma', 'Helvethaica Fallback Latin', sans-serif;
 
     --color-primary: oklch(47.783% 0.16585 13.291);
     --color-primary-50: oklch(76.021% 0.10361 4.3494);

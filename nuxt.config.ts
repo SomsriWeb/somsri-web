@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { beasties } from 'vite-plugin-beasties';
 import { defineNuxtConfig } from 'nuxt/config';
 
 const GTAG_ID = 'GTM-5HWK828';
@@ -171,6 +171,11 @@ export default defineNuxtConfig({
         storageKey: 'somsri-web-color-mode',
     },
     hooks: {
+        // ไฟล์ CSS จาก build สำหรับหา critical CSS ของแต่ละหน้า (server/plugins/critical-css.ts)
+        'nitro:config': (config) => {
+            config.serverAssets ??= [];
+            config.serverAssets.push({ baseName: 'client-css', dir: join(config.buildDir!, 'dist/client/_nuxt'), pattern: '**/*.css' });
+        },
         'components:extend': (components) => {
             const globals = components.filter((c) => ['UButton', 'UIcon'].includes(c.pascalName));
 
@@ -231,7 +236,9 @@ export default defineNuxtConfig({
     nitro: {
         prerender: {
             routes: ['/'],
-            crawlLinks: true,
+            // ทุกหน้าถูกระบุไว้แล้วใน app/plugins/prerender-all.server.ts ไม่ต้องไล่ตามลิงก์
+            // (ถ้าไล่ตาม ลิงก์เสียในบทความเดียวจะทำให้ deploy ไม่ผ่าน)
+            crawlLinks: false,
             concurrency: 1,
         },
         preset: 'bun',
@@ -244,17 +251,6 @@ export default defineNuxtConfig({
             traceInclude: [fileURLToPath(new URL('./node_modules/srvx/dist/adapters/node.mjs', import.meta.url))],
         },
     },
-    vite: {
-        plugins: [
-            beasties({
-                // optional beasties configuration
-                options: {
-                    preload: 'swap',
-                },
-            }),
-        ],
-    },
-
     compatibilityDate: '2025-07-19',
     $production: {
         scripts: {

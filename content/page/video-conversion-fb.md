@@ -6,7 +6,7 @@ lineFloatingButton: false
 lineLink: https://contact.somsritshirt.com/d38fd
 ---
 
-::landing-page-header-style-two{image="/produce-tshirt/banner.png"}
+::landing-page-header-style-two{image="/produce-tshirt/Banner.png"}
 #title
 รับผลิตเสื้อ
 
