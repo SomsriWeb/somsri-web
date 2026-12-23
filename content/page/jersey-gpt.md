@@ -280,7 +280,6 @@ imagePosition: object-[20%_center]
   :::sub-hero
   ---
   image: /jersey/why-jersey.png
-  imageMobile: /jersey/why-jersey-mobile.png
   alt: เสื้อ Jersey ลายพิมพ์ Sublimation ตัวอย่างงานจริง
   imagePosition: left
   ---

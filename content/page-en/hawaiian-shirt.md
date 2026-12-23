@@ -90,11 +90,11 @@ screen-height: false
 image: /hawaiian-shirt/ad-banner.png
 alt: Examples of patterned Hawaiian shirts
 image-anchor: "[25%_50%]"
+title-as-tag: h2
+title-class: "text-xl md:text-3xl"
 ---
 #title
-  :::prose-h2{.text-white}
-  Made by Somsri: Comfortable and Up to Standard, Every Piece
-  :::
+Made by Somsri: Comfortable and Up to Standard, Every Piece
 
 #description
 As a direct garment manufacturer, we care about every step from fabric selection and design to the actual cutting and sewing. Every piece passes QC so you get shirts that look great, are neatly finished and comfortable to wear.

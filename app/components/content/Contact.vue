@@ -15,10 +15,9 @@ defineSlots<Slots>();
 		<!-- Left: Contact Info -->
 		<div class="w-full lg:w-1/2">
 			<ProseH1> Address </ProseH1>
-			<ProseP>
-				<div class="text-center sm:text-left">
-					<slot mdc-unwrap="p" name="Address" />
-				</div>
+			<!-- ห้ามมี <div> ใน <p>: browser ปิด <p> ให้เองแล้ว hydrate ไม่ตรงกับ server -->
+			<ProseP class="text-center sm:text-left">
+				<slot mdc-unwrap="p" name="Address" />
 			</ProseP>
 		</div>
 

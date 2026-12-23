@@ -10,8 +10,12 @@ interface Props {
     src?: string | null;
     alt?: string;
     loading?: 'lazy' | 'eager';
+    /** ขนาดที่ใช้แทน WIDTHS สำหรับรูปที่แสดงเล็ก (เช่น thumbnail ในกริด) ใช้คู่กับ sizes */
+    widths?: number[];
+    /** ความกว้างบนจอจริง (ค่าเดียวกับ attribute sizes) ไม่ระบุ = เต็มจอ */
+    sizes?: string;
 }
-const props = withDefaults(defineProps<Props>(), { src: '', alt: '', loading: 'lazy' });
+const props = withDefaults(defineProps<Props>(), { src: '', alt: '', loading: 'lazy', widths: undefined, sizes: '100vw' });
 
 // ไม่เพิ่มขนาดมากกว่านี้ เพราะแต่ละขนาดนับเป็นโควตา Cloudflare transformation ต่างหาก
 const WIDTHS = [828, 1280, 1920];
@@ -31,15 +35,16 @@ const sources = computed(() => {
     const path = props.src ?? ''; // บทความที่ไม่มีรูปส่ง null มา
     const src = /^(\/|[a-z][a-z\d+.-]*:|$)/i.test(path) ? path : `/${path}`;
     if (!src.startsWith('/') || src.startsWith('//') || /\.(svg|gif)$/i.test(src)) return { src: src || undefined };
-    if (isSmall(src)) {
+    if (!props.widths && isSmall(src)) {
         const url = img(src, { format: 'webp' });
         // 2x ทำให้จอ retina แสดงรูปเล็กครึ่งขนาดในกล่องที่กว้างตามรูป (พฤติกรรมเดียวกับ NuxtImg)
         return { srcset: `${url} 1x, ${url} 2x`, src: url };
     }
-    const urls = WIDTHS.map((width) => img(src, { format: 'webp', width }));
+    const widths = props.widths ?? WIDTHS;
+    const urls = widths.map((width) => img(src, { format: 'webp', width }));
     return {
-        sizes: '100vw',
-        srcset: urls.map((url, i) => `${url} ${WIDTHS[i]}w`).join(', '),
+        sizes: props.sizes,
+        srcset: urls.map((url, i) => `${url} ${widths[i]}w`).join(', '),
         src: urls.at(-1),
     };
 });

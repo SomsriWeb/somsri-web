@@ -90,11 +90,11 @@ image: /hawaiian-shirt/banner.png
 screen-height: false
 image: /hawaiian-shirt/ad-banner.png
 image-anchor: "[25%_50%]"
+title-as-tag: h2
+title-class: "text-xl md:text-3xl"
 ---
 #title
-  :::prose-h2{.text-white}
-  ผลิตกับสมศรี ใส่ดี มีมาตรฐานทุกตัว
-  :::
+ผลิตกับสมศรี ใส่ดี มีมาตรฐานทุกตัว
 
 #description
 เพราะเราคือโรงงานผลิตเสื้อผ้าโดยตรง ที่ใส่ใจตั้งแต่การ เลือกผ้า ออกแบบ จนถึงตัดเย็บจริง ทุกชิ้นผ่านการ QC เพื่อให้ได้เสื้อที่ สวย เนี้ยบ และสวมใส่สบาย

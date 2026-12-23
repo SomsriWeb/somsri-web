@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ALTERNATE_PATH } from '~/lib/alternatePath';
 import { BLOG_VIEW } from '~/lib/blogView';
+import { lazyContentComponents } from '~/lib/lazyContentComponents';
 import { LINE_LINK } from '~/lib/lineLink';
 import { USE_FOOTER } from '~/lib/useFooter';
 import { USE_LINE_FLOATING_BUTTON } from '~/lib/useLineFloatingButton';
@@ -67,7 +68,7 @@ provide(ALTERNATE_PATH, data.value?.hasTranslation ? (isEnglish ? thaiPath : eng
         <Metadata :page="page" />
         <NuxtLayout :name="page.activeNavbar || isBlog ? 'color' : 'default'">
             <main>
-                <ContentRenderer v-if="!isBlog" :class="contentRendererClass" :value="page" />
+                <ContentRenderer v-if="!isBlog" :class="contentRendererClass" :value="page" :components="lazyContentComponents" />
 
                 <template v-else>
                     <BlogHeader v-if="page.image" :image="page.image" :alt="page.title">
@@ -75,7 +76,7 @@ provide(ALTERNATE_PATH, data.value?.hasTranslation ? (isEnglish ? thaiPath : eng
                     </BlogHeader>
                     <Container>
                         <h1 v-if="!page.image" class="mb-8 text-3xl font-bold lg:text-6xl">{{ page.title }}</h1>
-                        <ContentRenderer :class="contentRendererClass" :value="page" />
+                        <ContentRenderer :class="contentRendererClass" :value="page" :components="lazyContentComponents" />
                     </Container>
                 </template>
                 <BackToTop />

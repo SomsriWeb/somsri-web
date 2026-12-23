@@ -101,17 +101,18 @@ function optionLabel(option: { label: string; labelEn: string }) {
 <template>
     <aside class="w-full max-w-full">
         <div class="overflow-hidden rounded-lg border border-stone-200 bg-white">
-            <button type="button" class="flex w-full items-center justify-between px-3 py-3 text-left lg:cursor-default lg:px-3.5" @click="isMobileOpen = !isMobileOpen">
-                <div class="flex items-center gap-2">
-                    <Icon name="lucide:sliders-horizontal" class="hidden text-primary lg:block" />
-                    <span class="text-lg font-bold text-primary lg:text-xl">{{ t('filter') }}</span>
-                    <span class="text-lg font-bold text-primary lg:hidden">{{ t('chooseFabric') }}</span>
-                </div>
-                <div class="flex items-center gap-3">
-                    <button type="button" class="hidden text-sm font-semibold text-primary lg:inline" @click.stop="clearFilters">{{ t('clearAll') }}</button>
+            <!-- ปุ่มซ้อนปุ่มไม่ได้ (HTML ไม่อนุญาต browser จะแยกออกเองแล้ว hydrate ไม่ตรง) จึงวาง "ล้างทั้งหมด" ไว้ข้างกัน -->
+            <div class="flex w-full items-center gap-3 px-3 py-3 lg:px-3.5">
+                <button type="button" class="flex min-w-0 flex-1 items-center justify-between gap-3 text-left lg:cursor-default" @click="isMobileOpen = !isMobileOpen">
+                    <div class="flex items-center gap-2">
+                        <Icon name="lucide:sliders-horizontal" class="hidden text-primary lg:block" />
+                        <span class="text-lg font-bold text-primary lg:text-xl">{{ t('filter') }}</span>
+                        <span class="text-lg font-bold text-primary lg:hidden">{{ t('chooseFabric') }}</span>
+                    </div>
                     <Icon name="lucide:chevron-down" class="text-stone-500 transition-transform lg:hidden" :class="{ 'rotate-180': isMobileOpen }" />
-                </div>
-            </button>
+                </button>
+                <button type="button" class="hidden text-sm font-semibold text-primary lg:inline" @click="clearFilters">{{ t('clearAll') }}</button>
+            </div>
 
             <div class="mx-3 border-b border-stone-200 lg:mx-3.5" />
 

@@ -274,7 +274,6 @@ Large or small orders, our professional team takes care of every step, with a qu
   :::sub-hero
   ---
   image: /jersey/why-jersey.png
-  imageMobile: /jersey/why-jersey-mobile.png
   alt: Sublimation-printed jersey — real production sample
   imagePosition: left
   ---

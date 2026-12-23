@@ -43,11 +43,10 @@ image: /blanket/blanket-banner.png
   ---
   compact: false
   direction: left-to-right
+  headerClass: md:text-xl
   ---
   #Headertitle
-    ::::prose-h3{.text-primary.md:text-xl}
-    นาโนกันน้ำ (Nano)
-    ::::
+  นาโนกันน้ำ (Nano)
 
   #description
     ::::prose-p
@@ -89,11 +88,10 @@ image: /blanket/blanket-banner.png
   ---
   compact: false
   direction: left-to-right
+  headerClass: md:text-xl
   ---
   #Headertitle
-    ::::prose-h3{.text-primary.md:text-xl}
-    ไมโครฟลีซ (Micro Fleece)
-    ::::
+  ไมโครฟลีซ (Micro Fleece)
 
   #description
     ::::prose-p

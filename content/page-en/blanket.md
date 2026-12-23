@@ -43,11 +43,10 @@ Ideal for organizations, hotels, resorts, premium merchandise and gift campaigns
   ---
   compact: false
   direction: left-to-right
+  headerClass: md:text-xl
   ---
   #Headertitle
-    ::::prose-h3{.text-primary.md:text-xl}
-    Water-Repellent Nano
-    ::::
+  Water-Repellent Nano
 
   #description
     ::::prose-p
@@ -89,11 +88,10 @@ Ideal for organizations, hotels, resorts, premium merchandise and gift campaigns
   ---
   compact: false
   direction: left-to-right
+  headerClass: md:text-xl
   ---
   #Headertitle
-    ::::prose-h3{.text-primary.md:text-xl}
-    Micro Fleece
-    ::::
+  Micro Fleece
 
   #description
     ::::prose-p

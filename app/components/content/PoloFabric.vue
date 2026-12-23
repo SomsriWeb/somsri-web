@@ -5,10 +5,10 @@ const { locale } = useI18n();
 
 // Nuxt Content rejects hyphenated column names such as imageAlt-en in select().
 const isEnglish = locale.value === 'en';
-const { data } = await useAsyncData(isEnglish ? 'polo-fabrics-en' : 'fabrics', () => {
+const { data } = await useAsyncData(isEnglish ? 'polo-fabrics-en' : 'polo-fabrics', () => {
     const query = queryCollection('fabrics').order('order', 'ASC');
     if (isEnglish) return query.all();
-    return query.select('uid', 'nameTh', 'nameEn', 'imageAlt', 'imageAlt-en', 'imageUrl', 'popupImageUrl', 'forProductType', 'order').all();
+    return query.select('uid', 'nameTh', 'nameEn', 'imageAlt', 'imageUrl', 'popupImageUrl', 'forProductType', 'order').all();
 });
 
 // COMPUTED
@@ -19,7 +19,8 @@ const fabrics = computed(() => {
         .map((fabric) => ({
             ...fabric,
             name: isEn ? fabric.nameEn : fabric.nameTh,
-            alt: (isEn ? fabric['imageAlt-en'] : fabric.imageAlt) || (isEn ? fabric.nameEn : fabric.nameTh),
+            // ภาษาไทย select ไม่ได้ดึง imageAlt-en มา
+            alt: (isEn ? (fabric as { 'imageAlt-en'?: string })['imageAlt-en'] : fabric.imageAlt) || (isEn ? fabric.nameEn : fabric.nameTh),
         }));
 });
 </script>

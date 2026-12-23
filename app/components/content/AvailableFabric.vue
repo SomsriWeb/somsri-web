@@ -41,7 +41,14 @@ const fabrics = computed(() => {
 <template>
     <div class="grid grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
         <div v-for="fabric in fabrics" :key="fabric.id" class="min-w-0">
-            <ProseImg :src="fabric.imageUrl" :alt="fabric.nameEn" class="rounded-lg mb-2" />
+            <!-- รูปแสดงเล็ก (~100px บนมือถือ) ไม่ต้องโหลดขนาด 828px; 828 ใช้ซ้ำกับรูปเดียวกันในที่อื่น -->
+            <AppImg
+                :src="fabric.imageUrl"
+                :alt="fabric.nameEn"
+                :widths="[240, 480, 828]"
+                sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, 33vw"
+                class="w-full rounded-lg mb-2"
+            />
 
             <!-- หัวข้อ -->
             <h3 class="text-lg uppercase text-black font-medium leading-none" :class="wrapNames ? 'w-full wrap-anywhere' : 'w-max'">
