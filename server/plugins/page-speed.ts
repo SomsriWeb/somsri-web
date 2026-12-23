@@ -1,10 +1,12 @@
 import imageSizes from '#image-sizes';
+import { LAZY_STYLESHEET } from '../utils/criticalCss';
 
 /**
  * ปรับ HTML ของทุกหน้า (ทั้ง prerender และ SSR) ให้แสดงผลก่อน แล้วค่อยโหลด JavaScript ของ Nuxt
  *
  * 1. JS ของ Nuxt เริ่มโหลดหลัง window load + browser ว่าง หรือทันทีที่ผู้ใช้เริ่มใช้งาน (แล้วแต่อะไรมาก่อน)
  *    HTML ที่ server ส่งมาอ่านและกดลิงก์ได้อยู่แล้ว ส่วนปุ่มที่กดก่อน hydrate เสร็จจะถูกกดซ้ำให้ (ดู app/plugins/hydrated.client.ts)
+ *    ไฟล์ CSS เต็มโหลดพร้อมกัน และต้องเสร็จก่อน JS เริ่มทำงาน (หน้าที่แสดงอยู่ใช้ critical CSS จาก critical-css.ts)
  * 2. ใส่ width/height จริงของรูป เพื่อจองพื้นที่ไว้ก่อนรูปโหลดเสร็จ
  * 3. รูปแรกใน <main> โหลดก่อน (มักเป็น LCP) รูปที่เหลือโหลดเมื่อเลื่อนใกล้ถึง
  */
@@ -19,7 +21,8 @@ const PAINT_DELAY = 500;
 function bootScript(entry: string, modules: string[], payloads: string[]) {
     const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
     return `<script>(function(){var started=false;function add(rel,href,as){var l=document.createElement('link');l.rel=rel;if(as)l.as=as;l.crossOrigin='anonymous';l.href=href;document.head.appendChild(l)}
-function start(){if(started)return;started=true;${json(payloads)}.forEach(function(h){add('preload',h,'fetch')});${json(modules)}.forEach(function(h){add('modulepreload',h)});import(${json(entry)})}
+function start(){if(started)return;started=true;${json(payloads)}.forEach(function(h){add('preload',h,'fetch')});${json(modules)}.forEach(function(h){add('modulepreload',h)});styles().then(function(){import(${json(entry)})})}
+function styles(){return Promise.all([].map.call(document.querySelectorAll('link[rel="${LAZY_STYLESHEET}"]'),function(l){return new Promise(function(done){l.onload=l.onerror=done;l.rel='stylesheet'})}))}
 function idle(){setTimeout(whenIdle,${PAINT_DELAY})}
 function whenIdle(){window.requestIdleCallback?requestIdleCallback(start,{timeout:2000}):setTimeout(start,200)}
 window.__onFirstInteraction(start);document.readyState==='complete'?idle():addEventListener('load',idle);

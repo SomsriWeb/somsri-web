@@ -8,7 +8,7 @@
     --rule: #e7ddda;
     --blush: #fbeff0;
     --line: #06c755;
-    --font: 'DB Helvethaica X', 'Noto Sans Thai', sans-serif;
+    --font: 'DB Helvethaica X', 'Helvethaica Fallback Thonburi', 'Helvethaica Fallback Noto', 'Helvethaica Fallback Tahoma', 'Helvethaica Fallback Latin', 'Noto Sans Thai', sans-serif;
 }
 .headband-lp * {
     box-sizing: border-box;
