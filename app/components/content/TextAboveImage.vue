@@ -1,10 +1,11 @@
 <script setup lang="ts">
 // PROPS
 interface Props {
-    image: string;
+    /** ไม่ใส่ = ใช้เป็นหัวข้ออย่างเดียว (ไม่มีรูป) */
+    image?: string;
     alt?: string;
 }
-const { image, alt = '' } = defineProps<Props>();
+const { image = '', alt = '' } = defineProps<Props>();
 </script>
 
 <template>
@@ -29,7 +30,7 @@ const { image, alt = '' } = defineProps<Props>();
         </div>
 
         <!-- Bottom: Full-width image -->
-        <div class="w-full">
+        <div v-if="image" class="w-full">
             <AppImg
                 :src="image"
                 :alt="alt"

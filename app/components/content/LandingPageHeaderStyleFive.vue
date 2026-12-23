@@ -6,8 +6,10 @@ interface Props {
     alt?: string;
     screenHeight?: boolean;
     imageAnchor?: 'left' | 'right' | 'center' | string;
+    /** ขนาดตัวอักษรของหัวข้อ (แทนค่าเริ่มต้น) */
+    titleClass?: string;
 }
-const { image, titleAsTag = 'h1', alt = '', screenHeight = true, imageAnchor = 'center' } = defineProps<Props>();
+const { image, titleAsTag = 'h1', alt = '', screenHeight = true, imageAnchor = 'center', titleClass = 'text-3xl md:text-4xl lg:text-5xl' } = defineProps<Props>();
 
 // VARIABLE
 const minImageHeight = 'min-h-[20rem]';
@@ -30,7 +32,7 @@ const { t } = useI18n({ useScope: 'local' });
             <div class="absolute inset-0 bg-black/15" />
         </div>
         <div class="absolute p-5 sm:p-0 h-full flex flex-col justify-center top-0 right-2 sm:right-5 text-white sm:max-w-60 md:max-w-60 lg:max-w-[20rem] xl:max-w-84">
-            <component :is="titleAsTag" class="text-3xl md:text-4xl lg:text-5xl font-bold leading-none"><slot name="title" mdc-unwrap="p" /></component>
+            <component :is="titleAsTag" class="font-bold leading-none" :class="titleClass"><slot name="title" mdc-unwrap="p" /></component>
             <p v-if="$slots['secondary-title']" class="font-bold text-lg lg:text-2xl">
                 <slot name="secondary-title" mdc-unwrap="p" />
             </p>
