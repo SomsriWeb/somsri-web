@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import PriceTable from './PriceTable.vue';
 import ProductGallery from './ProductGallery.vue';
+import LineContact from './LineContact.vue';
 import galleries from './galleries.json';
 import products from './products.json';
 import tables from './tables.json';
@@ -710,9 +711,8 @@ function selectProduct(id: number) {
                 <ProductGallery v-model="photo" :gallery="galleries[13]!" />
             </div>
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px"
-                ><a
+                ><LineContact
                     class="btn btn-red"
-                    href="https://contact.somsritshirt.com/f8583"
                     style="
                         background: #a52241;
                         color: #ffffff;
@@ -722,7 +722,7 @@ function selectProduct(id: number) {
                         padding: 13px 26px;
                         border-radius: 10px;
                     "
-                    >ขอใบเสนอราคาทาง LINE</a
+                    >ขอใบเสนอราคาทาง LINE</LineContact
                 ></div
             >
             <h3 style="margin: 32px 0 -12px; font-size: 24px; line-height: 1.4; font-weight: 600">ค่าใช้จ่ายอื่นที่ควรรู้ก่อน</h3>

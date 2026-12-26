@@ -1,3 +1,48 @@
+<script setup lang="ts">
+const steps = [
+    {
+        title: 'บอกว่าอยากได้อะไร',
+        description: 'บอกจำนวนและวันที่ต้องใช้มาด้วยได้เลย',
+        icon: 'M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 3v-3.8A3 3 0 0 1 3 15V7a3 3 0 0 1 3-3ZM8 9h8m-8 4h5',
+    },
+    {
+        title: 'ทีม Artwork จัดแบบ',
+        description: 'จัด layout ให้พร้อมผลิต ไม่มีค่าใช้จ่ายเพิ่ม',
+        icon: 'M14.5 5.5l4 4M5 15l11-11a2.83 2.83 0 0 1 4 4L9 19l-5 1 1-5Zm0 0 4 4m5 1h7',
+    },
+    {
+        title: 'รับใบเสนอราคา',
+        description: 'ตัวเลขที่เห็นคือตัวเลขที่จ่ายจริง',
+        icon: 'M6 3h9l4 4v14H5V3h1Zm8 0v5h5M9 12h6m-6 4h4',
+    },
+    {
+        title: 'ชำระเงินเริ่มงาน',
+        description: 'มัดจำ 50% หรือเต็มจำนวนถ้ายอดต่ำกว่า 50,000 บาท',
+        icon: 'M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3ZM2 10h20M6 15h4',
+    },
+    {
+        title: 'ดูตัวอย่างและอนุมัติ',
+        description: 'ยังไม่ผลิตจริงจนกว่าคุณจะอนุมัติ',
+        icon: 'M8.5 3a3.5 3.5 0 0 0 7 0l6 2.5-1.5 5-3-1V21H7V9.5l-3 1-1.5-5L8.5 3ZM9.5 13l2 2 3.5-4',
+    },
+    {
+        title: 'ผลิตจริง',
+        description: 'ใช้เวลา 14–21 วันทำการ',
+        icon: 'M3 21V10l6 3V9l6 3V6h4l2 15H3Zm4-4h1m3 0h1m3 0h1',
+    },
+    {
+        title: 'ตรวจ QC ก่อนแพ็กส่ง',
+        description: 'ชำระส่วนที่เหลือก่อนส่ง แล้วเราแพ็กให้เรียบร้อย',
+        icon: 'M3 7l9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7.5 5l9 4v4',
+    },
+    {
+        title: 'รับของ มีเราดูแลต่อ',
+        description: 'งานผลิตไม่ตรงแบบ เราแก้ให้',
+        icon: 'M2 17V5h12v12H9m-7 0h2m10-9h4l4 5v4h-2m-6 0h1m-6 1a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm11 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM5 10l2 2 4-4',
+    },
+];
+</script>
+
 <template>
     <!-- โรงงาน -->
     <section id="factory" class="sec fac">
@@ -96,38 +141,22 @@
     </section>
 
     <!-- 8 ขั้นตอน -->
-    <section id="steps" style="background: #f1f1f0">
+    <section id="steps" aria-labelledby="steps-title">
         <div class="sec">
-            <h2 style="margin: 0; font-size: clamp(28px, 3.1vw, 38px); line-height: 1.3; font-weight: 700"
-                >8 ขั้นตอน <span style="white-space: nowrap">จากไอเดีย</span>ถึงเสื้อในมือคุณ</h2
-            >
-            <ol class="stp">
-                <li
-                    ><span class="sn" aria-hidden="true">1</span><div><h3>บอกว่าอยากได้อะไร</h3><p>บอกจำนวนและวันที่ต้องใช้มาด้วยได้เลย</p></div></li
-                >
-                <li
-                    ><span class="sn" aria-hidden="true">2</span><div><h3>ทีม Artwork จัดแบบ</h3><p>จัด layout ให้พร้อมผลิต ไม่มีค่าใช้จ่ายเพิ่ม</p></div></li
-                >
-                <li
-                    ><span class="sn" aria-hidden="true">3</span><div><h3>รับใบเสนอราคา</h3><p>ตัวเลขที่เห็นคือตัวเลขที่จ่ายจริง</p></div></li
-                >
-                <li
-                    ><span class="sn" aria-hidden="true">4</span
-                    ><div><h3>ชำระเงินเริ่มงาน</h3><p>มัดจำ 50% หรือเต็มจำนวนถ้ายอดต่ำกว่า 50,000 บาท</p></div></li
-                >
-                <li
-                    ><span class="sn" aria-hidden="true">5</span><div><h3>ดูตัวอย่างและอนุมัติ</h3><p>ยังไม่ผลิตจริงจนกว่าคุณจะอนุมัติ</p></div></li
-                >
-                <li
-                    ><span class="sn" aria-hidden="true">6</span><div><h3>ผลิตจริง</h3><p>ใช้เวลา 14–21 วันทำการ</p></div></li
-                >
-                <li
-                    ><span class="sn" aria-hidden="true">7</span
-                    ><div><h3>ตรวจ QC ก่อนแพ็กส่ง</h3><p>ชำระส่วนที่เหลือก่อนส่ง แล้วเราแพ็กให้เรียบร้อย</p></div></li
-                >
-                <li
-                    ><span class="sn" aria-hidden="true">8</span><div><h3>รับของ มีเราดูแลต่อ</h3><p>งานผลิตไม่ตรงแบบ เราแก้ให้</p></div></li
-                >
+            <h2 id="steps-title">8 ขั้นตอน <span>จากไอเดียถึงเสื้อในมือคุณ</span></h2>
+            <ol class="stp" role="list">
+                <li v-for="(step, index) in steps" :key="step.title">
+                    <span class="step-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path :d="step.icon" />
+                        </svg>
+                        <span class="sn">{{ index + 1 }}</span>
+                    </span>
+                    <div>
+                        <h3>{{ step.title }}</h3>
+                        <p>{{ step.description }}</p>
+                    </div>
+                </li>
             </ol>
         </div>
     </section>

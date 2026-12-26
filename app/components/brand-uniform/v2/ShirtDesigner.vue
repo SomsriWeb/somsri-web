@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, reactive, ref } from 'vue';
 import shapes from './shapes.json';
+import LineContact from './LineContact.vue';
 
 const fabricColors = [
     '#ffffff', '#eee3ce', '#747b7c', '#595959', '#484a4f', '#0a2424', '#111422', '#080d19', '#020101', '#e03c4e',
@@ -210,9 +211,9 @@ async function saveDesign() {
         link.click();
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 5000);
-        design.message = 'ถ้าไม่เห็นไฟล์รูปในเครื่อง แคปหน้าจอแล้วส่งทาง LINE ได้เลย';
+        design.message = 'ถ้าไม่เห็นไฟล์รูปในเครื่อง';
     } catch {
-        design.message = 'บันทึกรูปไม่ได้ แคปหน้าจอแล้วส่งทาง LINE ได้เลย';
+        design.message = 'บันทึกรูปไม่ได้';
     }
 }
 </script>
@@ -363,12 +364,15 @@ async function saveDesign() {
                     </div>
                 </div>
                 <div class="dz-act">
-                    <a class="dz-line" href="https://contact.somsritshirt.com/f8583" target="_blank" rel="noopener">ทัก LINE เพื่อส่งแบบ</a>
+                    <LineContact class="dz-line" target="_blank" rel="noopener">ทัก LINE เพื่อส่งแบบ</LineContact>
                     <button id="dz-save" type="button" class="dz-save" @click="saveDesign">บันทึกรูป</button>
                     <button id="dz-reset" type="button" class="dz-x" @click="reset">เริ่มใหม่</button>
                 </div>
                 <p id="dz-message" role="status" style="margin: 0; font-size: 16px; line-height: 1.6; color: #5C4F54">
-                    {{ design.message || 'ภาพนี้เป็นตัวอย่างคร่าว ๆ สีบนหน้าจออาจต่างจากผ้าจริง ทีมกราฟิกจะทำภาพตัวอย่างให้ตรวจก่อนผลิต' }}
+                    <template v-if="design.message">
+                        {{ design.message }} แคปหน้าจอแล้วส่งทาง <LineContact target="_blank" rel="noopener">LINE</LineContact> ได้เลย
+                    </template>
+                    <template v-else>ภาพนี้เป็นตัวอย่างคร่าว ๆ สีบนหน้าจออาจต่างจากผ้าจริง ทีมกราฟิกจะทำภาพตัวอย่างให้ตรวจก่อนผลิต</template>
                 </p>
             </div>
         </div>

@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import LineContact from './LineContact.vue';
+</script>
+
 <template>
     <!-- ส่วนบนสุด (hero) -->
     <section style="background: #f1f1f0">
@@ -28,9 +32,8 @@
                     >ยังไม่มีดีไซน์ก็เริ่มได้ แค่มี mood board หรือ reference ทีมสมศรีจัด Artwork ให้ฟรี ส่งตัวอย่างให้ดูก่อน คุณอนุมัติแล้วถึงผลิตจริง</p
                 >
                 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px">
-                    <a
+                    <LineContact
                         class="btn btn-red"
-                        href="https://contact.somsritshirt.com/f8583"
                         style="
                             background: #a52241;
                             color: #ffffff;
@@ -40,7 +43,7 @@
                             padding: 15px 30px;
                             border-radius: 10px;
                         "
-                        >ปรึกษาฟรีทาง LINE</a
+                        >ปรึกษาฟรีทาง LINE</LineContact
                     >
                     <a href="#price" style="font-weight: 600; padding: 12px 0; text-underline-offset: 5px">ดูราคาและไซซ์</a>
                 </div>
