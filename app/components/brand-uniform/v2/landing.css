@@ -77,6 +77,33 @@
 .brand-uniform-v2 a:hover {
     color: #7b152d;
 }
+.brand-uniform-v2 a.line-float {
+    position: fixed;
+    z-index: 10;
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 48px;
+    height: 48px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #06c755;
+    color: #fff;
+    box-shadow: 0 3px 12px rgb(29 20 24 / 20%);
+}
+.brand-uniform-v2 a.line-float:hover {
+    background: #05b04c;
+}
+@media (max-width: 579px) {
+    .brand-uniform-v2 a.line-float {
+        right: calc(8px + env(safe-area-inset-right, 0px));
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        width: 44px;
+        height: 44px;
+    }
+}
 .brand-uniform-v2 h1,
 .brand-uniform-v2 h2,
 .brand-uniform-v2 h3 {
@@ -128,6 +155,24 @@
 }
 .brand-uniform-v2 .row > .smp {
     flex-basis: min(273px, 68%);
+}
+.brand-uniform-v2 .order-facts {
+    max-width: 1200px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 24px;
+    text-align: center;
+}
+.brand-uniform-v2 .order-facts dt {
+    text-wrap: balance;
+}
+@media (max-width: 767px) {
+    .brand-uniform-v2 .order-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 .brand-uniform-v2 .logos {
     display: flex;
@@ -215,9 +260,22 @@
 }
 .brand-uniform-v2 .pg {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 118px));
+    grid-template-columns: repeat(5, minmax(0, 115px));
     justify-content: center;
-    gap: 10px;
+    gap: 14px clamp(10px, (100% - 5 * 115px) / 4, 14px);
+}
+@media (min-width: 960px) {
+    /* Two tracks per 118px card let the seven cards in row two start half a card over. */
+    .brand-uniform-v2 .pg {
+        grid-template-columns: repeat(16, minmax(0, 54px));
+        column-gap: 10px;
+    }
+    .brand-uniform-v2 .pk {
+        grid-column: span 2;
+    }
+    .brand-uniform-v2 .pk:nth-child(9) {
+        grid-column: 2 / span 2;
+    }
 }
 .brand-uniform-v2 .pk {
     min-width: 0;
@@ -428,9 +486,6 @@
     background: #fbf5f7;
 }
 @media (max-width: 959px) {
-    .brand-uniform-v2 .pg {
-        grid-template-columns: repeat(5, minmax(0, 115px));
-    }
     .brand-uniform-v2 .pk {
         font-size: 15px;
         padding-block: 5px;
@@ -442,7 +497,7 @@
 @media (max-width: 579px) {
     .brand-uniform-v2 .pg {
         grid-template-columns: repeat(3, minmax(0, 106px));
-        gap: 7px;
+        gap: 10px clamp(7px, (100% - 3 * 106px) / 2, 10px);
     }
     .brand-uniform-v2 .pk {
         font-size: clamp(13px, 3.85vw, 15px);
@@ -914,6 +969,12 @@
     justify-content: space-between;
     gap: 6px;
     font-size: 13px;
+}
+/* Keep the final social link above the fixed LINE button when the side margin is narrow. */
+@media (max-width: 1279px) {
+    .brand-uniform-v2 .ct {
+        padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    }
 }
 @media (max-width: 1099px) {
     .brand-uniform-v2 .ct {

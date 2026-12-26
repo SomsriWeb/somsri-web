@@ -9,6 +9,7 @@ import FabricTabs from './FabricTabs.vue';
 import Make from './Make.vue';
 import FactoryAndSteps from './FactoryAndSteps.vue';
 import FaqAndContact from './FaqAndContact.vue';
+import LineContact from './LineContact.vue';
 </script>
 
 <template>
@@ -23,5 +24,8 @@ import FaqAndContact from './FaqAndContact.vue';
             <FactoryAndSteps />
             <FaqAndContact />
         </main>
+        <LineContact class="line-float" aria-label="คุยกับฝ่ายขายทาง LINE" target="_blank" rel="noopener noreferrer">
+            <Icon name="simple-icons:line" mode="svg" size="28" aria-hidden="true" />
+        </LineContact>
     </div>
 </template>

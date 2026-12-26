@@ -78,19 +78,9 @@ import LineContact from './LineContact.vue';
 
     <!-- ตัวเลขสำคัญ -->
     <section aria-label="ข้อมูลสำคัญก่อนสั่งผลิต" style="border-bottom: 1px solid #e3dedf">
-        <dl
-            style="
-                max-width: 1200px;
-                box-sizing: border-box;
-                margin: 0 auto;
-                padding: 40px 24px;
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(min(200px, 45%), 1fr));
-                gap: 24px 24px;
-            "
-        >
+        <dl class="order-facts">
             <div style="display: flex; flex-direction: column-reverse; justify-content: flex-end"
-                ><dt style="font-size: 17px; line-height: 1.5; color: #5c4f54">ขั้นต่ำเสื้อยืด เสื้อกีฬา</dt
+                ><dt style="font-size: 17px; line-height: 1.5; color: #5c4f54"><span style="white-space: nowrap">ขั้นต่ำเสื้อยืด</span> เสื้อกีฬา</dt
                 ><dd style="margin: 0; font-size: clamp(25px, 2.3vw, 30px); font-weight: 700; line-height: 1.35; white-space: nowrap">150 ตัว</dd></div
             >
             <div style="display: flex; flex-direction: column-reverse; justify-content: flex-end"
