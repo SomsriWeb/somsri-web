@@ -1,0 +1,282 @@
+[
+  {
+    "label": "รูปตัวอย่างเสื้อยืด",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-tshirt-1.jpg",
+        "alt": "เสื้อยืดขาวลายรถกับสุนัขด้านหลัง",
+        "style": "object-position: 38% 50%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-tshirt-2.jpg",
+        "alt": "เสื้อยืดขาวมีกระเป๋าอกรูปแมว",
+        "style": "object-position: 78% 50%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-tshirt-3.jpg",
+        "alt": "เสื้อยืดพับวาง สีดำและสีขาว ลายตัวอักษรสีแดง",
+        "style": "object-position: 55% 50%"
+      }
+    ]
+  },
+  {
+    "label": "รูปตัวอย่างเสื้อโปโล",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-polo-1.jpg",
+        "alt": "เสื้อโปโลหลายสีแขวนบนราว ตัวหน้าสีกรมท่าปกครีม",
+        "style": "object-position: 12% 60%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-polo-2.jpg",
+        "alt": "เสื้อโปโลสีดำเหลืองพิมพ์ลายด้านหน้า",
+        "style": "object-position: 50% 40%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-polo-3.jpg",
+        "alt": "เสื้อโปโลสีขาวกรมท่า",
+        "style": "object-position: 50% 30%"
+      }
+    ]
+  },
+  {
+    "label": "รูปตัวอย่างเสื้อกีฬา",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-sport-1.jpg",
+        "alt": "เสื้อกีฬาพิมพ์ลายหลายสีวางซ้อนกัน",
+        "style": "object-position: 50% 30%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-sport-2.jpg",
+        "alt": "เสื้อกีฬาแขนกุดคอวีลายพราง",
+        "style": "object-position: 50% 55%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-sport-3.jpg",
+        "alt": "เสื้อกีฬาคอกลมสีชมพูแดงพิมพ์ลายการ์ตูนเดินวิ่ง",
+        "style": "object-position: 49% 45%"
+      }
+    ]
+  },
+  {
+    "label": "รูปตัวอย่างเสื้อ Jersey",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-jersey-1.jpg",
+        "alt": "เสื้อ Jersey สีขาวลายทางปกดำ",
+        "style": "object-position: 42% 45%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-jersey-2.jpg",
+        "alt": "ชายและหญิงใส่เสื้อ Jersey สีดำและสีขาว",
+        "style": "object-position: 88% 60%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-jersey-3.jpg",
+        "alt": "เสื้อ Jersey สีชมพูลายทาง ด้านหลัง",
+        "style": "object-position: 50% 50%"
+      }
+    ]
+  },
+  {
+    "label": "รูปตัวอย่างกางเกง",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-pants-1.jpg",
+        "alt": "กางเกงขาสั้นเอวยางยืดสีเบจ",
+        "style": "object-position: 50% 50%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-pants-2.jpg",
+        "alt": "กางเกงขาสั้นสีขาวมีเชือกผูกเอว",
+        "style": "object-position: 50% 50%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-pants-3.jpg",
+        "alt": "กางเกงลายช้างเอวยางยืด",
+        "style": "object-position: 42% 40%"
+      }
+    ]
+  },
+  {
+    "label": "รูปตัวอย่างหมวก",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-hat-1.jpg",
+        "alt": "หมวกแก๊ปลูกฟูกสีน้ำตาล",
+        "style": "object-position: 42% 50%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-hat-2.jpg",
+        "alt": "ชายใส่หมวกบักเก็ตสีกรมท่า",
+        "style": "object-position: 49% 25%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-hat-3.jpg",
+        "alt": "หมวกเดินป่าปีกกว้างสีกากี",
+        "style": "object-position: 50% 50%"
+      }
+    ]
+  },
+  {
+    "label": "รูปตัวอย่างกระเป๋าผ้า",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-bag-1.jpg",
+        "alt": "กระเป๋าผ้าหลายทรง สีดำ ครีม เหลือง และกรมท่า",
+        "style": "object-position: 42% 60%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-bag-2.jpg",
+        "alt": "กระเป๋าผ้าสีชมพู ครีม และดำ แขวนเรียงกัน",
+        "style": "object-position: 42% 60%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-bag-3.jpg",
+        "alt": "กระเป๋าผ้าสีครีมลายสุนัข",
+        "style": "object-position: 25% 20%"
+      }
+    ]
+  },
+  {
+    "label": "รูปตัวอย่างผ้ากันเปื้อน",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-apron-1.jpg",
+        "alt": "ชายและหญิงใส่ผ้ากันเปื้อนสีกรมท่า",
+        "style": "object-position: 88% 60%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-apron-2.jpg",
+        "alt": "ผ้ากันเปื้อนสีน้ำตาลและสีดำ",
+        "style": "object-position: 50% 70%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-apron-3.jpg",
+        "alt": "ผ้ากันเปื้อนสีแดงเข้มและสีดำ",
+        "style": "object-position: 45% 60%"
+      }
+    ]
+  },
+  {
+    "label": "รูปตัวอย่างผ้าห่ม",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-blanket-1.jpg",
+        "alt": "ผ้าห่มพิมพ์ลายภาพประกอบเต็มผืน",
+        "style": "object-position: 25% 60%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-blanket-2.jpg",
+        "alt": "ผ้าห่มสีครีมลายเส้นและจุด",
+        "style": "object-position: 50% 50%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-blanket-3.jpg",
+        "alt": "ผ้าห่มสีแดงลายวัวและแตงโม",
+        "style": "object-position: 62% 60%"
+      }
+    ]
+  },
+  {
+    "label": "รูปตัวอย่างผ้าโพกหัว",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-headband-1.jpg",
+        "alt": "ผู้หญิงโพกผ้าพิมพ์ลายส้ม",
+        "style": "object-position: 45% 40%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-headband-2.jpg",
+        "alt": "ผ้าสี่เหลี่ยมสีกรมท่าพิมพ์ลายซ้ำ กางออกและผูกกับกระเป๋า",
+        "style": "object-position: 20% 50%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-headband-3.jpg",
+        "alt": "ผ้าสีกรมท่าพิมพ์ลายผูกคาดผม",
+        "style": "object-position: 40% 60%"
+      }
+    ]
+  },
+  {
+    "label": "รูปตัวอย่างหน้ากากผ้า",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-mask-1.jpg",
+        "alt": "ชายและหญิงใส่หน้ากากผ้าสีขาว",
+        "style": "object-position: 22% 30%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-mask-2.jpg",
+        "alt": "หน้ากากผ้าพิมพ์ลายสีครีม น้ำตาล และชมพู",
+        "style": "object-position: 25% 60%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-mask-3.jpg",
+        "alt": "หน้ากากผ้าพิมพ์ลายเส้นใบหน้า",
+        "style": "object-position: 90% 60%"
+      }
+    ]
+  },
+  {
+    "label": "รูปตัวอย่างแก้วน้ำ",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-cup-1.jpg",
+        "alt": "แก้วทรงกระบอกพิมพ์ลายสัตว์รอบใบ",
+        "style": "object-position: 36% 50%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-cup-2.jpg",
+        "alt": "แก้วมีหูสีขาว",
+        "style": "object-position: 58% 60%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-cup-3.jpg",
+        "alt": "แก้วเก็บความเย็นสีขาวฝาใส",
+        "style": "object-position: 50% 40%"
+      }
+    ]
+  },
+  {
+    "label": "รูปตัวอย่างเสื้อเชิ้ต",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-shirt-1.jpg",
+        "alt": "ด้านหลังเสื้อเชิ้ตลายทางมีตัวอักษรสีชมพู",
+        "style": "object-position: 42% 50%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-shirt-2.jpg",
+        "alt": "เสื้อเชิ้ตแขนสั้นสีขาว ดำ และฟ้า แขวนบนราว",
+        "style": "object-position: 30% 40%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-shirt-3.jpg",
+        "alt": "ด้านหน้าเสื้อเชิ้ตลายทางมีลายปักที่อก",
+        "style": "object-position: 60% 40%"
+      }
+    ]
+  },
+  {
+    "label": "รูปตัวอย่างเสื้อเชิ้ตฮาวาย",
+    "images": [
+      {
+        "src": "/brand-uniform-v2/images/product-hawaii-1.jpg",
+        "alt": "เสื้อฮาวายสีกรมท่าลายใบไม้",
+        "style": "object-position: 50% 50%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-hawaii-2.jpg",
+        "alt": "เสื้อฮาวายสีแดงลายทาง",
+        "style": "object-position: 50% 50%"
+      },
+      {
+        "src": "/brand-uniform-v2/images/product-hawaii-3.jpg",
+        "alt": "เสื้อฮาวายสีดำลายแมงป่อง",
+        "style": "object-position: 50% 70%"
+      }
+    ]
+  }
+]

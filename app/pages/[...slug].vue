@@ -17,6 +17,9 @@ const isEnglish = locale.value === 'en';
 // path ของเนื้อหาโดยไม่มี prefix ภาษา เช่น /en/tshirt → /tshirt
 const slug = route.params.slug;
 const contentPath = '/' + (Array.isArray(slug) ? slug.join('/') : slug || '').replace(/\/$/, '');
+// Keep the original content record for SEO and the English alternate.
+const useBrandLanding = !isEnglish && contentPath === '/brand-uniform';
+const BrandLanding = defineAsyncComponent(() => import('~/components/brand-uniform/v2/Landing.vue'));
 const thaiPath = contentPath;
 const englishPath = contentPath === '/' ? '/en' : `/en${contentPath}`;
 
@@ -66,8 +69,9 @@ provide(ALTERNATE_PATH, data.value?.hasTranslation ? (isEnglish ? thaiPath : eng
 <template>
     <div v-if="page">
         <Metadata :page="page" />
-        <NuxtLayout :name="page.activeNavbar || isBlog ? 'color' : 'default'">
-            <main>
+        <NuxtLayout :name="useBrandLanding ? false : page.activeNavbar || isBlog ? 'color' : 'default'">
+            <BrandLanding v-if="useBrandLanding" />
+            <main v-else>
                 <ContentRenderer v-if="!isBlog" :class="contentRendererClass" :value="page" :components="lazyContentComponents" />
 
                 <template v-else>

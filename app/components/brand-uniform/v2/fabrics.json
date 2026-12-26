@@ -1,0 +1,742 @@
+[
+  {
+    "label": "เสื้อแบรนด์",
+    "count": 11,
+    "fabrics": [
+      {
+        "name": "Cotton Comb 20 / 32",
+        "src": "/brand-uniform-v2/images/fabric-cotton-comb-20-32.jpg",
+        "alt": "เนื้อผ้า Cotton Comb 20 / 32",
+        "weights": [
+          "20: 220 แกรม",
+          "32: 170 แกรม"
+        ],
+        "uses": [
+          "เสื้อแบรนด์"
+        ],
+        "features": [
+          "ใส่สบาย",
+          "ไม่ร้อน",
+          "ไม่ยับง่าย"
+        ],
+        "samples": [
+          "#ffffff",
+          "#020101",
+          "#dd3e29",
+          "#f4af34",
+          "#bbd04b",
+          "#57b59a",
+          "#1d7eae",
+          "#d8305c"
+        ],
+        "colors": [
+          "#ffffff",
+          "#eee3ce",
+          "#747b7c",
+          "#595959",
+          "#484a4f",
+          "#0a2424",
+          "#111422",
+          "#080d19",
+          "#020101",
+          "#e03c4e",
+          "#dd3e29",
+          "#b72430",
+          "#b33f3b",
+          "#660207",
+          "#490008",
+          "#302724",
+          "#2e1f17",
+          "#f4af34",
+          "#e8d359",
+          "#d0944f",
+          "#9f907c",
+          "#4e4a32",
+          "#322d26",
+          "#bbd04b",
+          "#41591e",
+          "#395c3e",
+          "#57b59a",
+          "#7eaaa1",
+          "#9adbea",
+          "#8fb2d5",
+          "#60acd2",
+          "#56b3cc",
+          "#1d7eae",
+          "#052472",
+          "#1b344d",
+          "#0d1e57",
+          "#27113b",
+          "#ed96c2",
+          "#dfa3b2",
+          "#d8305c"
+        ]
+      },
+      {
+        "name": "Supersoff 20 / 30 / 32",
+        "src": "/brand-uniform-v2/images/fabric-supersoff-20-30-32.jpg",
+        "alt": "เนื้อผ้า Supersoff 20 / 30 / 32",
+        "weights": [
+          "20: 190 แกรม",
+          "30: 150 แกรม"
+        ],
+        "uses": [
+          "เสื้อแบรนด์"
+        ],
+        "features": [
+          "นุ่มพิเศษ",
+          "ไม่ขึ้นขนหลังซัก"
+        ],
+        "samples": [
+          "#ffffff",
+          "#0f1211",
+          "#f0191f",
+          "#c6110c",
+          "#ffd24a",
+          "#ffaa29",
+          "#1a6bae",
+          "#285069"
+        ],
+        "colors": [
+          "#ffffff",
+          "#fffeee",
+          "#828282",
+          "#383d38",
+          "#092717",
+          "#212327",
+          "#080e1e",
+          "#080f1d",
+          "#0b1911",
+          "#130704",
+          "#0f1211",
+          "#ff6b34",
+          "#f22e20",
+          "#f0191f",
+          "#ed4155",
+          "#cc1b19",
+          "#c6110c",
+          "#a5151c",
+          "#6c0b0f",
+          "#ffd24a",
+          "#ffaa29",
+          "#feeb29",
+          "#158f74",
+          "#249daf",
+          "#1a6bae",
+          "#083f81",
+          "#285069",
+          "#0a1a42",
+          "#031244"
+        ]
+      },
+      {
+        "name": "Cotton Comb 40 Interlock",
+        "src": "/brand-uniform-v2/images/fabric-cotton-comb-40-interlock.jpg",
+        "alt": "เนื้อผ้า Cotton Comb 40 Interlock",
+        "weights": [
+          "240 แกรม"
+        ],
+        "uses": [
+          "เสื้อเนื้อแน่น",
+          "ทรงสวย"
+        ],
+        "features": [
+          "เนื้อแน่น",
+          "เรียบ",
+          "ทิ้งตัวสวย"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Comb 30/2",
+        "src": "/brand-uniform-v2/images/fabric-comb-30-2.jpg",
+        "alt": "เนื้อผ้า Comb 30/2",
+        "weights": [
+          "260 แกรม"
+        ],
+        "uses": [
+          "เสื้อแบรนด์",
+          "เสื้อยืดเกรดดี"
+        ],
+        "features": [
+          "เส้นใยเรียบเนียน",
+          "สีคมชัดเมื่อสกรีน"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Cotton Prime",
+        "src": "/brand-uniform-v2/images/fabric-cotton-prime.jpg",
+        "alt": "เนื้อผ้า Cotton Prime",
+        "weights": [
+          "230 แกรม"
+        ],
+        "uses": [
+          "เสื้อพรีเมียม",
+          "งานแบรนด์"
+        ],
+        "features": [
+          "เกรดคัดพิเศษ",
+          "สัมผัสนุ่ม",
+          "ลื่น"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "240 Max",
+        "src": "/brand-uniform-v2/images/fabric-240-max.jpg",
+        "alt": "เนื้อผ้า 240 Max",
+        "weights": [
+          "300 แกรม"
+        ],
+        "uses": [
+          "เสื้อยืด",
+          "เสื้อโปโล",
+          "งานแบรนด์"
+        ],
+        "features": [
+          "หนาแน่น",
+          "ทรงสวย",
+          "เหมาะงานสกรีนและปัก"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "TC",
+        "src": "/brand-uniform-v2/images/fabric-tc.jpg",
+        "alt": "เนื้อผ้า TC",
+        "weights": [
+          "170 แกรม"
+        ],
+        "uses": [
+          "เสื้อแบรนด์"
+        ],
+        "features": [
+          "รีดง่าย",
+          "ยับยาก",
+          "สีติดคงทน"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "TK",
+        "src": "/brand-uniform-v2/images/fabric-tk.jpg",
+        "alt": "เนื้อผ้า TK",
+        "weights": [
+          "180 แกรม"
+        ],
+        "uses": [
+          "เสื้อแบรนด์"
+        ],
+        "features": [
+          "รีดง่าย",
+          "ยับยาก",
+          "สีติดคงทน"
+        ],
+        "samples": [],
+        "colors": []
+      }
+    ]
+  },
+  {
+    "label": "สตรีทและแฟชั่น",
+    "count": 7,
+    "fabrics": [
+      {
+        "name": "Cotton 25 Heavy",
+        "src": "/brand-uniform-v2/images/fabric-cotton-25-heavy.jpg",
+        "alt": "เนื้อผ้า Cotton 25 Heavy",
+        "weights": [
+          "260 แกรม"
+        ],
+        "uses": [
+          "เสื้อสตรีท",
+          "โอเวอร์ไซซ์"
+        ],
+        "features": [
+          "เนื้อหนา",
+          "ทิ้งตัวสวย"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Baby French Terry",
+        "src": "/brand-uniform-v2/images/fabric-baby-french-terry.jpg",
+        "alt": "เนื้อผ้า Baby French Terry",
+        "weights": [
+          "210 แกรม"
+        ],
+        "uses": [
+          "แจ็กเก็ตเบา",
+          "ชุดกีฬา",
+          "ลุคสตรีท"
+        ],
+        "features": [
+          "ผิวด้านในนุ่ม",
+          "ยืดหยุ่น"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Streatch 597",
+        "src": "/brand-uniform-v2/images/fabric-streatch-597.jpg",
+        "alt": "เนื้อผ้า Streatch 597",
+        "weights": [
+          "165 แกรม"
+        ],
+        "uses": [
+          "เสื้อแบรนด์",
+          "แฟชั่น",
+          "กีฬา"
+        ],
+        "features": [
+          "ผสม",
+          "Spandex",
+          "ยืดหยุ่นดี",
+          "น้ำหนักเบา"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "CVC Fish Scale",
+        "src": "/brand-uniform-v2/images/fabric-cvc-fish-scale.jpg",
+        "alt": "เนื้อผ้า CVC Fish Scale",
+        "weights": [],
+        "uses": [
+          "เสื้อลายผิวพิเศษ"
+        ],
+        "features": [
+          "ลายเกล็ดปลา",
+          "มีมิติ",
+          "ลุคไม่ซ้ำใคร"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Fashion House",
+        "src": "/brand-uniform-v2/images/fabric-fashion-house.jpg",
+        "alt": "เนื้อผ้า Fashion House",
+        "weights": [],
+        "uses": [
+          "เสื้อแฟชั่น",
+          "งานคอลเลกชัน"
+        ],
+        "features": [
+          "ลุคทันสมัย",
+          "ตัดเย็บได้หลากสไตล์"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Muslin",
+        "src": "/brand-uniform-v2/images/fabric-muslin.jpg",
+        "alt": "เนื้อผ้า Muslin",
+        "weights": [],
+        "uses": [
+          "เสื้อยืดแฟชั่น",
+          "เสื้อผ้าเด็ก"
+        ],
+        "features": [
+          "บางเบา",
+          "นุ่มนวล",
+          "ระบายอากาศดีเยี่ยม"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Cotton Waterproof",
+        "src": "/brand-uniform-v2/images/fabric-cotton-waterproof.jpg",
+        "alt": "เนื้อผ้า Cotton Waterproof",
+        "weights": [],
+        "uses": [
+          "เสื้อผ้าแฟชั่น"
+        ],
+        "features": [
+          "นุ่มแบบคอตตอน",
+          "และกันน้ำ"
+        ],
+        "samples": [],
+        "colors": []
+      }
+    ]
+  },
+  {
+    "label": "เสื้อยืดทั่วไป งานแจก",
+    "count": 5,
+    "fabrics": [
+      {
+        "name": "Cotton Semi 32 / 20",
+        "src": "/brand-uniform-v2/images/fabric-cotton-semi-32-20.jpg",
+        "alt": "เนื้อผ้า Cotton Semi 32 / 20",
+        "weights": [
+          "32: 170 แกรม",
+          "20: 210 แกรม"
+        ],
+        "uses": [
+          "เสื้อยืดทุกประเภท"
+        ],
+        "features": [
+          "เนื้อหนา",
+          "ยับยาก",
+          "ราคาไม่สูง"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "CVC 30",
+        "src": "/brand-uniform-v2/images/fabric-cvc-fish-scale.jpg",
+        "alt": "เนื้อผ้า CVC 30",
+        "weights": [
+          "170 แกรม"
+        ],
+        "uses": [
+          "เสื้อยืดใช้งานประจำวัน"
+        ],
+        "features": [
+          "ทนทาน",
+          "แห้งไวกว่าคอตตอน",
+          "100%"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Semi 30 Double Yarn",
+        "src": "/brand-uniform-v2/images/fabric-semi-30-double-yarn.jpg",
+        "alt": "เนื้อผ้า Semi 30 Double Yarn",
+        "weights": [
+          "260 แกรม"
+        ],
+        "uses": [
+          "เสื้อยืดทุกวัน",
+          "งานสกรีน"
+        ],
+        "features": [
+          "เส้นด้ายคู่",
+          "เนื้อแน่น",
+          "ทนต่อการซัก"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Cotton 20 OE",
+        "src": "/brand-uniform-v2/images/fabric-cotton-20-oe.jpg",
+        "alt": "เนื้อผ้า Cotton 20 OE",
+        "weights": [
+          "210 แกรม"
+        ],
+        "uses": [
+          "เสื้อยืดราคาประหยัด",
+          "งานโปรโมชัน"
+        ],
+        "features": [
+          "ใส่สบาย",
+          "ระบายอากาศ"
+        ],
+        "samples": [],
+        "colors": []
+      }
+    ]
+  },
+  {
+    "label": "โปโลและยูนิฟอร์ม",
+    "count": 3,
+    "fabrics": [
+      {
+        "name": "TC Lacoste",
+        "src": "/brand-uniform-v2/images/fabric-tc-lacoste.jpg",
+        "alt": "เนื้อผ้า TC Lacoste",
+        "weights": [
+          "240 แกรม"
+        ],
+        "uses": [
+          "เสื้อโปโล",
+          "เสื้อองค์กร"
+        ],
+        "features": [
+          "ทนทาน",
+          "อยู่ทรง",
+          "ไม่ย้วยง่าย",
+          "ไม่ยับง่าย"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Dry Feel",
+        "src": "/brand-uniform-v2/images/fabric-dry-feel.jpg",
+        "alt": "เนื้อผ้า Dry Feel",
+        "weights": [
+          "180 แกรม"
+        ],
+        "uses": [
+          "เสื้อโปโลพรีเมียม",
+          "ใส่ได้ทุกวัน"
+        ],
+        "features": [
+          "นุ่ม",
+          "ลื่น",
+          "ไม่ยับง่าย"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Dry Tech",
+        "src": "/brand-uniform-v2/images/fabric-dry-tech.jpg",
+        "alt": "เนื้อผ้า Dry Tech",
+        "weights": [
+          "180 แกรม"
+        ],
+        "uses": [
+          "เสื้อโปโลกลางแจ้ง"
+        ],
+        "features": [
+          "ระบายเหงื่อเร็ว",
+          "แห้งไว",
+          "ไม่เก็บกลิ่น"
+        ],
+        "samples": [],
+        "colors": []
+      }
+    ]
+  },
+  {
+    "label": "กีฬาและกลางแจ้ง",
+    "count": 6,
+    "fabrics": [
+      {
+        "name": "Microsport",
+        "src": "/brand-uniform-v2/images/fabric-microsport.jpg",
+        "alt": "เนื้อผ้า Microsport",
+        "weights": [
+          "125 แกรม"
+        ],
+        "uses": [
+          "เสื้อกีฬา"
+        ],
+        "features": [
+          "เนียนนุ่ม",
+          "ซับเหงื่อได้ดี",
+          "ราคาไม่สูง"
+        ],
+        "samples": [
+          "#ffffff",
+          "#010302",
+          "#ff3c00",
+          "#fddc2a",
+          "#a8ff00",
+          "#6cb1db",
+          "#1d609e",
+          "#cc2571"
+        ],
+        "colors": [
+          "#ffffff",
+          "#f8f8f8",
+          "#111b0e",
+          "#010302",
+          "#ff4564",
+          "#ff3c00",
+          "#ef5018",
+          "#d42a07",
+          "#ad0c0a",
+          "#57020f",
+          "#fddc2a",
+          "#f9e07b",
+          "#f0802c",
+          "#a8ff00",
+          "#5f9a47",
+          "#25ba3a",
+          "#1d651e",
+          "#10585b",
+          "#6cb1db",
+          "#7ba5cb",
+          "#1d609e",
+          "#5e7484",
+          "#011e5d",
+          "#040a2b",
+          "#9168a6",
+          "#32094f",
+          "#e497b5",
+          "#e24283",
+          "#cc2571"
+        ]
+      },
+      {
+        "name": "Juti Micro",
+        "src": "/brand-uniform-v2/images/fabric-juti-micro.jpg",
+        "alt": "เนื้อผ้า Juti Micro",
+        "weights": [
+          "180 แกรม"
+        ],
+        "uses": [
+          "เสื้อกีฬากลางแจ้ง"
+        ],
+        "features": [
+          "น้ำหนักเบา",
+          "แห้งไว",
+          "ใส่แล้วไม่ร้อน"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Drytech Air",
+        "src": "/brand-uniform-v2/images/fabric-drytech-air.jpg",
+        "alt": "เนื้อผ้า Drytech Air",
+        "weights": [
+          "180 แกรม"
+        ],
+        "uses": [
+          "เสื้อกีฬา",
+          "กิจกรรมกลางแจ้ง"
+        ],
+        "features": [
+          "ระบายอากาศ",
+          "แห้งไว",
+          "เหมาะอากาศร้อน"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Cotton Spandex",
+        "src": "/brand-uniform-v2/images/fabric-cotton-spandex.jpg",
+        "alt": "เนื้อผ้า Cotton Spandex",
+        "weights": [
+          "220 แกรม"
+        ],
+        "uses": [
+          "เสื้อรัดรูปเล็กน้อย",
+          "กีฬาเบา"
+        ],
+        "features": [
+          "ยืดหยุ่น",
+          "คืนตัวดี",
+          "ขยับสะดวก"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "UV Protection Fabric",
+        "src": "/brand-uniform-v2/images/fabric-uv-protection-fabric.jpg",
+        "alt": "เนื้อผ้า UV Protection Fabric",
+        "weights": [],
+        "uses": [
+          "เสื้อกลางแจ้ง",
+          "แดดจัด"
+        ],
+        "features": [
+          "ช่วยป้องกันรังสียูวี"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "Nano Waterproof",
+        "src": "/brand-uniform-v2/images/fabric-nano-waterproof.jpg",
+        "alt": "เนื้อผ้า Nano Waterproof",
+        "weights": [],
+        "uses": [
+          "เสื้อกีฬา",
+          "กระเป๋า",
+          "ผ้ากันเปื้อน"
+        ],
+        "features": [
+          "น้ำกลิ้งไม่ซึม",
+          "ทำความสะอาดง่าย"
+        ],
+        "samples": [],
+        "colors": []
+      }
+    ]
+  },
+  {
+    "label": "เสื้อ Jersey",
+    "count": 4,
+    "fabrics": [
+      {
+        "name": "ผ้าสายฟ้า Runway",
+        "src": "/brand-uniform-v2/images/fabric-runway.jpg",
+        "alt": "เนื้อผ้า ผ้าสายฟ้า Runway",
+        "weights": [],
+        "uses": [
+          "เสื้อฟุตบอล",
+          "บาสเกตบอล",
+          "E-Sport"
+        ],
+        "features": [
+          "ยืดหยุ่นสูงสุด",
+          "น้ำหนักเบา"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "รังผึ้งไมโคร Micro Honeycomb",
+        "src": "/brand-uniform-v2/images/fabric-micro-honeycomb.jpg",
+        "alt": "เนื้อผ้า รังผึ้งไมโคร Micro Honeycomb",
+        "weights": [],
+        "uses": [
+          "เสื้อกอล์ฟ",
+          "โปโลทีม",
+          "สปอร์ตแฟชั่น"
+        ],
+        "features": [
+          "แห้งเร็ว",
+          "ไม่ย้วย",
+          "ดูภูมิฐาน"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "ดาวกระจายไมโคร Micro Star",
+        "src": "/brand-uniform-v2/images/fabric-micro-star.jpg",
+        "alt": "เนื้อผ้า ดาวกระจายไมโคร Micro Star",
+        "weights": [],
+        "uses": [
+          "เสื้อกีฬา",
+          "กิจกรรมกลางแจ้ง"
+        ],
+        "features": [
+          "น้ำหนักเบา",
+          "ระบายอากาศดี"
+        ],
+        "samples": [],
+        "colors": []
+      },
+      {
+        "name": "เม็ดข้าวสาร Rice Grain",
+        "src": "/brand-uniform-v2/images/fabric-rice-grain.jpg",
+        "alt": "เนื้อผ้า เม็ดข้าวสาร Rice Grain",
+        "weights": [],
+        "uses": [
+          "เสื้อเจอร์ซีย์",
+          "เสื้อกิจกรรม"
+        ],
+        "features": [
+          "ทนทาน",
+          "ไม่ต้องรีด",
+          "พิมพ์ลายคมชัด"
+        ],
+        "samples": [],
+        "colors": []
+      }
+    ]
+  }
+]
