@@ -9,7 +9,35 @@ const fabricColors = [
     '#9f907c', '#4e4a32', '#322d26', '#bbd04b', '#41591e', '#395c3e', '#57b59a', '#7eaaa1', '#9adbea', '#8fb2d5',
     '#60acd2', '#56b3cc', '#1d7eae', '#052472', '#1b344d', '#0d1e57', '#27113b', '#ed96c2', '#dfa3b2', '#d8305c',
 ];
-const inks = ['#ffffff', '#1d1418', '#a52241', '#f4af34', '#1d7eae', '#395c3e'];
+const inks = [
+    { name: 'ขาว', hex: '#ffffff' },
+    { name: 'ดำ', hex: '#1d1418' },
+    { name: 'แดงไวน์', hex: '#a52241' },
+    { name: 'เหลืองทอง', hex: '#f4af34' },
+    { name: 'ฟ้าเข้ม', hex: '#1d7eae' },
+    { name: 'เขียวเข้ม', hex: '#395c3e' },
+
+    { name: 'แดงสด', hex: '#ef3038' },
+    { name: 'ส้ม', hex: '#ff7a1a' },
+    { name: 'เหลืองสด', hex: '#ffe22e' },
+    { name: 'เขียวสด', hex: '#24bc63' },
+    { name: 'น้ำเงินสด', hex: '#2659ee' },
+    { name: 'ม่วง', hex: '#873de4' },
+
+    { name: 'ชมพูอ่อน', hex: '#ffa8cc' },
+    { name: 'พีช', hex: '#ffc5a1' },
+    { name: 'ครีม', hex: '#fff0b8' },
+    { name: 'เขียวมิ้นต์', hex: '#94efd2' },
+    { name: 'ฟ้าอ่อน', hex: '#9adfff' },
+    { name: 'ลาเวนเดอร์', hex: '#d0b7ff' },
+
+    { name: 'ชมพูสด', hex: '#e51687' },
+    { name: 'น้ำตาล', hex: '#89502e' },
+    { name: 'เทา', hex: '#8a919e' },
+    { name: 'เขียวน้ำทะเล', hex: '#008b88' },
+    { name: 'กรมท่า', hex: '#142754' },
+    { name: 'ม่วงเข้ม', hex: '#542268' },
+];
 
 type Position = { x: number; y: number };
 type Logo = { src: string; width: number; height: number };
@@ -32,6 +60,22 @@ function initialDesign() {
 
 const preview = ref<SVGSVGElement | null>(null);
 const design = reactive(initialDesign());
+const inkDraft = ref<string | null>(null);
+
+// Keep partial HEX input out of the shirt preview and the exported PNG.
+function editInk(event: Event) {
+    const value = (event.target as HTMLInputElement).value;
+    inkDraft.value = value;
+    const hex = value.trim().replace(/^#/, '');
+    if (/^[0-9a-f]{6}$/i.test(hex)) design.ink = '#' + hex.toLowerCase();
+}
+
+function finishInk() {
+    const hex = inkDraft.value?.trim().replace(/^#/, '');
+    if (hex && /^[0-9a-f]{3}$/i.test(hex)) design.ink = '#' + hex.toLowerCase().replace(/./g, '$&$&');
+    inkDraft.value = null;
+}
+
 const shape = computed(() => shapes.find((item) => item.id === design.shape)!);
 const options = computed(() => shapes.filter((item) => item.polo === shape.value.polo));
 const shirtHeight = computed(() => shape.value.bottom - shape.value.top);
@@ -169,6 +213,7 @@ function moveWithKey(event: KeyboardEvent, position: Position) {
 function reset() {
     cancelUpload();
     drag = null;
+    inkDraft.value = null;
     Object.assign(design, initialDesign());
 }
 
@@ -333,16 +378,37 @@ async function saveDesign() {
                         <input id="dz-text" v-model="design.text" class="dz-in" type="text" maxlength="24" autocomplete="off" placeholder="พิมพ์ชื่อแบรนด์" >
                         <div id="dz-inks" role="group" aria-label="สีข้อความ" class="dz-cols">
                             <button
-                                v-for="(hex, i) in inks"
+                                v-for="{ name, hex } in inks"
                                 :key="hex"
                                 type="button"
                                 class="dz-c"
                                 :data-hex="hex"
-                                :aria-label="'สีข้อความ ' + (i + 1)"
+                                :title="name"
+                                :aria-label="'สีข้อความ ' + name"
                                 :aria-pressed="design.ink === hex"
                                 :style="{ background: hex }"
                                 @click="design.ink = hex"
                             />
+                        </div>
+                        <div class="dz-ink-custom">
+                            <label class="dz-picker">
+                                <span aria-hidden="true" :style="{ color: design.ink }" />
+                                เลือกสีเอง
+                                <input id="dz-ink-custom" v-model="design.ink" type="color" aria-label="เลือกสีข้อความเอง" >
+                            </label>
+                            <input
+                                id="dz-ink-hex"
+                                type="text"
+                                :value="inkDraft ?? design.ink.toUpperCase()"
+                                aria-label="รหัสสีข้อความ HEX"
+                                placeholder="#A52241"
+                                autocomplete="off"
+                                spellcheck="false"
+                                @focus="($event.target as HTMLInputElement).select()"
+                                @input="editInk"
+                                @blur="finishInk"
+                                @keydown.enter.prevent="($event.target as HTMLInputElement).blur()"
+                            >
                         </div>
                         <label class="dz-r">
                             <span>ขนาด</span>

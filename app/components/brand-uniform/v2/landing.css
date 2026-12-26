@@ -1144,6 +1144,76 @@
     outline: 3px solid #a52241;
     outline-offset: 2px;
 }
+.brand-uniform-v2 #dz-inks {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    justify-items: center;
+    gap: 10px 6px;
+}
+.brand-uniform-v2 #dz-inks .dz-c {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+}
+.brand-uniform-v2 .dz-ink-custom {
+    display: grid;
+    grid-template-columns: 1fr 88px;
+    border: 1px solid #d9d2d4;
+    border-radius: 10px;
+}
+.brand-uniform-v2 .dz-picker {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    border-radius: 9px 0 0 9px;
+    color: #a52241;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.brand-uniform-v2 .dz-picker:hover {
+    background: #fbf5f7;
+}
+.brand-uniform-v2 .dz-picker span {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    background:
+        linear-gradient(currentColor, currentColor) padding-box,
+        conic-gradient(#ed476c, #ffbd35, #43b770, #3aaff2, #845ad4, #ed476c) border-box;
+    box-shadow: inset 0 0 0 2px #fff;
+}
+.brand-uniform-v2 #dz-ink-custom {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.brand-uniform-v2 .dz-picker:has(:focus-visible) {
+    outline: 3px solid #1d1418;
+    outline-offset: 3px;
+}
+.brand-uniform-v2 #dz-ink-hex {
+    min-width: 0;
+    border: 0;
+    border-left: 1px solid #d9d2d4;
+    border-radius: 0 9px 9px 0;
+    background: #fff;
+    color: #1d1418;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
 .brand-uniform-v2 .dz-in {
     height: 48px;
     padding: 0 14px;
