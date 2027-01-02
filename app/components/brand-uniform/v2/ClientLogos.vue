@@ -1,53 +1,106 @@
 <script setup lang="ts">
 import logos from './logos.json';
-const track = ref<HTMLUListElement>();
-let frame = 0;
-onMounted(() => {
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const items = Array.from(track.value!.children) as HTMLElement[];
-    let distance = 0;
-    let previous = 0;
-    function step(now: number) {
-        frame = requestAnimationFrame(step);
-        const elapsed = previous ? Math.min(now - previous, 100) : 0;
-        previous = now;
-        if (motion.matches) {
-            if (distance) items.forEach((item) => (item.style.transform = ''));
-            distance = 0;
-            return;
-        }
-        const width = items[0]!.offsetWidth;
-        const total = width * items.length;
-        if (!total) return;
-        distance = (distance + elapsed * 0.06) % total;
-        items.forEach((item, i) => {
-            const offset = (i + 1) * width <= distance ? total : 0;
-            item.style.transform = 'translateX(' + (offset - distance) + 'px)';
-        });
-    }
-    frame = requestAnimationFrame(step);
-});
-onBeforeUnmount(() => cancelAnimationFrame(frame));
+
+// Lead each row with the artist and company logos from the campaign.
+const artists = [18, 25, 22, 8, 5, 16, 20, 14, 11, 27, 30, 32, 38, 40, 42, 35, 1, 2, 31, 28, 34];
+const companies = [7, 17, 19, 10, 12, 3, 4, 9];
+const remaining = logos.map((_, i) => i + 1).filter((id) => !artists.includes(id) && !companies.includes(id));
+const rows = [artists, [...companies, ...remaining]].map((row) => row.map((id) => logos[id - 1]!));
 </script>
 
 <template>
-    <!-- ลูกค้าของเรา -->
-    <section id="clients" style="max-width: 1200px; margin: 0 auto; padding: clamp(60px, 7vw, 92px) 24px; box-sizing: border-box">
-        <div style="display: flex; flex-direction: column; gap: 36px">
-            <h2 style="margin: 0; font-size: clamp(28px, 3.1vw, 38px); line-height: 1.3; font-weight: 700">ลูกค้าของเรา</h2>
-            <p style="margin: -26px 0 0; font-size: 20px; color: #5c4f54"
-                ><strong style="color: #a52241; font-weight: 700">500+ แบรนด์</strong> ไว้ใจผลิตกับสมศรี</p
-            >
-            <ul id="logos" ref="track" class="logos" tabindex="0" aria-label="โลโก้ลูกค้า 42 ราย" style="margin: 0; padding: 0; list-style: none">
-                <li v-for="logo in logos" :key="logo.src" style="display: flex; align-items: center; justify-content: center"
-                    ><img
-                        :src="logo.src"
-                        :alt="logo.alt"
-                        loading="lazy"
-                        :style="{ width: logo.width + 'px' }"
-                        style="max-width: 100%; height: auto; display: block"
-                ></li>
+    <section id="clients" class="bu-clients" aria-labelledby="bu-clients-heading">
+        <h2 id="bu-clients-heading">ลูกค้าของเรา</h2>
+        <div id="logos" class="bu-logos">
+            <ul v-for="(row, i) in rows" :key="i" :aria-label="'โลโก้ลูกค้า แถวที่ ' + (i + 1)" :style="{ '--count': row.length }" tabindex="0">
+                <li v-for="(logo, index) in row" :key="logo.src" :style="{ '--index': index }">
+                    <img :src="logo.src" :alt="logo.alt" loading="lazy" :width="logo.width" >
+                </li>
             </ul>
         </div>
     </section>
 </template>
+
+<style scoped>
+.bu-clients {
+    box-sizing: border-box;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(30px, 4vw, 48px) 24px 0;
+}
+.bu-clients h2 {
+    margin: 0 0 20px;
+    font-size: clamp(32px, 3.4vw, 46px);
+    line-height: 1.2;
+    font-weight: 700;
+}
+.bu-logos {
+    display: grid;
+    gap: 16px;
+}
+.bu-logos ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    list-style: none;
+    overflow-x: auto;
+}
+.bu-logos li {
+    display: grid;
+    place-items: center;
+    grid-template-rows: minmax(0, 1fr);
+    flex: 0 0 clamp(128px, 16vw, 178px);
+    height: 62px;
+}
+.bu-logos img {
+    display: block;
+    max-width: 90%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Stagger the logos on the same path to avoid duplicating images and alt text.
+   Without motion, each row remains a keyboard- and touch-scrollable list. */
+@media (prefers-reduced-motion: no-preference) {
+    .bu-logos ul {
+        overflow: clip;
+    }
+    .bu-logos li {
+        animation: bu-slide calc(5s * var(--count)) linear infinite;
+        animation-delay: calc(5s * (1 + var(--index) - var(--count)));
+    }
+    .bu-logos ul:last-child li {
+        animation-direction: reverse;
+        animation-delay: calc(-5s * (1 + var(--index)) - 2.5s);
+    }
+    .bu-logos ul:is(:hover, :focus) li {
+        animation-play-state: paused;
+    }
+}
+@keyframes bu-slide {
+    from {
+        transform: translateX(calc((var(--count) - var(--index) - 1) * 100%));
+    }
+    to {
+        transform: translateX(calc((-1 - var(--index)) * 100%));
+    }
+}
+@media (max-width: 767px) {
+    .bu-clients {
+        padding-inline: 16px;
+    }
+    .bu-clients h2 {
+        margin-bottom: 14px;
+    }
+    .bu-logos {
+        gap: 10px;
+    }
+    .bu-logos li {
+        height: 52px;
+    }
+    .bu-logos img {
+        max-width: 76%;
+    }
+}
+</style>
