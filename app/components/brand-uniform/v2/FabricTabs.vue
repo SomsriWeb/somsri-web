@@ -1,64 +1,135 @@
 <script setup lang="ts">
-import tabs from './fabrics.json';
-const tab = ref(0);
+import LineContact from './LineContact.vue';
+import { defaultTee, defaultPolo, lacoste } from './estimate';
+
+const emit = defineEmits<{ select: [fabric: string, polo: boolean] }>();
+const recommendations = [
+    { use: 'เสื้อยืดใส่ทุกวัน', name: defaultTee, rate: defaultTee, polo: false, image: 'cotton-comb-20-32', feel: 'นุ่ม ใส่สบาย ไม่ร้อน' },
+    { use: 'เสื้อยืดโอเวอร์ไซซ์', name: 'Cotton 25 Heavy', rate: 'Cotton 25 Heavy', polo: false, image: 'cotton-25-heavy', feel: 'เนื้อหนา ทิ้งตัวสวย' },
+    { use: 'โปโลยูนิฟอร์ม', name: lacoste, rate: lacoste, polo: true, image: 'tc-lacoste', feel: 'อยู่ทรง ไม่ย้วยง่าย' },
+    { use: 'โปโลใส่กลางแจ้ง', name: 'Dry Tech', rate: defaultPolo, polo: true, image: 'dry-tech', feel: 'ระบายเหงื่อดี แห้งไว' },
+];
 </script>
 
 <template>
-    <section id="fabric" style="max-width: 1200px; margin: 0 auto; padding: clamp(60px, 7vw, 92px) 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
-        <div style="display: flex; flex-direction: column; gap: 10px">
-            <h2 style="margin: 0; font-size: clamp(28px, 3.1vw, 38px); line-height: 1.3; font-weight: 700">ผ้า 36 ชนิด <span style="white-space: nowrap">เลือกตามงานที่จะใช้</span></h2>
-            <p style="margin: 0; color: #5c4f54">เสื้อของคุณจะเอาไปใช้แบบไหน กดเลือกเพื่อดูผ้าที่เหมาะ</p>
-        </div>
-        <div role="group" aria-label="เลือกผ้าตามการใช้งาน" style="display: flex; flex-wrap: wrap; gap: 10px">
-            <button
-                v-for="(group, index) in tabs"
-                :key="group.label"
-                type="button"
-                :data-fabric="index"
-                :aria-pressed="tab === index"
-                :aria-controls="'fab-' + index"
-                class="fabric-choice"
-                @click="tab = index"
-                >{{ group.label }} <span style="font-weight: 400">{{ group.count }}</span></button
-            >
-        </div>
-        <ul
-            v-for="(group, index) in tabs"
-            v-show="tab === index"
-            :id="'fab-' + index"
-            :key="group.label"
-            style="display: grid; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 44px 32px; align-items: start"
-        >
-            <li v-for="fabric in group.fabrics" :key="fabric.name" class="fcard">
-                <img :src="fabric.src" :alt="fabric.alt" loading="lazy" class="fimg" style="object-fit: cover; border-radius: 10px; display: block; flex: none" >
-                <div style="min-width: 0; flex: 1">
-                    <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 600">{{ fabric.name }}</h3>
-                    <p v-if="fabric.weights.length" style="margin: 2px 0 0; font-size: 16px; font-weight: 600; color: #a52241"
-                        ><template v-for="(weight, i) in fabric.weights" :key="weight"
-                            >{{ i ? ' · ' : '' }}<span style="white-space: nowrap">{{ weight }}</span></template
-                        ></p
-                    >
-                    <p style="margin: 4px 0 0; font-size: 17px; line-height: 1.5"
-                        >ทำ<template v-for="(use, i) in fabric.uses" :key="use"
-                            >{{ i ? ' ' : '' }}<span style="white-space: nowrap">{{ use }}</span></template
-                        ></p
-                    >
-                    <p style="margin: 2px 0 0; font-size: 16px; line-height: 1.5; color: #5c4f54"
-                        ><template v-for="(feature, i) in fabric.features" :key="feature"
-                            >{{ i ? ' ' : '' }}<span style="white-space: nowrap">{{ feature }}</span></template
-                        ></p
-                    >
-                    <details v-if="fabric.colors.length" class="col">
-                        <summary :aria-label="'ดูสีทั้งหมด ' + fabric.colors.length + ' สี'" style="cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 5px">
-                            <i v-for="(hex, i) in fabric.samples" :key="i" :style="{ background: hex }"/>
-                            <span style="margin-left: 5px; font-size: 16px; font-weight: 600; color: #a52241; white-space: nowrap">{{ fabric.colors.length }} สี</span>
-                        </summary>
-                        <div aria-hidden="true" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 8px"
-                            ><i v-for="(hex, i) in fabric.colors" :key="i" :style="{ background: hex }"/></div>
-                    </details>
-                </div>
+    <div class="bu-fabric-picks">
+        <ul>
+            <li v-for="item in recommendations" :key="item.name">
+                <button type="button" @click="emit('select', item.rate, item.polo)">
+                    <img :src="'/brand-uniform-v2/images/fabric-' + item.image + '.jpg'" :alt="'เนื้อผ้า ' + item.name" loading="lazy" width="84" height="84" >
+                    <span>
+                        <small>{{ item.use }}</small>
+                        <strong>{{ item.name }}</strong>
+                        {{ item.feel }}
+                        <b>ลองดูราคา <span aria-hidden="true">→</span></b>
+                    </span>
+                </button>
             </li>
         </ul>
-        <p style="margin: 0; font-size: 16px; color: #5c4f54">กดที่จุดสีเพื่อดูสีทั้งหมด สีบนหน้าจออาจต่างจากผ้าจริง</p>
-    </section>
+        <p>อยากลองสัมผัสเนื้อผ้าก่อนเลือก <LineContact target="_blank" rel="noopener noreferrer">ขอตัวอย่างผ้าทาง LINE</LineContact></p>
+    </div>
 </template>
+
+<style scoped>
+.bu-fabric-picks ul {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 16px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+.bu-fabric-picks button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    color: #59414a;
+    font: inherit;
+    font-size: 20px;
+    line-height: 1.15;
+    text-align: left;
+    background: white;
+    border: 1px solid #eadad4;
+    border-radius: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+.bu-fabric-picks button:hover,
+.bu-fabric-picks button:focus-visible {
+    border-color: #a52241;
+    background: #fffaf7;
+}
+.bu-fabric-picks img {
+    display: block;
+    border-radius: 12px;
+    object-fit: cover;
+    flex: none;
+}
+.bu-fabric-picks strong,
+.bu-fabric-picks b,
+.bu-fabric-picks small {
+    display: block;
+}
+.bu-fabric-picks small {
+    font-size: 19px;
+}
+.bu-fabric-picks strong {
+    font-size: 24px;
+    color: #29151a;
+    margin: 3px 0;
+}
+.bu-fabric-picks b {
+    color: #a52241;
+    margin-top: 8px;
+}
+.bu-fabric-picks p {
+    font-size: 21px;
+    margin: 0;
+}
+.bu-fabric-picks a {
+    font-weight: 700;
+    text-underline-offset: 4px;
+    white-space: nowrap;
+}
+@media (max-width: 1140px) {
+    .bu-fabric-picks ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bu-fabric-picks img {
+        width: 98px;
+        height: 98px;
+    }
+}
+@media (max-width: 600px) {
+    .bu-fabric-picks ul {
+        gap: 10px;
+    }
+    .bu-fabric-picks button {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+        padding: 10px 6px 12px;
+        font-size: 18px;
+    }
+    .bu-fabric-picks img {
+        width: calc(100% - 8px);
+        height: clamp(65px, 20vw, 108px);
+        border-radius: 9px;
+    }
+    .bu-fabric-picks small {
+        font-size: 18px;
+    }
+    .bu-fabric-picks strong {
+        font-size: clamp(18px, 5.45vw, 22px);
+    }
+    .bu-fabric-picks b {
+        font-size: 20px;
+    }
+    .bu-fabric-picks p {
+        font-size: 20px;
+    }
+}
+</style>
